@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Challenge Practice</title>
+<meta name="claude:search" content="An English quiz game with four 15-question sections: mental flexibility, science and mechanics, language and reading, and maths and space. The player picks an answer, sees right or wrong with a short reason, and can open a step-by-step animated explanation. Ends with a score and a review of every question. Similar to a gifted-test practice app or brain-training quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1fb,#11132b);--card:light-dark(#fff,#1c1f42);--ink:light-dark(#141737,#eef0ff);--soft:light-dark(#5b6084,#a9aed6);--line:light-dark(#d9ddf0,#33376a);--brand:#2b2fa8;--deep:light-dark(#1b1e6e,#0b0d33);--ok:#18a058;--bad:#d8343a;--hl:#f2b400;--pick:#e9ecff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;padding:18px 16px 22px}
+.hin{max-width:640px;margin:auto;display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;flex:none}
+header h1{font-size:26px;line-height:1.05;margin:0;font-weight:900}
+header p{margin:2px 0 0;color:#c7caff;font-size:14px}
+main{max-width:640px;margin:-12px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 6px 24px #0b0d3318}
+</style>
+<header><div class="hin">
+<svg class="logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#ff6b5b"/><circle cx="24" cy="24" r="13" fill="#fff"/><circle cx="24" cy="24" r="6" fill="#2b2fa8"/><circle cx="38" cy="9" r="5" fill="#f2b400"/></svg>
+<div><h1>Brain Challenge</h1><p>4 sections · think, choose, then learn why</p></div>
+</div></header>
+<main><div class="card" id="app"></div></main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.tag{font-weight:800;color:var(--brand);font-size:15px;display:flex;align-items:center;gap:6px}
+:root[data-theme=dark] .tag{color:#aab0ff}
+.tag::before{content:"";width:10px;height:14px;background:#ff6b5b;clip-path:polygon(0 0,100% 30%,0 100%)}
+.ghost{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:6px 14px;min-height:40px;font-weight:700}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:6px 0 16px}
+.dots span{aspect-ratio:1;max-width:34px;border-radius:9px;background:var(--pick);color:#4a4f7a;display:grid;place-items:center;font-size:12px;font-weight:800}
+:root[data-theme=dark] .dots span{background:#2a2e5e;color:#c7caff}
+.dots .ok{background:var(--ok);color:#fff}.dots .bad{background:var(--bad);color:#fff}
+.dots .cur{outline:2.5px solid var(--ink);outline-offset:1px}
+.q{font-size:21px;font-weight:800;line-height:1.35;margin:0 0 14px}
+.fig{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;background:light-dark(#fbfcff,#171a3a)}
+.fig svg{display:block;width:100%;height:auto}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;min-height:56px;font-weight:700}
+.opt b{flex:none;width:34px;height:34px;border-radius:10px;background:var(--pick);color:var(--brand);display:grid;place-items:center}
+:root[data-theme=dark] .opt b{background:#2a2e5e;color:#c7caff}
+.opt .lab{margin-left:auto;font-size:13px;font-weight:800}
+.opt.sel{border-color:var(--brand)}
+.opt.ok{border-color:var(--ok)}.opt.ok b{background:var(--ok);color:#fff}.opt.ok .lab{color:var(--ok)}
+.opt.bad{border-color:var(--bad)}.opt.bad b{background:var(--bad);color:#fff}.opt.bad .lab{color:var(--bad)}
+.opt:disabled{cursor:default}
+.opt svg{width:46px;height:46px}
+.fb{border-radius:14px;padding:14px;margin-top:14px;background:light-dark(#f2f4ff,#23275a)}
+.fb h3{margin:0 0 4px;font-size:17px}
+.fb p{margin:0 0 10px}
+.btn{background:var(--deep);color:#fff;border:0;border-radius:14px;padding:12px 18px;min-height:50px;font-weight:800}
+:root[data-theme=dark] .btn{background:#4b50d8}
+.main{width:100%;margin-top:16px}
+.btn:disabled{background:#9aa0bd}
+.btn:focus-visible,.opt:focus-visible,.ghost:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;background:#0b0d33aa;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:9}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;padding:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet h2{margin:0;font-size:22px}
+.sheet .sub{color:var(--soft);font-size:14px;margin:2px 0 12px}
+.step{font-size:18px;font-weight:800;margin:12px 0;min-height:54px}
+.bars{display:flex;gap:6px;margin:6px 0 14px}
+.bars i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.bars i.on{background:var(--brand)}
+.row3{display:flex;gap:8px}.row3 button{flex:1}
+.work{font-size:20px;font-weight:800;text-align:center;padding:10px;line-height:1.7}
+.work .hi{background:#fff2c2;color:#141737;border-radius:8px;padding:0 6px}
+</style>
+
+<style>
+.res h2{font-size:34px;line-height:1.05;margin:4px 0}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0 18px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#ff6b5b,#f2b400)}
+.rv{border-top:1.5px solid var(--line);padding:14px 0}
+.rv h4{margin:0 0 6px;font-size:16px}
+.rv .k{font-size:15px;color:var(--soft)}
+.rv .k b{color:var(--ink)}
+.rv .y{color:var(--bad)}.rv .c{color:var(--ok)}
+.rv p{margin:6px 0 8px;font-size:15px}
+.small{padding:8px 14px;min-height:42px;font-size:15px}
+</style>
+
+<script>
+{
+const C={gold:'#c9a227',pink:'#c2187f',blue:'#2f5fd8',red:'#d93a2b'};
+const L='ABCD';
+// ---------- drawing helpers (SVG strings) ----------
+function shape(t,col,fill,x,y,s){
+  const f=fill?col:'none',w=fill?0:4,h=s/2,cx=x+h,cy=y+h;
+  if(t==='square')return `<rect x="${x+s*.18}" y="${y+s*.18}" width="${s*.64}" height="${s*.64}" fill="${f}" stroke="${col}" stroke-width="${w}"/>`;
+  if(t==='circle')return `<circle cx="${cx}" cy="${cy}" r="${s*.33}" fill="${f}" stroke="${col}" stroke-width="${w}"/>`;
+  if(t==='triangle')return `<polygon points="${cx},${y+s*.16} ${x+s*.86},${y+s*.82} ${x+s*.14},${y+s*.82}" fill="${f}" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  if(t==='diamond')return `<polygon points="${cx},${y+s*.14} ${x+s*.86},${cy} ${cx},${y+s*.86} ${x+s*.14},${cy}" fill="${f}" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  return '';
+}
+const box=(x,y,s,stroke='var(--ink)',sw=2.5)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="4" fill="var(--card)" stroke="${stroke}" stroke-width="${sw}"/>`;
+const qm=(x,y,s)=>`<text x="${x+s/2}" y="${y+s/2+9}" text-anchor="middle" font-size="28" font-weight="900" fill="var(--ink)">?</text>`;
+function dot(c,x,y,s){const p=s*.2,q=s-p;const m={TL:[x+p,y+p],TR:[x+q,y+p],BR:[x+q,y+q],BL:[x+p,y+q]}[c];return `<circle cx="${m[0]}" cy="${m[1]}" r="${s*.1}" fill="${C.red}"/>`}
+function arrow(dir,x,y,s){const r={up:0,right:90,down:180,left:270,upright:45,upleft:315}[dir];const cx=x+s/2,cy=y+s/2;
+  return `<g transform="rotate(${r} ${cx} ${cy})" fill="${C.gold}"><polygon points="${cx},${y+s*.12} ${x+s*.84},${y+s*.46} ${x+s*.62},${y+s*.46} ${x+s*.62},${y+s*.88} ${x+s*.38},${y+s*.88} ${x+s*.38},${y+s*.46} ${x+s*.16},${y+s*.46}"/></g>`}
+function item(it,x,y,s){
+  if(it==='?')return qm(x,y,s);
+  if(it.d)return dot(it.d,x,y,s);
+  if(it.a)return arrow(it.a,x,y,s);
+  return shape(it.t,C[it.c]||it.c,it.f!==false,x+(s-s*(it.z||1))/2,y+(s-s*(it.z||1))/2,s*(it.z||1));
+}
+const svg=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+// figure renderers; hl = highlight spec
+function figSeq(q,hl={}){const n=q.seq.length,s=64,g=12,w=n*s+(n-1)*g;let o='';
+  q.seq.forEach((it,i)=>{const x=i*(s+g),on=hl.cells&&hl.cells.includes(i);o+=(q.boxed?box(x,4,s,on?'var(--hl)':'var(--ink)',on?5:2.5):(on?`<rect x="${x}" y="4" width="${s}" height="${s}" rx="8" fill="none" stroke="var(--hl)" stroke-width="5"/>`:''))+item(it==='?'&&hl.fill?q.opts[q.ans]:it,x,4,s);
+    if(hl.labels&&i<n-1)o+=`<text x="${x+s+g/2}" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="${C.blue}">${hl.labels}</text>`});
+  return svg(w,hl.labels?92:72,o)}
+function figTr(q,hl={}){const s=70,ar=36;const xs=[0,s+ar,2*s+ar+40,3*s+2*ar+40],w=4*s+2*ar+40;let o='';
+  const items=[q.tr[0],q.tr[1],q.tr[2],'?'];
+  items.forEach((it,i)=>{const on=(hl.cells||[]).includes(i);o+=box(xs[i],4,s,on?'var(--hl)':'var(--ink)',on?5:2.5)+item(it==='?'&&hl.fill?q.opts[q.ans]:it,xs[i],4,s)});
+  [0,2].forEach(i=>o+=`<path d="M${xs[i]+s+6} 39h${ar-14}" stroke="var(--ink)" stroke-width="3"/><polygon points="${xs[i]+s+ar-6},39 ${xs[i]+s+ar-16},33 ${xs[i]+s+ar-16},45" fill="var(--ink)"/>`);
+  return svg(w,80,o)}
+function figGrid(q,hl={}){const s=78,w=3*s;let o='';
+  q.grid.forEach((r,ri)=>r.forEach((it,ci)=>{o+=box(ci*s,ri*s,s,'var(--line)',2)+(typeof it==='number'||(it==='?'&&q.num)?`<text x="${ci*s+s/2}" y="${ri*s+s/2+11}" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">${it==='?'&&hl.fill?q.opts[q.ans]:it}</text>`:item(it==='?'&&hl.fill?q.opts[q.ans]:it,ci*s,ri*s,s))}));
+  const cols=['#2f5fd8','#2f5fd8','#f2b400'];
+  (hl.rows||[]).forEach(ri=>o+=`<rect x="3" y="${ri*s+3}" width="${w-6}" height="${s-6}" rx="8" fill="none" stroke="${ri===2?'#f2b400':'#2f5fd8'}" stroke-width="5"/>`);
+  (hl.cols||[]).forEach(ci=>o+=`<rect x="${ci*s+6}" y="6" width="${s-12}" height="${3*s-12}" rx="8" fill="none" stroke="${C.red}" stroke-width="4"/>`);
+  let side='';
+  if(hl.sums){side=hl.sums.map((t,i)=>`<text x="${w+16}" y="${i*s+s/2+7}" font-size="19" font-weight="800" fill="${i===2?C.ok||'#18a058':'#2f5fd8'}">${t}</text>`).join('')}
+  return svg(hl.sums?w+130:w,3*s,o+side)}
+function figOdd(q,hl={}){const s=72,g=14;let o='';
+  q.opts.forEach((it,i)=>{const x=i*(s+g);o+=box(x,4,s,(hl.cells||[]).includes(i)?'var(--hl)':'var(--line)',(hl.cells||[]).includes(i)?5:2)+item(it,x,4,s)+`<text x="${x+s/2}" y="98" text-anchor="middle" font-size="15" font-weight="800" fill="var(--soft)">${L[i]}${hl.tags?' · '+hl.tags[i]:''}</text>`});
+  return svg(4*s+3*g,106,o)}
+const optSvg=(it,bx)=>svg(64,64,(bx?box(2,2,60):'')+item(it,0,0,64));
+function figure(q,hl){if(q.lever)return figLever(q,hl);if(q.gears)return figGears(q,hl);if(q.cubes)return figCubes(q,hl);if(q.rect)return figRect(q,hl);if(q.squares)return figSquares(q,hl);if(q.pizza)return figPizza(q,hl);if(q.bag)return figBag(q,hl);if(q.seq)return figSeq(q,hl);if(q.tr)return figTr(q,hl);if(q.grid)return figGrid(q,hl);if(q.odd)return figOdd(q,hl);return ''}
+
+const R=(t,c,f=true,z)=>({t,c,f,z});
+// ---------- extra figures ----------
+function figLever(q,hl={}){const W=360,cx=180,u=40,by=70;let o='';
+  o+=`<line x1="16" y1="${by}" x2="${W-16}" y2="${by}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
+  for(let p=-4;p<=4;p++)o+=`<line x1="${cx+p*u}" y1="${by-6}" x2="${cx+p*u}" y2="${by+6}" stroke="var(--ink)" stroke-width="2"/>`;
+  o+=`<polygon points="${cx},${by+4} ${cx+20},${by+40} ${cx-20},${by+40}" fill="${C.gold}"/>`;
+  q.lever.forEach(b=>{const x=cx+b.pos*u;const lab=b.label==='?'&&hl.fill?q.opts[q.ans].replace(' kg',''):b.label;
+    o+=`<rect x="${x-17}" y="${by-38}" width="34" height="34" rx="4" fill="${C[b.col]}"/><text x="${x}" y="${by-14}" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${lab}</text>`;
+    if(hl.dist)o+=`<text x="${x}" y="${by+26}" text-anchor="middle" font-size="15" font-weight="800" fill="${C.red}">${Math.abs(b.pos)}</text>`;
+    if(hl.prod&&b.prod)o+=`<text x="${x}" y="${by-48}" text-anchor="middle" font-size="15" font-weight="800" fill="${b.col==='blue'?C.blue:C.red}">${b.label==='?'&&!hl.fill?'? × '+Math.abs(b.pos):b.prod}</text>`;
+    if(hl.cells&&hl.cells.includes(b.label))o+=`<rect x="${x-22}" y="${by-43}" width="44" height="44" rx="7" fill="none" stroke="var(--hl)" stroke-width="4"/>`;});
+  if(hl.dist){o+=`<text x="${cx}" y="${by+58}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--soft)">distance from the pivot</text>`}
+  return svg(W,by+64,o)}
+function gear(x,y,r,col,n){let t='';for(let k=0;k<10;k++){const a=k*36*Math.PI/180;t+=`<rect x="${x-6}" y="${y-r-9}" width="12" height="14" rx="2" fill="${col}" transform="rotate(${k*36} ${x} ${y})"/>`}
+  return t+`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#fff"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="900" fill="#141737">${n}</text>`}
+function figGears(q,hl={}){const r=34,ys=56,xs=[60,150,240];const cols=[C.red,C.blue,C.gold];let o='';
+  xs.forEach((x,i)=>{o+=gear(x,ys,r,cols[i],i+1);if(hl.ring===i+1)o+=`<circle cx="${x}" cy="${ys}" r="${r+14}" fill="none" stroke="${C.ok||'#18a058'}" stroke-width="5"/>`;
+    const lb=(hl.labels||[])[i];if(lb)o+=`<text x="${x}" y="${ys+r+36}" text-anchor="middle" font-size="30" font-weight="900" fill="${lb==='opposite'?C.red:C.blue}">${lb==='with'?'↻':'↺'}</text>`});
+  return svg(300,ys+r+44,o)}
+// ---------- math figures ----------
+function isoCube(cx,cy,a,lab){const h=a*0.5,c1='#f6a9d6',c2='#d0479b',c3='#e877b9';
+  const top=`${cx},${cy-h} ${cx+a},${cy} ${cx},${cy+h} ${cx-a},${cy}`;
+  const left=`${cx-a},${cy} ${cx},${cy+h} ${cx},${cy+h+a*1.1} ${cx-a},${cy+a*1.1}`;
+  const right=`${cx+a},${cy} ${cx},${cy+h} ${cx},${cy+h+a*1.1} ${cx+a},${cy+a*1.1}`;
+  return `<polygon points="${top}" fill="${c1}" stroke="#6b1048" stroke-width="2"/><polygon points="${left}" fill="${c2}" stroke="#6b1048" stroke-width="2"/><polygon points="${right}" fill="${c3}" stroke="#6b1048" stroke-width="2"/>`+(lab?`<text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="17" font-weight="900" fill="#141737">${lab}</text>`:'')}
+function figCubes(q,hl={}){const a=30,ox=150,oy=110;let o='';const cols=q.cubes.slice().sort((p,r)=>(p[0]+p[1])-(r[0]+r[1]));
+  cols.forEach(([x,y,hgt])=>{for(let z=0;z<hgt;z++){const cx=ox+(x-y)*a,cy=oy+(x+y)*a*0.5-z*a*1.1;o+=isoCube(cx,cy,a,hl.nums&&z===hgt-1?hgt:'')}});
+  return svg(300,220,o)}
+function figRect(q,hl={}){const W=300,x0=60,y0=20,w=180,h=104;let o=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#d9ecfb" stroke="var(--ink)" stroke-width="3"/>`;
+  const sides=[[x0,y0,x0+w,y0],[x0+w,y0,x0+w,y0+h],[x0,y0+h,x0+w,y0+h],[x0,y0,x0,y0+h]];
+  (hl.sides||[]).forEach(i=>{const s=sides[i];o+=`<line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}" stroke="${C.red}" stroke-width="6" stroke-linecap="round"/>`});
+  o+=`<text x="${x0+w/2}" y="${y0+h+26}" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)">7</text><text x="${x0-18}" y="${y0+h/2+7}" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)">4</text>`;
+  if(hl.all)o+=`<text x="${x0+w/2}" y="${y0-4}" text-anchor="middle" font-size="18" font-weight="900" fill="${C.red}">7</text><text x="${x0+w+18}" y="${y0+h/2+7}" text-anchor="middle" font-size="18" font-weight="900" fill="${C.red}">4</text>`;
+  return svg(W,y0+h+36,o)}
+function figSquares(q,hl={}){const s=34,cols=6,rows=4,x0=40;let o='';const fills=['#f8c8e4','#fbe7a1'];
+  for(let r=0;r<rows;r++){for(let c=0;c<cols;c++){const f=hl.rows&&r<hl.rows?fills[r%2]:'#d9ecfb';o+=`<rect x="${x0+c*s}" y="${r*s+4}" width="${s}" height="${s}" fill="${f}" stroke="#1b1e6e" stroke-width="1.5"/>`}
+    if(hl.rows&&r<hl.rows)o+=`<text x="${x0-16}" y="${r*s+4+s/2+7}" text-anchor="middle" font-size="18" font-weight="900" fill="${C.blue}">6</text>`}
+  return svg(x0+cols*s+10,rows*s+10,o)}
+function figPizza(q,hl={}){const cx=90,cy=90,r=80;let o='';for(let k=0;k<8;k++){const a1=(k*45-90)*Math.PI/180,a2=((k+1)*45-90)*Math.PI/180;const eaten=k<3;
+  const col=eaten?(hl.eaten?'#cfd3e6':'#f5b041'):(hl.left?'#f7c948':'#f5b041');
+  o+=`<path d="M${cx} ${cy} L${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)} A${r} ${r} 0 0 1 ${cx+r*Math.cos(a2)} ${cy+r*Math.sin(a2)} Z" fill="${col}" stroke="#8a4b08" stroke-width="2"/>`;
+  if(!(eaten&&hl.eaten))o+=`<circle cx="${cx+r*.55*Math.cos((a1+a2)/2)}" cy="${cy+r*.55*Math.sin((a1+a2)/2)}" r="7" fill="#c0392b"/>`}
+  if(hl.frac)o+=`<text x="230" y="80" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">${hl.frac}</text><line x1="205" y1="92" x2="255" y2="92" stroke="var(--ink)" stroke-width="3"/><text x="230" y="124" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">8</text>`;
+  return svg(280,184,o)}
+function figBag(q,hl={}){let o=`<path d="M30 40 Q20 150 60 160 L240 160 Q280 150 270 40 Z" fill="light-dark(#f1e3c8,#3a3150)" stroke="#8a6a3a" stroke-width="3"/>`;
+  const balls=[['red',5],['blue',2],['gold',1]];let i=0;balls.forEach(([c,n])=>{for(let k=0;k<n;k++){const x=62+(i%5)*44,y=80+Math.floor(i/5)*46;o+=`<circle cx="${x}" cy="${y}" r="18" fill="${c==='gold'?'#f2c200':C[c]}" stroke="#0002" stroke-width="2"/>`;i++}});
+  if(hl.count)o+=`<text x="150" y="190" text-anchor="middle" font-size="17" font-weight="900" fill="var(--ink)">red 5 · blue 2 · yellow 1</text>`;
+  return svg(300,hl.count?200:172,o)}
+
+const SECS=[
+ {name:'Mental flexibility',sub:'Patterns, shape tables and tricky rules',col:'#ff6b5b',Q:[
+{q:'The operation ◆ means: add the two numbers, then add 1. What is 2 ◆ 4?',opts:['8','7','5','10'],ans:1,why:'Add the two numbers: 2 + 4 = 6, then add 1. The answer is 7.',
+ steps:[{t:'First, add the two numbers.',w:'<span class=hi>2 + 4</span> = 6'},{t:'Then add 1 to the total.',w:'6 <span class=hi>+ 1</span> = 7'},{t:'Correct answer: B (7).',w:'2 ◆ 4 = <span class=hi>7</span>'}]},
+{q:'Which square comes next in the sequence?',boxed:1,seq:[{d:'BR'},{d:'TR'},{d:'TL'},{d:'BL'},'?'],opts:[{d:'BR'},{d:'TL'},{d:'BL'},{d:'TR'}],ans:0,why:'The red dot moves to the next corner anticlockwise each time. After four moves it is back in the first corner.',
+ steps:[{t:'Follow the red dot from one square to the next.',h:{cells:[0,1]}},{t:'Each time, the dot moves to the next corner anticlockwise.',h:{cells:[1,2,3]}},{t:'After four moves it returns to where it started: bottom right.',h:{cells:[0,4],fill:1}},{t:'Correct answer: A.',h:{cells:[4],fill:1}}]},
+{q:'Which square comes next in the sequence?',boxed:1,seq:[{d:'TL'},{d:'TR'},{d:'BR'},{d:'BL'},'?'],opts:[{d:'BR'},{d:'TL'},{d:'BL'},{d:'TR'}],ans:1,why:'The dot moves to the next corner clockwise each time. After four moves it is back in the first corner.',
+ steps:[{t:'Follow the red dot from one square to the next.',h:{cells:[0,1]}},{t:'This time the dot moves clockwise: top left, top right, bottom right, bottom left.',h:{cells:[0,1,2,3]}},{t:'After four moves it returns to the first corner: top left.',h:{cells:[0,4],fill:1}},{t:'Correct answer: B.',h:{cells:[4],fill:1}}]},
+{q:'The first shape changes into the second by a rule. Apply the same rule to the third shape.',tr:[R('square','red'),R('square','red',false),R('circle','blue')],opts:[R('circle','blue'),R('triangle','blue',false),R('circle','blue',false),R('square','blue',false)],ans:2,why:'The filled shape becomes an outline, and its type stays the same. So the blue circle becomes an outlined blue circle.',
+ steps:[{t:'What changed between the first shape and the second?',h:{cells:[0,1]}},{t:'Rule: the filled shape becomes an outline, but it is still a square.',h:{cells:[0,1]}},{t:'Apply it to the blue circle: it becomes an outlined circle.',h:{cells:[2,3],fill:1}},{t:'Correct answer: C.',h:{cells:[3],fill:1}}]},
+{q:'Which shape completes the table in place of the question mark?',grid:[[R('square','gold'),R('diamond','gold'),R('triangle','gold')],[R('triangle','pink'),R('square','pink'),R('diamond','pink')],[R('diamond','blue'),R('triangle','blue'),'?']],opts:[R('square','pink'),R('square','gold'),R('diamond','blue'),R('square','blue')],ans:3,why:'Each row and each column has the three shapes once, and each row has one colour. The missing shape is a blue square.',
+ steps:[{t:'Look at the colours: each row has one colour.',h:{rows:[0,1]}},{t:'Each row and each column has the three shapes once: square, diamond, triangle.',h:{rows:[0,1],cols:[2]}},{t:'The last row has only a diamond and a triangle. Which shape is missing?',h:{rows:[2]}},{t:'The square, in blue. Correct answer: D.',h:{rows:[2],fill:1}}]},
+{q:'In each row, one rule links the third number to the first two. What is the missing number?',num:1,grid:[[6,3,9],[8,5,13],[9,7,'?']],opts:['15','2','63','16'],ans:3,why:'The third number is the sum of the first two: 6 + 3 = 9, 8 + 5 = 13, so 9 + 7 = 16.',
+ steps:[{t:'Find the rule in the first row.',h:{rows:[0],sums:['6 + 3 = 9','','']}},{t:'Check the same rule in the second row.',h:{rows:[0,1],sums:['6 + 3 = 9','8 + 5 = 13','']}},{t:'Apply it to the last row: the missing number is 16.',h:{rows:[0,1,2],sums:['6 + 3 = 9','8 + 5 = 13','9 + 7 = 16'],fill:1}},{t:'Correct answer: D (16).',h:{rows:[2],fill:1}}]},
+{q:'In a game, the word “Stop” means walk, and the word “Walk” means stop. The leader said: “Walk, then Stop.” What do you do?',opts:['Stop only','Walk, then stop','Stop, then walk','Walk only'],ans:2,why:'Swap the meaning of each command: “Walk” means stop, and “Stop” means walk.',
+ steps:[{t:'In this game, each command means the opposite.',w:'“Stop” → walk<br>“Walk” → stop'},{t:'The first command is “Walk”, so you stop.',w:'<span class=hi>Walk</span>, then Stop → <span class=hi>stop</span>'},{t:'The second command is “Stop”, so then you walk.',w:'Walk, then <span class=hi>Stop</span> → stop, then <span class=hi>walk</span>'},{t:'Correct answer: C.',w:'Stop, then walk'}]},
+{q:'Imagine a country where numbers are written backwards, so 12 is written as 21. How is the answer to 15 + 16 written there?',opts:['14','13','30','31'],ans:1,why:'First work it out normally: 15 + 16 = 31. Then write it backwards: 13.',
+ steps:[{t:'First, find the answer the normal way.',w:'15 + 16 = <span class=hi>31</span>'},{t:'Now write the answer backwards, like 12 → 21.',w:'31 → <span class=hi>13</span>'},{t:'Correct answer: B (13).',w:'13'}]},
+{q:'Which shape completes the table in place of the question mark?',grid:[[R('triangle','blue'),R('circle','blue'),R('square','blue')],[R('circle','gold'),R('square','gold'),R('triangle','gold')],[R('square','red'),R('triangle','red'),'?']],opts:[R('circle','red'),R('circle','blue'),R('circle','gold'),R('square','red')],ans:0,why:'Each row and each column has the three shapes once, and each row has one colour. The missing shape is a red circle.',
+ steps:[{t:'Each row has one colour: blue, gold, red.',h:{rows:[0,1]}},{t:'Each row and each column has the three shapes once.',h:{rows:[0,1],cols:[2]}},{t:'The last row has only a square and a triangle. Which shape is missing?',h:{rows:[2]}},{t:'The circle, in red. Correct answer: A.',h:{rows:[2],fill:1}}]},
+{q:'Which arrow comes next in the sequence?',seq:[{a:'up'},{a:'down'},{a:'up'},{a:'down'},'?'],opts:[{a:'upright'},{a:'left'},{a:'upleft'},{a:'up'}],ans:3,why:'Each arrow turns half a turn (180°) from the one before, so it keeps flipping between up and down.',
+ steps:[{t:'Compare each arrow with the one before it.',h:{cells:[0,1]}},{t:'Each arrow turns half a turn (180°) every time.',h:{cells:[0,1,2,3],labels:'180°'}},{t:'The last arrow points down, so the next one points up.',h:{cells:[3,4],fill:1}},{t:'Correct answer: D.',h:{cells:[4],fill:1}}]},
+{q:'Which shape completes the table in place of the question mark?',grid:[[R('diamond','pink'),R('triangle','pink'),R('circle','pink')],[R('triangle','blue'),R('circle','blue'),R('diamond','blue')],[R('circle','gold'),R('diamond','gold'),'?']],opts:[R('diamond','gold'),R('triangle','pink'),R('triangle','gold'),R('circle','gold')],ans:2,why:'Each row and each column has the three shapes once, and each row has one colour. The missing shape is a gold triangle.',
+ steps:[{t:'Each row has one colour: pink, blue, gold.',h:{rows:[0,1]}},{t:'Each row and each column has the three shapes once.',h:{rows:[0,1],cols:[2]}},{t:'The last row has only a circle and a diamond. Which shape is missing?',h:{rows:[2]}},{t:'The triangle, in gold. Correct answer: C.',h:{rows:[2],fill:1}}]},
+{q:'In a reverse game, a correct answer takes away 1 point and a wrong answer adds 2 points. Saad started with 10 points, then got 3 answers right and 2 wrong. How many points does he have now?',opts:['17','8','11','13'],ans:2,why:'3 correct answers: 10 − 3 = 7. 2 wrong answers add 2 each: 7 + 4 = 11.',
+ steps:[{t:'Saad starts with 10 points.',w:'Start: <span class=hi>10</span>'},{t:'Each correct answer takes away 1 point: 3 correct answers.',w:'10 <span class=hi>− 3</span> = 7'},{t:'Each wrong answer adds 2 points: 2 wrong answers.',w:'7 <span class=hi>+ 4</span> = 11'},{t:'Correct answer: C (11).',w:'11 points'}]},
+{q:'The first shape changes into the second by a rule. Apply the same rule to the third shape.',tr:[R('diamond','pink',true,.5),R('diamond','pink',true,1),R('triangle','gold',true,.5)],opts:[R('diamond','gold',true,1),R('triangle','gold',true,1),R('triangle','gold',true,.6),R('square','gold',true,.5)],ans:1,why:'The shape gets bigger, but its type and colour stay the same. So the result is a big gold triangle.',
+ steps:[{t:'What changed between the first shape and the second?',h:{cells:[0,1]}},{t:'Rule: the shape gets bigger, but it stays a pink diamond.',h:{cells:[0,1]}},{t:'Apply it to the small gold triangle: it becomes a big gold triangle.',h:{cells:[2,3],fill:1}},{t:'Correct answer: B.',h:{cells:[3],fill:1}}]},
+{q:'Three shapes share one rule. Which shape is different?',odd:1,opts:[R('triangle','blue'),R('circle','blue',false),R('diamond','blue',false),R('square','blue',false)],ans:0,why:'Three shapes are outlines, and only the triangle is filled.',
+ steps:[{t:'Compare: is each shape filled in, or just an outline?',h:{}},{t:'Label each one.',h:{tags:['filled','outline','outline','outline']}},{t:'Three are outlines, and only the triangle is filled.',h:{tags:['filled','outline','outline','outline'],cells:[0]}},{t:'Correct answer: A.',h:{cells:[0]}}]},
+{q:'The operation ◆ means: double the first number, then add the second number. What is 4 ◆ 3?',opts:['14','12','11','9'],ans:2,why:'Double the first number: 4 × 2 = 8. Then add the second number: 8 + 3 = 11.',
+ steps:[{t:'Double the first number.',w:'<span class=hi>4 × 2</span> = 8'},{t:'Then add the second number.',w:'8 <span class=hi>+ 3</span> = 11'},{t:'Correct answer: C (11).',w:'4 ◆ 3 = <span class=hi>11</span>'}]}
+]},
+ {name:'Science & mechanics',sub:'Levers, gears, water, magnets and living things',col:'#2f5fd8',Q:[
+{q:'Huda put a cup of water in the freezer for a whole night. What did the water become?',opts:['A solid','A gas','Still a liquid','Steam'],ans:0,why:'Water freezes at 0 °C and turns into ice, which is a solid.',
+ steps:[{t:'A freezer is colder than 0 °C.',w:'Freezer: below <span class=hi>0 °C</span>'},{t:'At 0 °C, water freezes and turns into ice.',w:'water → <span class=hi>ice</span>'},{t:'Ice is a solid. Correct answer: A.',w:'ice = <span class=hi>solid</span>'}]},
+{q:'The marks on the lever are equally spaced, and the numbers are masses in kilograms. What mass is needed to balance the lever?',lever:[{pos:-2,label:'?',col:'red',prod:'3 × 2 = 6'},{pos:1,label:'6',col:'blue',prod:'6 × 1 = 6'}],opts:['6 kg','7 kg','2 kg','3 kg'],ans:3,why:'At balance, mass × distance is equal on both sides: 6 × 1 = 6, so ? × 2 = 6 and ? = 3 kg.',
+ steps:[{t:'Count how far each mass is from the pivot.',h:{dist:1}},{t:'Multiply the known mass by its distance: 6 × 1 = 6.',h:{dist:1,prod:1}},{t:'The other side must also make 6: ? × 2 = 6, so the mass is 3 kg.',h:{dist:1,prod:1,fill:1}},{t:'Correct answer: D (3 kg).',h:{fill:1}}]},
+{q:'Three gears are linked in one row. If gear 1 turns clockwise, how does gear 3 turn?',gears:1,opts:['It does not turn','It swings both ways','Anticlockwise','Clockwise'],ans:3,why:'Each gear turns the gear next to it the opposite way: gear 1 clockwise, gear 2 anticlockwise, gear 3 clockwise.',
+ steps:[{t:'Gear 1 turns clockwise (↻).',h:{labels:['with']}},{t:'Each gear turns the next one the opposite way.',h:{labels:['with','opposite']}},{t:'So gear 2 turns anticlockwise (↺), and gear 3 turns clockwise (↻) again.',h:{labels:['with','opposite','with'],ring:3}},{t:'Correct answer: D.',h:{labels:['with','opposite','with'],ring:3}}]},
+{q:'The marks on the lever are equally spaced, and the numbers are masses in kilograms. What mass is needed to balance the lever?',lever:[{pos:-2,label:'?',col:'red',prod:'4 × 2 = 8'},{pos:2,label:'4',col:'blue',prod:'4 × 2 = 8'}],opts:['7 kg','4 kg','8 kg','6 kg'],ans:1,why:'At balance, mass × distance is equal on both sides: 4 × 2 = 8, so ? × 2 = 8 and ? = 4 kg.',
+ steps:[{t:'Count how far each mass is from the pivot.',h:{dist:1}},{t:'Multiply the known mass by its distance: 4 × 2 = 8.',h:{dist:1,prod:1}},{t:'Both masses are the same distance away, so they must be equal: 4 kg.',h:{dist:1,prod:1,fill:1}},{t:'Correct answer: B (4 kg).',h:{fill:1}}]},
+{q:'On a sunny day, when is your shadow the shortest?',opts:['Just before sunset','Right after sunrise','At noon','In the middle of the afternoon'],ans:2,why:'At noon the Sun is at its highest point in the sky, so shadows are shortest.',
+ steps:[{t:'A shadow is long when the Sun is low in the sky.',w:'Sun low → <span class=hi>long</span> shadow'},{t:'A shadow is short when the Sun is high.',w:'Sun high → <span class=hi>short</span> shadow'},{t:'The Sun is highest at noon. Correct answer: C.',w:'<span class=hi>Noon</span> = shortest shadow'}]},
+{q:'What do we call it when water changes into vapour?',opts:['Freezing','Melting','Evaporation','Condensation'],ans:2,why:'When water is heated and turns into vapour (gas), this is called evaporation.',
+ steps:[{t:'Match each word to its change.',w:'liquid → solid = freezing<br>solid → liquid = melting'},{t:'Liquid → gas has its own name.',w:'liquid → gas = <span class=hi>evaporation</span><br>gas → liquid = condensation'},{t:'Correct answer: C (Evaporation).',w:'Evaporation'}]},
+{q:'On a balanced scale, one ball equals 3 cubes. How many cubes equal 4 balls?',opts:['12','7','13','15'],ans:0,why:'Each ball equals 3 cubes, so 4 balls equal 4 × 3 = 12 cubes.',
+ steps:[{t:'One ball balances 3 cubes.',w:'1 ball = <span class=hi>3</span> cubes'},{t:'We have 4 balls, so we multiply.',w:'4 × 3 = <span class=hi>12</span>'},{t:'Correct answer: A (12).',w:'4 balls = 12 cubes'}]},
+{q:'Why are wheels made round?',opts:['So they do not touch the ground','Because they are lighter','Because they heat up quickly','Because they roll easily'],ans:3,why:'A round wheel rolls smoothly and easily, which makes moving things much easier.',
+ steps:[{t:'Think about what a wheel needs to do.',w:'A wheel must <span class=hi>roll</span>'},{t:'A round shape has no corners, so it rolls smoothly.',w:'round = no corners = smooth rolling'},{t:'Correct answer: D.',w:'They roll easily'}]},
+{q:'Which tool measures temperature?',opts:['A thermometer','A compass','A clock','A ruler'],ans:0,why:'A thermometer measures temperature; a compass shows direction, a clock shows time and a ruler measures length.',
+ steps:[{t:'Match each tool to what it measures.',w:'compass → direction<br>clock → time<br>ruler → length'},{t:'The tool for hot and cold is the thermometer.',w:'<span class=hi>thermometer</span> → temperature'},{t:'Correct answer: A.',w:'A thermometer'}]},
+{q:'The marks on the lever are equally spaced, and the numbers are masses in kilograms. What mass is needed to balance the lever?',lever:[{pos:-1,label:'?',col:'red',prod:'6 × 1 = 6'},{pos:3,label:'2',col:'blue',prod:'2 × 3 = 6'}],opts:['6 kg','7 kg','5 kg','9 kg'],ans:0,why:'At balance, mass × distance is equal on both sides: 2 × 3 = 6, so ? × 1 = 6 and ? = 6 kg.',
+ steps:[{t:'Count how far each mass is from the pivot.',h:{dist:1}},{t:'Multiply the known mass by its distance: 2 × 3 = 6.',h:{dist:1,prod:1}},{t:'The other side must also make 6: ? × 1 = 6, so the mass is 6 kg.',h:{dist:1,prod:1,fill:1}},{t:'Correct answer: A (6 kg).',h:{fill:1}}]},
+{q:'A worker wants to lift a heavy box onto a truck using less force. What should he use?',opts:['A bigger box','A long sloping board','A short rope','A vertical ladder'],ans:1,why:'A long sloping board is a ramp (an inclined plane). It lets him push the box up a little at a time with less force.',
+ steps:[{t:'Lifting the box straight up needs a lot of force.',w:'straight up = <span class=hi>more</span> force'},{t:'A long sloping board is a ramp, a simple machine.',w:'ramp = longer path, <span class=hi>less</span> force'},{t:'Correct answer: B.',w:'A long sloping board'}]},
+{q:'Which object is attracted to a magnet?',opts:['A glass ball','An iron nail','A wooden spoon','A sheet of paper'],ans:1,why:'Magnets attract iron. Glass, wood and paper are not attracted.',
+ steps:[{t:'Magnets attract things made of iron.',w:'magnet → <span class=hi>iron</span>'},{t:'Check each object: glass, iron, wood, paper.',w:'only the nail is made of iron'},{t:'Correct answer: B.',w:'An iron nail'}]},
+{q:'Which part of a plant absorbs water from the soil?',opts:['The fruit','The leaf','The flower','The root'],ans:3,why:'The roots grow in the soil and absorb water and minerals for the plant.',
+ steps:[{t:'Which part of the plant is inside the soil?',w:'in the soil → <span class=hi>roots</span>'},{t:'The roots take in water and carry it up the plant.',w:'roots → stem → leaves'},{t:'Correct answer: D.',w:'The root'}]},
+{q:'Which animal gives birth to live young and feeds them with milk?',opts:['The eagle','The turtle','The frog','The whale'],ans:3,why:'The whale is a mammal: it gives birth to live young and feeds them milk. The eagle, turtle and frog lay eggs.',
+ steps:[{t:'Animals that give birth and feed milk are called mammals.',w:'live young + milk = <span class=hi>mammal</span>'},{t:'The eagle, turtle and frog all lay eggs.',w:'eagle, turtle, frog → eggs'},{t:'The whale is a mammal. Correct answer: D.',w:'The whale'}]},
+{q:'We poured the same amount of hot tea into four containers. Which one keeps the tea hot for the longest time?',opts:['An open metal cup','A wide plate','An insulated cup with a lid','An open glass cup'],ans:2,why:'An insulated cup with a lid stops heat escaping, so the tea stays hot the longest.',
+ steps:[{t:'Heat escapes from tea through the sides and the open top.',w:'open top + thin sides = heat <span class=hi>escapes</span>'},{t:'An insulated cup slows heat through the sides, and a lid covers the top.',w:'insulated + lid = heat <span class=hi>stays in</span>'},{t:'Correct answer: C.',w:'An insulated cup with a lid'}]}
+]},
+ {name:'Language & reading',sub:'Word links, odd one out and short texts',col:'#c9a227',Q:[
+{q:'Which word does not belong with the others?',opts:['Tiger','Pigeon','Lion','Cheetah'],ans:1,why:'The tiger, lion and cheetah are wild big cats. The pigeon is a bird.',
+ steps:[{t:'Look for what three of the words have in common.',w:'tiger · lion · cheetah'},{t:'They are all wild big cats with four legs.',w:'big cats'},{t:'The pigeon is a bird, so it does not belong. Correct answer: B.',w:'<span class=hi>pigeon</span> = bird'}]},
+{q:'Complete the analogy. Hand : Glove :: Foot : ...',opts:['Sock','Leg','Walking','Toe'],ans:0,why:'A glove is worn on the hand, and a sock is worn on the foot.',
+ steps:[{t:'Find the link in the first pair.',w:'a glove is <span class=hi>worn on</span> the hand'},{t:'Use the same link for the foot.',w:'a <span class=hi>sock</span> is worn on the foot'},{t:'Correct answer: A.',w:'Sock'}]},
+{q:'Read, then answer. Badr bought three balloons. One of them flew away, and he gave one to his sister. How many balloons does he have left?',opts:['Three balloons','None','Two balloons','One balloon'],ans:3,why:'He started with 3. One flew away (3 − 1 = 2), then he gave one away (2 − 1 = 1).',
+ steps:[{t:'Badr starts with three balloons.',w:'Start: <span class=hi>3</span>'},{t:'One flew away, and one went to his sister.',w:'3 − 1 − 1 = <span class=hi>1</span>'},{t:'Correct answer: D (one balloon).',w:'1 balloon'}]},
+{q:'Which word does not belong with the others?',opts:['Lake','River','Mountain','Sea'],ans:2,why:'A lake, a river and a sea are all water. A mountain is land.',
+ steps:[{t:'Look for what three of the words have in common.',w:'lake · river · sea'},{t:'They are all bodies of water.',w:'water'},{t:'A mountain is land, so it does not belong. Correct answer: C.',w:'<span class=hi>mountain</span> = land'}]},
+{q:'Complete the analogy. Hot : Cold :: Long : ...',opts:['Fast','Wide','Short','Big'],ans:2,why:'Cold is the opposite of hot, and short is the opposite of long.',
+ steps:[{t:'Find the link in the first pair.',w:'cold is the <span class=hi>opposite</span> of hot'},{t:'Find the opposite of long.',w:'long ↔ <span class=hi>short</span>'},{t:'Correct answer: C.',w:'Short'}]},
+{q:'Complete the sentence. The thirsty man drank water until he ...',opts:['was no longer thirsty','went far away','got tired','got hungry'],ans:0,why:'Drinking water takes away thirst, so he drank until he was no longer thirsty.',
+ steps:[{t:'Why does a thirsty person drink water?',w:'to stop being <span class=hi>thirsty</span>'},{t:'So he kept drinking until his thirst was gone.',w:'until he was no longer thirsty'},{t:'Correct answer: A.',w:'was no longer thirsty'}]},
+{q:'Read, then answer. Lama forgot her notebook at school, so she called her friend to find out the homework and wrote it on a sheet of paper. What problem did Lama have?',opts:['The homework was hard','Her friend was absent','She forgot her notebook','She lost her phone'],ans:2,why:'The text says Lama forgot her notebook at school. That is why she called her friend.',
+ steps:[{t:'Find the problem in the first part of the text.',w:'“Lama <span class=hi>forgot her notebook</span> at school”'},{t:'Calling her friend was her solution, not the problem.',w:'problem → forgot notebook<br>solution → called her friend'},{t:'Correct answer: C.',w:'She forgot her notebook'}]},
+{q:'Read, then answer. The farmer opens the barn door at sunrise and closes it at sunset. When is the door open?',opts:['During the day','At night','At midnight','All day and night'],ans:0,why:'The time between sunrise and sunset is the day, so the door is open during the day.',
+ steps:[{t:'The door opens at sunrise and closes at sunset.',w:'open: <span class=hi>sunrise</span> → close: <span class=hi>sunset</span>'},{t:'The time between sunrise and sunset is the daytime.',w:'sunrise → sunset = day'},{t:'Correct answer: A.',w:'During the day'}]},
+{q:'Which word is closest in meaning to “depart”?',opts:['Sit','Leave','Sleep','Stay'],ans:1,why:'To depart means to go away, which is the same as to leave.',
+ steps:[{t:'“Depart” is used for trains and planes when they go away.',w:'The train will <span class=hi>depart</span> at 9.'},{t:'Which word means to go away?',w:'depart = <span class=hi>leave</span>'},{t:'Correct answer: B.',w:'Leave'}]},
+{q:'Complete the analogy. Doctor : Hospital :: Teacher : ...',opts:['Book','Student','Board','School'],ans:3,why:'A doctor works in a hospital, and a teacher works in a school.',
+ steps:[{t:'Find the link in the first pair.',w:'a doctor <span class=hi>works in</span> a hospital'},{t:'Where does a teacher work?',w:'a teacher works in a <span class=hi>school</span>'},{t:'Correct answer: D.',w:'School'}]},
+{q:'Read, then answer. Rabbits eat carrots and lettuce, and they hide in their burrows when they sense danger. Where do rabbits hide?',opts:['In the trees','In the water','In their burrows','In the grass'],ans:2,why:'The text says rabbits hide in their burrows when they sense danger.',
+ steps:[{t:'Find the word “hide” in the text.',w:'“they <span class=hi>hide</span> in their burrows”'},{t:'The answer is written in the text.',w:'hide → <span class=hi>burrows</span>'},{t:'Correct answer: C.',w:'In their burrows'}]},
+{q:'Which word does not belong with the others?',opts:['Apple','Banana','Orange','Carrot'],ans:3,why:'The apple, banana and orange are fruits. The carrot is a vegetable.',
+ steps:[{t:'Look for what three of the words have in common.',w:'apple · banana · orange'},{t:'They are all fruits.',w:'fruits'},{t:'The carrot is a vegetable, so it does not belong. Correct answer: D.',w:'<span class=hi>carrot</span> = vegetable'}]},
+{q:'What is the opposite of the word “beginning”?',opts:['First','Middle','End','Road'],ans:2,why:'The beginning is where something starts, and the end is where it finishes.',
+ steps:[{t:'The beginning is where something starts.',w:'beginning = start'},{t:'Its opposite is where something finishes.',w:'beginning ↔ <span class=hi>end</span>'},{t:'Correct answer: C.',w:'End'}]},
+{q:'Complete the analogy. Honey : Bee :: Milk : ...',opts:['Glass','Cheese','Shepherd','Cow'],ans:3,why:'Honey comes from the bee, and milk comes from the cow. The link is the food and the animal that gives it.',
+ steps:[{t:'Find the link in the first pair.',w:'honey <span class=hi>comes from</span> the bee'},{t:'Which animal gives us milk?',w:'milk comes from the <span class=hi>cow</span>'},{t:'Correct answer: D.',w:'Cow'}]},
+{q:'Complete the analogy. Bird : Wing :: Fish : ...',opts:['Fin','Net','Sea','Fisherman'],ans:0,why:'A bird moves with its wings, and a fish moves with its fins. The link is the animal and the body part it moves with.',
+ steps:[{t:'Find the link in the first pair.',w:'a bird <span class=hi>moves with</span> its wings'},{t:'Which body part does a fish move with?',w:'a fish moves with its <span class=hi>fins</span>'},{t:'Correct answer: A.',w:'Fin'}]}
+]
+},
+ {name:'Maths & space',sub:'Number puzzles, time, money, shapes and cubes',col:'#c2187f',Q:[
+{q:'If we multiply a number by 3 and then add 2, the answer is 17. What is the number?',opts:['6','15','5','4'],ans:2,why:'Work backwards: 17 − 2 = 15, then 15 ÷ 3 = 5. Check: 5 × 3 + 2 = 17.',
+ steps:[{t:'Work backwards. First undo “add 2”.',w:'17 <span class=hi>− 2</span> = 15'},{t:'Then undo “multiply by 3”.',w:'15 <span class=hi>÷ 3</span> = 5'},{t:'Check: 5 × 3 + 2 = 17. Correct answer: C (5).',w:'5 × 3 + 2 = <span class=hi>17</span>'}]},
+{q:'A pizza was cut into 8 equal slices, and Salem ate 3 slices. What fraction of the pizza is left?',pizza:1,opts:['5/8','3/8','3/5','1/2'],ans:0,why:'8 slices − 3 eaten = 5 left, out of 8. So 5/8 of the pizza is left.',
+ steps:[{t:'The pizza has 8 equal slices.',h:{}},{t:'Salem ate 3 slices.',h:{eaten:1}},{t:'5 slices are left out of 8, which is 5/8.',h:{eaten:1,left:1,frac:'5'}},{t:'Correct answer: A (5/8).',h:{eaten:1,left:1,frac:'5'}}]},
+{q:'A bag has 5 red balls, 2 blue balls and 1 yellow ball. If you take a ball without looking, which colour are you most likely to get?',bag:1,opts:['Red','All colours are equally likely','Blue','Yellow'],ans:0,why:'There are more red balls (5) than any other colour, so red is the most likely.',
+ steps:[{t:'Count the balls of each colour.',h:{count:1}},{t:'Red has the most balls: 5.',h:{count:1}},{t:'The colour with the most balls is the most likely. Correct answer: A.',h:{count:1}}]},
+{q:'Sara shared 24 sweets equally among 6 friends, then each friend ate one sweet. How many sweets does each friend have left?',opts:['4','3','5','2'],ans:1,why:'24 ÷ 6 = 4 sweets each. Each friend ate one: 4 − 1 = 3.',
+ steps:[{t:'Share the sweets equally.',w:'24 <span class=hi>÷ 6</span> = 4 each'},{t:'Each friend ate one sweet.',w:'4 <span class=hi>− 1</span> = 3'},{t:'Correct answer: B (3).',w:'3 sweets each'}]},
+{q:'A rope is 1 metre long. A piece 35 cm long was cut from it. How long is the rest of the rope?',opts:['55 cm','135 cm','75 cm','65 cm'],ans:3,why:'1 metre = 100 cm, and 100 − 35 = 65 cm.',
+ steps:[{t:'Change metres into centimetres.',w:'1 metre = <span class=hi>100</span> cm'},{t:'Take away the piece that was cut.',w:'100 <span class=hi>− 35</span> = 65'},{t:'Correct answer: D (65 cm).',w:'65 cm'}]},
+{q:'What is the next number in the sequence? 50, 45, 40, 35, ...',opts:['31','34','28','30'],ans:3,why:'Each number is 5 less than the one before it: 35 − 5 = 30.',
+ steps:[{t:'Find the difference between neighbouring numbers.',w:'50 → 45 → 40 → 35'},{t:'Each time we take away 5.',w:'<span class=hi>− 5</span> each time'},{t:'35 − 5 = 30. Correct answer: D.',w:'35 − 5 = <span class=hi>30</span>'}]},
+{q:'How many small cubes are in this building? There are no hidden gaps under the cubes.',cubes:[[0,0,3],[1,0,1],[0,1,1],[1,1,1]],opts:['7','6','5','8'],ans:1,why:'Count each column: 3 + 1 + 1 + 1 = 6 cubes.',
+ steps:[{t:'Split the building into columns.',h:{}},{t:'Count the cubes in each column.',h:{nums:1}},{t:'Add the columns: 3 + 1 + 1 + 1 = 6.',h:{nums:1}},{t:'Correct answer: B (6).',h:{nums:1}}]},
+{q:'What is the perimeter of the rectangle? The lengths are in centimetres.',rect:1,opts:['28 cm','24 cm','11 cm','22 cm'],ans:3,why:'The perimeter is the distance all the way around: 7 + 4 + 7 + 4 = 22 cm.',
+ steps:[{t:'The perimeter is the distance all the way around the shape.',h:{sides:[0]}},{t:'Go around all four sides.',h:{sides:[0,1,2,3]}},{t:'Add the four sides: 7 + 4 + 7 + 4 = 22.',h:{sides:[0,1,2,3],all:1}},{t:'Correct answer: D (22 cm).',h:{sides:[0,1,2,3],all:1}}]},
+{q:'A farm has 4 sheep and 3 chickens. How many legs do they have altogether?',opts:['20','14','22','28'],ans:2,why:'Sheep: 4 × 4 = 16 legs. Chickens: 3 × 2 = 6 legs. Total: 16 + 6 = 22.',
+ steps:[{t:'A sheep has 4 legs.',w:'4 sheep × 4 = <span class=hi>16</span>'},{t:'A chicken has 2 legs.',w:'3 chickens × 2 = <span class=hi>6</span>'},{t:'Add them: 16 + 6 = 22. Correct answer: C.',w:'16 + 6 = <span class=hi>22</span>'}]},
+{q:'Khalid has 45 riyals. He bought 3 notebooks for 8 riyals each. How many riyals does he have left?',opts:['21','24','37','29'],ans:0,why:'The notebooks cost 3 × 8 = 24 riyals, and 45 − 24 = 21.',
+ steps:[{t:'Find the cost of the notebooks.',w:'3 × 8 = <span class=hi>24</span> riyals'},{t:'Take it away from his money.',w:'45 <span class=hi>− 24</span> = 21'},{t:'Correct answer: A (21).',w:'21 riyals'}]},
+{q:'A train left at 10:40 and arrived at 11:25. How many minutes did the trip take?',opts:['45','65','35','85'],ans:0,why:'From 10:40 to 11:00 is 20 minutes, then 25 more minutes to 11:25. 20 + 25 = 45.',
+ steps:[{t:'Count up to the next full hour.',w:'10:40 → 11:00 = <span class=hi>20</span> min'},{t:'Then count to the arrival time.',w:'11:00 → 11:25 = <span class=hi>25</span> min'},{t:'20 + 25 = 45. Correct answer: A.',w:'20 + 25 = <span class=hi>45</span> minutes'}]},
+{q:'A lesson starts at 8:15 and lasts 45 minutes. When does it end?',opts:['9:15','9:00','8:50','9:10'],ans:1,why:'8:15 + 45 minutes: 15 + 45 = 60 minutes, which is one full hour, so it ends at 9:00.',
+ steps:[{t:'Add 45 minutes to 8:15.',w:'15 min + 45 min = <span class=hi>60</span> min'},{t:'60 minutes is one hour.',w:'8:00 + 1 hour = <span class=hi>9:00</span>'},{t:'Correct answer: B (9:00).',w:'9:00'}]},
+{q:'How many small squares are in this rectangle?',squares:1,opts:['24','28','20','10'],ans:0,why:'There are 6 squares in each row and 4 rows: 6 × 4 = 24.',
+ steps:[{t:'Count the squares in one row.',h:{rows:1}},{t:'Every row has 6 squares.',h:{rows:2}},{t:'There are 4 rows: 6 + 6 + 6 + 6 = 24.',h:{rows:4}},{t:'Correct answer: A (24).',h:{rows:4}}]},
+{q:'How many small cubes are in this building? There are no hidden gaps under the cubes.',cubes:[[0,0,3],[1,0,2],[0,1,1],[1,1,1]],opts:['9','7','6','8'],ans:1,why:'Count each column: 3 + 2 + 1 + 1 = 7 cubes.',
+ steps:[{t:'Split the building into columns.',h:{}},{t:'Count the cubes in each column.',h:{nums:1}},{t:'Add the columns: 3 + 2 + 1 + 1 = 7.',h:{nums:1}},{t:'Correct answer: B (7).',h:{nums:1}}]},
+{q:'Which number is exactly halfway between 20 and 36?',opts:['16','28','30','26'],ans:1,why:'The distance from 20 to 36 is 16, and half of 16 is 8. 20 + 8 = 28.',
+ steps:[{t:'Find the distance between the two numbers.',w:'36 − 20 = <span class=hi>16</span>'},{t:'Halve the distance.',w:'16 ÷ 2 = <span class=hi>8</span>'},{t:'Add it to the smaller number: 20 + 8 = 28. Correct answer: B.',w:'20 + 8 = <span class=hi>28</span>'}]}
+]
+}
+];
+let Q=[];
+let S={sec:null,i:0,picks:[],view:'home',best:{},prog:{}};
+const app=document.getElementById('app');
+function dots(){return `<div class="dots">${Q.map((_,k)=>{const p=S.picks[k];const cls=p==null?'':(p===Q[k].ans?'ok':'bad');return `<span class="${cls} ${k===S.i?'cur':''}">${k+1}</span>`}).join('')}</div>`}
+function go(v){S.view=v;render();save();scrollTo(0,0)}
+function render(){
+  if(S.view==='home')return renderHome();
+  Q=SECS[S.sec].Q;
+  if(S.view==='res')return renderRes();
+  const q=Q[S.i],p=S.picks[S.i],done=p!=null,sec=SECS[S.sec];
+  const fig=q.odd?'':figure(q,{});
+  app.innerHTML=`<div class="top"><span class="tag" style="--c:${sec.col}">${sec.name}</span><span style="display:flex;gap:6px"><button class="ghost" id="over">Start over</button><button class="ghost" id="home">All sections</button></span></div>${dots()}
+  <p class="q">${S.i+1}. ${q.q}</p>${fig?`<div class="fig">${fig}</div>`:''}
+  <div class="opts">${q.opts.map((o,k)=>{let c='',lab='';if(done){if(k===q.ans){c='ok';lab='Correct answer'}else if(k===p){c='bad';lab='Your answer'}}else if(S.sel===k)c='sel';
+    return `<button class="opt ${c}" data-k="${k}" ${done?'disabled':''}><b>${L[k]}</b><span>${typeof o==='string'?o:optSvg(o,q.boxed)}</span><span class="lab">${lab}</span></button>`}).join('')}</div>
+  ${done?`<div class="fb"><h3>${p===q.ans?'Well done, that’s correct!':'Not this one. Here’s why:'}</h3><p>${q.why}</p><button class="btn small" id="ex">Watch the explanation</button></div>`:''}
+  <button class="btn main" id="go" ${!done&&S.sel==null?'disabled':''}>${done?(S.i===Q.length-1?'See my result':'Next'):(S.sel==null?'Choose an answer':'Check answer')}</button>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.k;render()});
+  document.getElementById('go').onclick=()=>{if(!done){S.picks[S.i]=S.sel;S.sel=null;render();save()}else if(S.i<Q.length-1){S.i++;go('q')}else{const n=Q.filter((q,k)=>S.picks[k]===q.ans).length;S.best[S.sec]=Math.max(S.best[S.sec]||0,n);go('res')}};
+  document.getElementById('home').onclick=()=>go('home');
+  document.getElementById('over').onclick=()=>{if(S.over){S.over=0;S.i=0;S.picks=[];S.sel=null;go('q')}else{S.over=1;const b=document.getElementById('over');b.textContent='Tap again to restart';setTimeout(()=>{S.over=0;if(b.isConnected)b.textContent='Start over'},3000)}};
+  const ex=document.getElementById('ex');if(ex)ex.onclick=()=>explain(S.i);
+}
+function renderHome(){
+  app.innerHTML=`<p class="q" style="margin-bottom:4px">Choose a section</p><p class="sub2">Each section has 15 questions. After every answer you can watch how to solve it.</p>
+  <div class="secs">${SECS.map((s,k)=>`<button class="sec" data-s="${k}" style="--c:${s.col}"><i></i><span><b>${s.name}</b><small>${s.sub}</small></span><em>${(()=>{const p=S.prog[k];if(p&&!p.done&&p.picks.filter(x=>x!=null).length)return 'Continue · Q '+(p.i+1);return S.best[k]!=null?'Best '+S.best[k]+'/15':'15 Q'})()}</em></button>`).join('')}</div>`;
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=+b.dataset.s,p=S.prog[k];S.sec=k;S.sel=null;
+    if(p&&!p.done){S.i=p.i;S.picks=p.picks}else{S.i=0;S.picks=[]}go('q')});
+}
+function renderRes(){
+  const n=Q.filter((q,k)=>S.picks[k]===q.ans).length;
+  app.innerHTML=`<div class="res"><span class="tag" style="--c:${SECS[S.sec].col}">${SECS[S.sec].name} · your result</span><h2>${n} out of ${Q.length} correct</h2><div class="meter"><i style="width:${n/Q.length*100}%"></i></div>
+  <div class="row3"><button class="btn" id="again">Try again</button><button class="ghost" id="home">All sections</button></div>
+  ${Q.map((q,k)=>{const p=S.picks[k],ok=p===q.ans;return `<div class="rv"><h4>${k+1}. ${q.q}</h4>
+   <div class="k">Correct: <b class="c">${L[q.ans]}</b>${typeof q.opts[q.ans]==='string'?' · '+q.opts[q.ans]:''} &nbsp; Your answer: <b class="${ok?'c':'y'}">${p==null?'—':L[p]}</b></div>
+   <p>${q.why}</p><button class="btn small" data-x="${k}">Watch the explanation</button></div>`}).join('')}</div>`;
+  document.getElementById('again').onclick=()=>{S.i=0;S.picks=[];S.prog[S.sec]=null;go('q')};
+  document.getElementById('home').onclick=()=>go('home');
+  app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>explain(+b.dataset.x));
+}
+// ---------- explanation sheet ----------
+function explain(k){
+  const q=Q[k];let st=0;const ov=document.createElement('div');ov.className='ov';document.body.appendChild(ov);
+  const close=()=>ov.remove();
+  ov.onclick=e=>{if(e.target===ov)close()};
+  function draw(){
+    const s=q.steps[st],last=st===q.steps.length-1;
+    let vis='';
+    if(s.w)vis=`<div class="work">${s.w}</div>`;
+    else{vis=`<div class="fig">${figure(q,s.h||{})}</div>`;
+      if(!q.odd&&typeof q.opts[0]!=='string')vis+=`<div class="opts" style="grid-template-columns:repeat(4,minmax(0,1fr))">${q.opts.map((o,i)=>`<div class="opt ${s.h&&s.h.fill&&i===q.ans?'ok':''}" style="flex-direction:column;justify-content:center;padding:6px;gap:4px"><b>${L[i]}</b>${typeof o==='string'?o:optSvg(o,q.boxed)}</div>`).join('')}</div>`}
+    ov.innerHTML=`<div class="sheet" role="dialog" aria-label="Explanation"><h2>Explanation</h2><div class="sub">${q.q}</div>${vis}
+    <div class="step">${s.t}</div><div class="bars">${q.steps.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>
+    <div class="row3"><button class="ghost" id="x1">${last?'Replay':'Stop'}</button><button class="ghost" id="x2" ${st?'':'disabled'}>Previous</button><button class="btn" id="x3">${last?'Got it':'Next'}</button></div></div>`;
+    ov.querySelector('#x1').onclick=()=>{if(last){st=0;draw()}else close()};
+    ov.querySelector('#x2').onclick=()=>{if(st){st--;draw()}};
+    ov.querySelector('#x3').onclick=()=>{if(last)close();else{st++;draw()}};
+  }
+  draw();
+}
+function save(){if(S.sec!=null&&S.view!=='home')S.prog[S.sec]={i:S.i,picks:S.picks,done:S.view==='res'};
+  window.claude?.hot?.snapshot?.(()=>S);try{localStorage.setItem('bc_state',JSON.stringify(S))}catch(e){}}
+function start(d){let st=null;try{st=JSON.parse(localStorage.getItem('bc_state'))}catch(e){}
+  if(d&&d.view)st=d;if(st&&st.view)S=Object.assign(S,st);S.prog=S.prog||{};S.best=S.best||{};S.sel=null;render();save()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<style>
+.tag::before{background:var(--c,#ff6b5b)!important}
+.sub2{color:var(--soft);margin:0 0 14px;font-size:15px}
+.secs{display:grid;gap:12px}
+.sec{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;min-height:76px}
+.sec i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--c)}
+.sec span{display:flex;flex-direction:column}
+.sec small{color:var(--soft);font-size:14px}
+.sec em{margin-left:auto;font-style:normal;font-weight:800;font-size:13px;color:var(--soft);white-space:nowrap}
+.sec:focus-visible{outline:3px solid var(--hl)}
+</style>
+</body>
+</html>
