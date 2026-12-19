@@ -279,8 +279,9 @@ function explain(k){
   function draw(){
     const s=q.steps[st],last=st===q.steps.length-1;
     let vis='';const f=figure(q,{});
-    if(s.ans)vis=`<div class="opts"><div class="opt ok"><b>${L[q.ans]}</b><span>${typeof q.opts[q.ans]==='string'?q.opts[q.ans]:optSvg(q.opts[q.ans],q.boxed)}</span></div></div>`;
-    else if(f)vis=`<div class="fig">${f}</div>`;
+    if(s.w)vis=`<div class="work">${s.w}</div>`;
+    else if(s.ans)vis=`<div class="opts"><div class="opt ok"><b>${L[q.ans]}</b><span>${typeof q.opts[q.ans]==='string'?q.opts[q.ans]:optSvg(q.opts[q.ans],q.boxed)}</span></div></div>`;
+    else{const ff=figure(q,s.h||{});if(ff)vis=`<div class="fig">${ff}</div>`}
     ov.innerHTML=`<div class="sheet" role="dialog" aria-label="Explanation"><h2>Explanation</h2><div class="sub">${q.q.replace(/<div class="(tipq|psg)">[\s\S]*?<\/div>/g,'')}</div>${vis}
     <div class="step">${s.t}</div><div class="bars">${q.steps.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>
     <div class="row3"><button class="ghost" id="x1">${last?'Replay':'Stop'}</button><button class="ghost" id="x2" ${st?'':'disabled'}>Previous</button><button class="btn" id="x3">${last?'Got it':'Next'}</button></div></div>`;
