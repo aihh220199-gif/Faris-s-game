@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mawhiba Samples · 3 Levels</title>
+<meta name="claude:search" content="Mawhiba sample questions for levels 1, 2 and 3 with explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1fb,#11132b);--card:light-dark(#fff,#1c1f42);--ink:light-dark(#141737,#eef0ff);--soft:light-dark(#5b6084,#a9aed6);--line:light-dark(#d9ddf0,#33376a);--brand:#2b2fa8;--deep:light-dark(#1b1e6e,#0b0d33);--ok:#18a058;--bad:#d8343a;--hl:#f2b400;--pick:#e9ecff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+.tipq{font-size:14px;font-weight:700;color:var(--soft);border-left:4px solid var(--hl);padding:4px 10px;margin-bottom:10px}
+.psg{font-size:16px;font-weight:600;background:light-dark(#fff7dc,#2a2a40);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.q img,.fig img,.opt img{max-width:100%;height:auto;vertical-align:middle}
+.fig img{max-height:240px}
+.opt img{max-height:90px;background:#fff;border-radius:6px}
+.opts.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.q table,.fig table{border-collapse:collapse;margin:6px 0}
+table.an td{border:2px solid var(--line);padding:6px 10px;text-align:center;font-weight:800;min-width:56px}
+table.an td.col{border:none;min-width:0}
+table.an img{max-height:70px}
+table.ln td{padding:3px 12px;font-weight:800;text-align:center}
+table.ln tr.top td{border-bottom:2.5px solid var(--ink)}
+table.tt{font-size:13px}table.tt th,table.tt td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.qm{color:#e2185b;font-size:20px}
+.cur{font-family:'Dancing Script',cursive;font-size:26px;font-weight:700;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;display:inline-block;margin:4px 0}
+.sticks{display:flex;font-weight:800;font-size:14px}.sticks span{flex:1;text-align:center}
+.cmp{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.cmp img{max-height:50px}
+.legend{font-size:13px;color:var(--soft);margin-top:4px}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;padding:18px 16px 22px}
+.hin{max-width:640px;margin:auto;display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;flex:none}
+header h1{font-size:26px;line-height:1.05;margin:0;font-weight:900}
+header p{margin:2px 0 0;color:#c7caff;font-size:14px}
+main{max-width:640px;margin:-12px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 6px 24px #0b0d3318}
+</style>
+<header><div class="hin">
+<svg class="logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#ff6b5b"/><circle cx="24" cy="24" r="13" fill="#fff"/><circle cx="24" cy="24" r="6" fill="#2b2fa8"/><circle cx="38" cy="9" r="5" fill="#f2b400"/></svg>
+<div><h1>Mawhiba Samples</h1><p>45 questions · 3 levels · learn why after each answer</p></div>
+</div></header>
+<main><div class="card" id="app"></div></main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.tag{font-weight:800;color:var(--brand);font-size:15px;display:flex;align-items:center;gap:6px}
+:root[data-theme=dark] .tag{color:#aab0ff}
+.tag::before{content:"";width:10px;height:14px;background:#ff6b5b;clip-path:polygon(0 0,100% 30%,0 100%)}
+.ghost{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:6px 14px;min-height:40px;font-weight:700}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:6px 0 16px}
+.dots span{aspect-ratio:1;max-width:34px;border-radius:9px;background:var(--pick);color:#4a4f7a;display:grid;place-items:center;font-size:12px;font-weight:800}
+:root[data-theme=dark] .dots span{background:#2a2e5e;color:#c7caff}
+.dots .ok{background:var(--ok);color:#fff}.dots .bad{background:var(--bad);color:#fff}
+.dots .cur{outline:2.5px solid var(--ink);outline-offset:1px}
+.q{font-size:21px;font-weight:800;line-height:1.35;margin:0 0 14px}
+.fig{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;background:light-dark(#fbfcff,#171a3a)}
+.fig svg{display:block;width:100%;height:auto}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;min-height:56px;font-weight:700}
+.opt b{flex:none;width:34px;height:34px;border-radius:10px;background:var(--pick);color:var(--brand);display:grid;place-items:center}
+:root[data-theme=dark] .opt b{background:#2a2e5e;color:#c7caff}
+.opt .lab{margin-left:auto;font-size:13px;font-weight:800}
+.opt.sel{border-color:var(--brand)}
+.opt.ok{border-color:var(--ok)}.opt.ok b{background:var(--ok);color:#fff}.opt.ok .lab{color:var(--ok)}
+.opt.bad{border-color:var(--bad)}.opt.bad b{background:var(--bad);color:#fff}.opt.bad .lab{color:var(--bad)}
+.opt:disabled{cursor:default}
+.opt svg{width:46px;height:46px}
+.fb{border-radius:14px;padding:14px;margin-top:14px;background:light-dark(#f2f4ff,#23275a)}
+.fb h3{margin:0 0 4px;font-size:17px}
+.fb p{margin:0 0 10px}
+.btn{background:var(--deep);color:#fff;border:0;border-radius:14px;padding:12px 18px;min-height:50px;font-weight:800}
+:root[data-theme=dark] .btn{background:#4b50d8}
+.main{width:100%;margin-top:16px}
+.btn:disabled{background:#9aa0bd}
+.btn:focus-visible,.opt:focus-visible,.ghost:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;background:#0b0d33aa;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:9}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;padding:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet h2{margin:0;font-size:22px}
+.sheet .sub{color:var(--soft);font-size:14px;margin:2px 0 12px}
+.step{font-size:18px;font-weight:800;margin:12px 0;min-height:54px}
+.bars{display:flex;gap:6px;margin:6px 0 14px}
+.bars i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.bars i.on{background:var(--brand)}
+.row3{display:flex;gap:8px}.row3 button{flex:1}
+.work{font-size:20px;font-weight:800;text-align:center;padding:10px;line-height:1.7}
+.work .hi{background:#fff2c2;color:#141737;border-radius:8px;padding:0 6px}
+</style>
+
+<style>
+.res h2{font-size:34px;line-height:1.05;margin:4px 0}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0 18px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#ff6b5b,#f2b400)}
+.rv{border-top:1.5px solid var(--line);padding:14px 0}
+.rv h4{margin:0 0 6px;font-size:16px}
+.rv .k{font-size:15px;color:var(--soft)}
+.rv .k b{color:var(--ink)}
+.rv .y{color:var(--bad)}.rv .c{color:var(--ok)}
+.rv p{margin:6px 0 8px;font-size:15px}
+.small{padding:8px 14px;min-height:42px;font-size:15px}
+</style>
+
+<script>
+{
+const C={gold:'#c9a227',pink:'#c2187f',blue:'#2f5fd8',red:'#d93a2b'};
+const L='ABCD';
+// ---------- drawing helpers (SVG strings) ----------
+function shape(t,col,fill,x,y,s){
+  const f=fill?col:'none',w=fill?0:4,h=s/2,cx=x+h,cy=y+h;
+  if(t==='square')return `<rect x="${x+s*.18}" y="${y+s*.18}" width="${s*.64}" height="${s*.64}" fill="${f}" stroke="${col}" stroke-width="${w}"/>`;
+  if(t==='circle')return `<circle cx="${cx}" cy="${cy}" r="${s*.33}" fill="${f}" stroke="${col}" stroke-width="${w}"/>`;
+  if(t==='triangle')return `<polygon points="${cx},${y+s*.16} ${x+s*.86},${y+s*.82} ${x+s*.14},${y+s*.82}" fill="${f}" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  if(t==='diamond')return `<polygon points="${cx},${y+s*.14} ${x+s*.86},${cy} ${cx},${y+s*.86} ${x+s*.14},${cy}" fill="${f}" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  return '';
+}
+const box=(x,y,s,stroke='var(--ink)',sw=2.5)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="4" fill="var(--card)" stroke="${stroke}" stroke-width="${sw}"/>`;
+const qm=(x,y,s)=>`<text x="${x+s/2}" y="${y+s/2+9}" text-anchor="middle" font-size="28" font-weight="900" fill="var(--ink)">?</text>`;
+function dot(c,x,y,s){const p=s*.2,q=s-p;const m={TL:[x+p,y+p],TR:[x+q,y+p],BR:[x+q,y+q],BL:[x+p,y+q]}[c];return `<circle cx="${m[0]}" cy="${m[1]}" r="${s*.1}" fill="${C.red}"/>`}
+function arrow(dir,x,y,s){const r={up:0,right:90,down:180,left:270,upright:45,upleft:315}[dir];const cx=x+s/2,cy=y+s/2;
+  return `<g transform="rotate(${r} ${cx} ${cy})" fill="${C.gold}"><polygon points="${cx},${y+s*.12} ${x+s*.84},${y+s*.46} ${x+s*.62},${y+s*.46} ${x+s*.62},${y+s*.88} ${x+s*.38},${y+s*.88} ${x+s*.38},${y+s*.46} ${x+s*.16},${y+s*.46}"/></g>`}
+function item(it,x,y,s){
+  if(it==='?')return qm(x,y,s);
+  if(it.d)return dot(it.d,x,y,s);
+  if(it.a)return arrow(it.a,x,y,s);
+  return shape(it.t,C[it.c]||it.c,it.f!==false,x+(s-s*(it.z||1))/2,y+(s-s*(it.z||1))/2,s*(it.z||1));
+}
+const svg=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+// figure renderers; hl = highlight spec
+function figSeq(q,hl={}){const n=q.seq.length,s=64,g=12,w=n*s+(n-1)*g;let o='';
+  q.seq.forEach((it,i)=>{const x=i*(s+g),on=hl.cells&&hl.cells.includes(i);o+=(q.boxed?box(x,4,s,on?'var(--hl)':'var(--ink)',on?5:2.5):(on?`<rect x="${x}" y="4" width="${s}" height="${s}" rx="8" fill="none" stroke="var(--hl)" stroke-width="5"/>`:''))+item(it==='?'&&hl.fill?q.opts[q.ans]:it,x,4,s);
+    if(hl.labels&&i<n-1)o+=`<text x="${x+s+g/2}" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="${C.blue}">${hl.labels}</text>`});
+  return svg(w,hl.labels?92:72,o)}
+function figTr(q,hl={}){const s=70,ar=36;const xs=[0,s+ar,2*s+ar+40,3*s+2*ar+40],w=4*s+2*ar+40;let o='';
+  const items=[q.tr[0],q.tr[1],q.tr[2],'?'];
+  items.forEach((it,i)=>{const on=(hl.cells||[]).includes(i);o+=box(xs[i],4,s,on?'var(--hl)':'var(--ink)',on?5:2.5)+item(it==='?'&&hl.fill?q.opts[q.ans]:it,xs[i],4,s)});
+  [0,2].forEach(i=>o+=`<path d="M${xs[i]+s+6} 39h${ar-14}" stroke="var(--ink)" stroke-width="3"/><polygon points="${xs[i]+s+ar-6},39 ${xs[i]+s+ar-16},33 ${xs[i]+s+ar-16},45" fill="var(--ink)"/>`);
+  return svg(w,80,o)}
+function figGrid(q,hl={}){const s=78,w=3*s;let o='';
+  q.grid.forEach((r,ri)=>r.forEach((it,ci)=>{o+=box(ci*s,ri*s,s,'var(--line)',2)+(typeof it==='number'||(it==='?'&&q.num)?`<text x="${ci*s+s/2}" y="${ri*s+s/2+11}" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">${it==='?'&&hl.fill?q.opts[q.ans]:it}</text>`:item(it==='?'&&hl.fill?q.opts[q.ans]:it,ci*s,ri*s,s))}));
+  const cols=['#2f5fd8','#2f5fd8','#f2b400'];
+  (hl.rows||[]).forEach(ri=>o+=`<rect x="3" y="${ri*s+3}" width="${w-6}" height="${s-6}" rx="8" fill="none" stroke="${ri===2?'#f2b400':'#2f5fd8'}" stroke-width="5"/>`);
+  (hl.cols||[]).forEach(ci=>o+=`<rect x="${ci*s+6}" y="6" width="${s-12}" height="${3*s-12}" rx="8" fill="none" stroke="${C.red}" stroke-width="4"/>`);
+  let side='';
+  if(hl.sums){side=hl.sums.map((t,i)=>`<text x="${w+16}" y="${i*s+s/2+7}" font-size="19" font-weight="800" fill="${i===2?C.ok||'#18a058':'#2f5fd8'}">${t}</text>`).join('')}
+  return svg(hl.sums?w+130:w,3*s,o+side)}
+function figOdd(q,hl={}){const s=72,g=14;let o='';
+  q.opts.forEach((it,i)=>{const x=i*(s+g);o+=box(x,4,s,(hl.cells||[]).includes(i)?'var(--hl)':'var(--line)',(hl.cells||[]).includes(i)?5:2)+item(it,x,4,s)+`<text x="${x+s/2}" y="98" text-anchor="middle" font-size="15" font-weight="800" fill="var(--soft)">${L[i]}${hl.tags?' · '+hl.tags[i]:''}</text>`});
+  return svg(4*s+3*g,106,o)}
+const optSvg=(it,bx)=>svg(64,64,(bx?box(2,2,60):'')+item(it,0,0,64));
+function figure(q,hl){if(q.fig!==undefined)return q.fig;if(q.lever)return figLever(q,hl);if(q.gears)return figGears(q,hl);if(q.cubes)return figCubes(q,hl);if(q.rect)return figRect(q,hl);if(q.squares)return figSquares(q,hl);if(q.pizza)return figPizza(q,hl);if(q.bag)return figBag(q,hl);if(q.seq)return figSeq(q,hl);if(q.tr)return figTr(q,hl);if(q.grid)return figGrid(q,hl);if(q.odd)return figOdd(q,hl);return ''}
+
+const R=(t,c,f=true,z)=>({t,c,f,z});
+// ---------- extra figures ----------
+function figLever(q,hl={}){const W=360,cx=180,u=40,by=70;let o='';
+  o+=`<line x1="16" y1="${by}" x2="${W-16}" y2="${by}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
+  for(let p=-4;p<=4;p++)o+=`<line x1="${cx+p*u}" y1="${by-6}" x2="${cx+p*u}" y2="${by+6}" stroke="var(--ink)" stroke-width="2"/>`;
+  o+=`<polygon points="${cx},${by+4} ${cx+20},${by+40} ${cx-20},${by+40}" fill="${C.gold}"/>`;
+  q.lever.forEach(b=>{const x=cx+b.pos*u;const lab=b.label==='?'&&hl.fill?q.opts[q.ans].replace(' kg',''):b.label;
+    o+=`<rect x="${x-17}" y="${by-38}" width="34" height="34" rx="4" fill="${C[b.col]}"/><text x="${x}" y="${by-14}" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${lab}</text>`;
+    if(hl.dist)o+=`<text x="${x}" y="${by+26}" text-anchor="middle" font-size="15" font-weight="800" fill="${C.red}">${Math.abs(b.pos)}</text>`;
+    if(hl.prod&&b.prod)o+=`<text x="${x}" y="${by-48}" text-anchor="middle" font-size="15" font-weight="800" fill="${b.col==='blue'?C.blue:C.red}">${b.label==='?'&&!hl.fill?'? × '+Math.abs(b.pos):b.prod}</text>`;
+    if(hl.cells&&hl.cells.includes(b.label))o+=`<rect x="${x-22}" y="${by-43}" width="44" height="44" rx="7" fill="none" stroke="var(--hl)" stroke-width="4"/>`;});
+  if(hl.dist){o+=`<text x="${cx}" y="${by+58}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--soft)">distance from the pivot</text>`}
+  return svg(W,by+64,o)}
+function gear(x,y,r,col,n){let t='';for(let k=0;k<10;k++){const a=k*36*Math.PI/180;t+=`<rect x="${x-6}" y="${y-r-9}" width="12" height="14" rx="2" fill="${col}" transform="rotate(${k*36} ${x} ${y})"/>`}
+  return t+`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#fff"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="900" fill="#141737">${n}</text>`}
+function figGears(q,hl={}){const r=34,ys=56,xs=[60,150,240];const cols=[C.red,C.blue,C.gold];let o='';
+  xs.forEach((x,i)=>{o+=gear(x,ys,r,cols[i],i+1);if(hl.ring===i+1)o+=`<circle cx="${x}" cy="${ys}" r="${r+14}" fill="none" stroke="${C.ok||'#18a058'}" stroke-width="5"/>`;
+    const lb=(hl.labels||[])[i];if(lb)o+=`<text x="${x}" y="${ys+r+36}" text-anchor="middle" font-size="30" font-weight="900" fill="${lb==='opposite'?C.red:C.blue}">${lb==='with'?'↻':'↺'}</text>`});
+  return svg(300,ys+r+44,o)}
+// ---------- math figures ----------
+function isoCube(cx,cy,a,lab){const h=a*0.5,c1='#f6a9d6',c2='#d0479b',c3='#e877b9';
+  const top=`${cx},${cy-h} ${cx+a},${cy} ${cx},${cy+h} ${cx-a},${cy}`;
+  const left=`${cx-a},${cy} ${cx},${cy+h} ${cx},${cy+h+a*1.1} ${cx-a},${cy+a*1.1}`;
+  const right=`${cx+a},${cy} ${cx},${cy+h} ${cx},${cy+h+a*1.1} ${cx+a},${cy+a*1.1}`;
+  return `<polygon points="${top}" fill="${c1}" stroke="#6b1048" stroke-width="2"/><polygon points="${left}" fill="${c2}" stroke="#6b1048" stroke-width="2"/><polygon points="${right}" fill="${c3}" stroke="#6b1048" stroke-width="2"/>`+(lab?`<text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="17" font-weight="900" fill="#141737">${lab}</text>`:'')}
+function figCubes(q,hl={}){const a=30,ox=150,oy=110;let o='';const cols=q.cubes.slice().sort((p,r)=>(p[0]+p[1])-(r[0]+r[1]));
+  cols.forEach(([x,y,hgt])=>{for(let z=0;z<hgt;z++){const cx=ox+(x-y)*a,cy=oy+(x+y)*a*0.5-z*a*1.1;o+=isoCube(cx,cy,a,hl.nums&&z===hgt-1?hgt:'')}});
+  return svg(300,220,o)}
+function figRect(q,hl={}){const W=300,x0=60,y0=20,w=180,h=104;let o=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#d9ecfb" stroke="var(--ink)" stroke-width="3"/>`;
+  const sides=[[x0,y0,x0+w,y0],[x0+w,y0,x0+w,y0+h],[x0,y0+h,x0+w,y0+h],[x0,y0,x0,y0+h]];
+  (hl.sides||[]).forEach(i=>{const s=sides[i];o+=`<line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}" stroke="${C.red}" stroke-width="6" stroke-linecap="round"/>`});
+  o+=`<text x="${x0+w/2}" y="${y0+h+26}" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)">7</text><text x="${x0-18}" y="${y0+h/2+7}" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)">4</text>`;
+  if(hl.all)o+=`<text x="${x0+w/2}" y="${y0-4}" text-anchor="middle" font-size="18" font-weight="900" fill="${C.red}">7</text><text x="${x0+w+18}" y="${y0+h/2+7}" text-anchor="middle" font-size="18" font-weight="900" fill="${C.red}">4</text>`;
+  return svg(W,y0+h+36,o)}
+function figSquares(q,hl={}){const s=34,cols=6,rows=4,x0=40;let o='';const fills=['#f8c8e4','#fbe7a1'];
+  for(let r=0;r<rows;r++){for(let c=0;c<cols;c++){const f=hl.rows&&r<hl.rows?fills[r%2]:'#d9ecfb';o+=`<rect x="${x0+c*s}" y="${r*s+4}" width="${s}" height="${s}" fill="${f}" stroke="#1b1e6e" stroke-width="1.5"/>`}
+    if(hl.rows&&r<hl.rows)o+=`<text x="${x0-16}" y="${r*s+4+s/2+7}" text-anchor="middle" font-size="18" font-weight="900" fill="${C.blue}">6</text>`}
+  return svg(x0+cols*s+10,rows*s+10,o)}
+function figPizza(q,hl={}){const cx=90,cy=90,r=80;let o='';for(let k=0;k<8;k++){const a1=(k*45-90)*Math.PI/180,a2=((k+1)*45-90)*Math.PI/180;const eaten=k<3;
+  const col=eaten?(hl.eaten?'#cfd3e6':'#f5b041'):(hl.left?'#f7c948':'#f5b041');
+  o+=`<path d="M${cx} ${cy} L${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)} A${r} ${r} 0 0 1 ${cx+r*Math.cos(a2)} ${cy+r*Math.sin(a2)} Z" fill="${col}" stroke="#8a4b08" stroke-width="2"/>`;
+  if(!(eaten&&hl.eaten))o+=`<circle cx="${cx+r*.55*Math.cos((a1+a2)/2)}" cy="${cy+r*.55*Math.sin((a1+a2)/2)}" r="7" fill="#c0392b"/>`}
+  if(hl.frac)o+=`<text x="230" y="80" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">${hl.frac}</text><line x1="205" y1="92" x2="255" y2="92" stroke="var(--ink)" stroke-width="3"/><text x="230" y="124" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">8</text>`;
+  return svg(280,184,o)}
+function figBag(q,hl={}){let o=`<path d="M30 40 Q20 150 60 160 L240 160 Q280 150 270 40 Z" fill="light-dark(#f1e3c8,#3a3150)" stroke="#8a6a3a" stroke-width="3"/>`;
+  const balls=[['red',5],['blue',2],['gold',1]];let i=0;balls.forEach(([c,n])=>{for(let k=0;k<n;k++){const x=62+(i%5)*44,y=80+Math.floor(i/5)*46;o+=`<circle cx="${x}" cy="${y}" r="18" fill="${c==='gold'?'#f2c200':C[c]}" stroke="#0002" stroke-width="2"/>`;i++}});
+  if(hl.count)o+=`<text x="150" y="190" text-anchor="middle" font-size="17" font-weight="900" fill="var(--ink)">red 5 · blue 2 · yellow 1</text>`;
+  return svg(300,hl.count?200:172,o)}
+
+const SECS=[{"name": "Level 1", "sub": "Grades 3 – 5 · Faris's level", "col": "#ff6b5b", "Q": [{"q": "What is the shape that should replace the question mark (?)?", "fig": "<img src='img/l1q1.png' style='width:100%;max-width:572px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 3, "why": "Count the wavy lines: each picture has fewer wavy lines than the one before. The next picture keeps only one wavy line, on the left side.", "steps": [{"t": "Count the wavy lines: each picture has fewer wavy lines than the one before."}, {"t": "The next picture keeps only one wavy line, on the left side."}, {"t": "Correct answer: D.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 1</div>"}, {"q": "What is the shape that should replace the question mark (?)?", "fig": "<img src='img/l1q2.png' style='width:100%;max-width:585px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 3, "why": "One line is added inside the circle at each step. The first circle has 2 lines, so the missing circle has 3 lines, and the next one has 4 (a full rectangle).", "steps": [{"t": "One line is added inside the circle at each step."}, {"t": "The first circle has 2 lines, so the missing circle has 3 lines, and the next one has 4 (a full rectangle)."}, {"t": "Correct answer: D.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 2</div>"}, {"q": "There is a logical relation among the shapes below except for one shape. Which is it?", "fig": "<img src='img/l1q3.png' style='width:100%;max-width:583px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 1, "why": "A, C and D are the same spiral, just turned around. B is a mirror picture of the spiral, so it is the odd one out.", "steps": [{"t": "A, C and D are the same spiral, just turned around."}, {"t": "B is a mirror picture of the spiral, so it is the odd one out."}, {"t": "Correct answer: B.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 3</div>"}, {"q": "What is the shape that should replace the question mark (?)?", "fig": "<img src='img/l1q4.png' style='width:100%;max-width:563px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 0, "why": "In every row and every column the red dot sits in a different place. The place that is missing in the last row is the top-left corner.", "steps": [{"t": "In every row and every column the red dot sits in a different place."}, {"t": "The place that is missing in the last row is the top-left corner."}, {"t": "Correct answer: A.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 4</div>"}, {"q": "Find the weight in the fourth scale.", "fig": "<img src='img/l1q5.png' style='width:100%;max-width:583px;display:block;margin:0 auto'>", "opts": ["27 KG", "26 KG", "35 KG", "54 KG"], "ans": 0, "why": "Add the three scales: 20 + 10 + 24 = 54. That counts every thing twice. So all three things together weigh 54 ÷ 2 = 27 kg.", "steps": [{"t": "Add the three scales: 20 + 10 + 24 = 54."}, {"t": "That counts every thing twice."}, {"t": "So all three things together weigh 54 ÷ 2 = 27 kg."}, {"t": "Correct answer: A.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 5</div>"}, {"q": "A person's weight is 100 kg, and every week he loses 2.5 kg of his weight. In which week will his weight be 80 kg?", "fig": "", "opts": ["second", "fourth", "sixth", "eighth"], "ans": 3, "why": "He must lose 100 − 80 = 20 kg. 20 ÷ 2.5 = 8, so it takes 8 weeks.", "steps": [{"t": "He must lose 100 − 80 = 20 kg."}, {"t": "20 ÷ 2.5 = 8, so it takes 8 weeks."}, {"t": "Correct answer: D.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 6</div>"}, {"q": "Which number should replace the question marks so the scale looks like the picture?", "fig": "<img src='img/l1q7.png' style='width:100%;max-width:546px;display:block;margin:0 auto'>", "opts": ["4", "5", "6", "7"], "ans": 0, "why": "The left side is lower, so it is heavier: 4 + 4 + 5 = 13. The right side must be lighter than 13. Three 4s make 12 (lighter). Three 5s make 15 (too heavy). So the answer is 4.", "steps": [{"t": "The left side is lower, so it is heavier: 4 + 4 + 5 = 13."}, {"t": "The right side must be lighter than 13."}, {"t": "Three 4s make 12 (lighter)."}, {"t": "Three 5s make 15 (too heavy)."}, {"t": "So the answer is 4."}, {"t": "Correct answer: A.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 7</div>"}, {"q": "The shapes are made of wooden sticks. How many sticks are needed to make 13 triangles in one line?", "fig": "<img src='img/l1q8.png' style='width:100%;max-width:554px;display:block;margin:0 auto'>", "opts": ["24", "25", "26", "27"], "ans": 3, "why": "1 triangle needs 3 sticks, and every new triangle adds 2 sticks. 3 + 12 × 2 = 27 sticks.", "steps": [{"t": "1 triangle needs 3 sticks, and every new triangle adds 2 sticks."}, {"t": "3 + 12 × 2 = 27 sticks."}, {"t": "Correct answer: D.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 8</div>"}, {"q": "A piece of wood is put inside a container of water. Which picture is correct?", "fig": "<img src='img/l1q9.png' style='width:100%;max-width:610px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 3, "why": "Wood is lighter than water, so it floats on top of the water.", "steps": [{"t": "Wood is lighter than water, so it floats on top of the water."}, {"t": "Correct answer: D.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 9</div>"}, {"q": "Which of the following shows the life cycle of a butterfly?", "fig": "<img src='img/l1q10.png' style='width:100%;max-width:591px;display:block;margin:0 auto'>", "opts": ["2 – 3 – 5 – 1 – 4", "4 – 5 – 3 – 1 – 2", "3 – 1 – 4 – 5 – 2", "3 – 2 – 4 – 1 – 5"], "ans": 2, "why": "Egg (3), then caterpillar (1), then pupa (4), then the butterfly comes out (5), then the butterfly (2).", "steps": [{"t": "Egg (3), then caterpillar (1), then pupa (4), then the butterfly comes out (5), then the butterfly (2)."}, {"t": "Correct answer: C.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 10</div>"}, {"q": "When the moon is between the Sun and the Earth, as shown, we call this:", "fig": "<img src='img/l1q11.png' style='width:100%;max-width:514px;display:block;margin:0 auto'>", "opts": ["Tides", "Lunar eclipse", "Solar eclipse", "Nothing happens"], "ans": 2, "why": "The moon blocks the Sun's light from the Earth. That is a solar eclipse.", "steps": [{"t": "The moon blocks the Sun's light from the Earth."}, {"t": "That is a solar eclipse."}, {"t": "Correct answer: C.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 11</div>"}, {"q": "One balloon is filled with helium and the other with air. Which picture shows the two balloons correctly?", "fig": "<img src='img/l1q12.png' style='width:100%;max-width:598px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 1, "why": "Helium is lighter than air, so the helium balloon floats higher.", "steps": [{"t": "Helium is lighter than air, so the helium balloon floats higher."}, {"t": "Correct answer: B.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 12</div>"}, {"q": "Choose the pair with the same relationship as frame : picture.", "fig": "<img src='img/l1q13.png' style='width:100%;max-width:473px;display:block;margin:0 auto'>", "opts": ["fence : house", "book : shelf", "head : hat", "colors : paintbrush"], "ans": 0, "why": "A frame goes around a picture, and a fence goes around a house.", "steps": [{"t": "A frame goes around a picture, and a fence goes around a house."}, {"t": "Correct answer: A.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 13</div>"}, {"q": "Choose the pair with the same relationship as poison : death.", "fig": "<img src='img/l1q14.png' style='width:100%;max-width:480px;display:block;margin:0 auto'>", "opts": ["success : failure", "failure : setback", "medicine : disease", "hard work : success"], "ans": 3, "why": "Poison causes death, and hard work causes success (cause and result).", "steps": [{"t": "Poison causes death, and hard work causes success (cause and result)."}, {"t": "Correct answer: D.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 14</div>"}, {"q": "Choose the pair with the same relationship as finger : nail.", "fig": "<img src='img/l1q15.png' style='width:100%;max-width:429px;display:block;margin:0 auto'>", "opts": ["apple : fruit", "word : letter", "young man : child", "brain : head"], "ans": 1, "why": "A nail is a part of a finger, and a letter is a part of a word (the whole comes first).", "steps": [{"t": "A nail is a part of a finger, and a letter is a part of a word (the whole comes first)."}, {"t": "Correct answer: B.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 1 · Sample question 15</div>"}]}, {"name": "Level 2", "sub": "Grades 6 – 8 · harder", "col": "#2f5fd8", "Q": [{"q": "What is the shape that should replace the question mark (?)?", "fig": "<img src='img/l2q1.png' style='width:100%;max-width:575px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 0, "why": "In the first pair, every square moves down one place, and the bottom one goes back to the top. Do the same to the third shape: empty on top, grid in the middle, blue at the bottom.", "steps": [{"t": "In the first pair, every square moves down one place, and the bottom one goes back to the top."}, {"t": "Do the same to the third shape: empty on top, grid in the middle, blue at the bottom."}, {"t": "Correct answer: A.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 1</div>"}, {"q": "What is the suitable number so that all the shapes follow the same rule?", "fig": "<img src='img/l2q2.png' style='width:100%;max-width:545px;display:block;margin:0 auto'>", "opts": ["12", "8", "20", "6"], "ans": 3, "why": "Multiply the two bottom numbers and halve: 5 × 8 = 40, half is 20. 8 × 4 = 32, half is 16. So 8 × ? must be 48, and ? = 6.", "steps": [{"t": "Multiply the two bottom numbers and halve: 5 × 8 = 40, half is 20."}, {"t": "8 × 4 = 32, half is 16."}, {"t": "So 8 × ? must be 48, and ? = 6."}, {"t": "Correct answer: D.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 2</div>"}, {"q": "How many triangles are in the figure?", "fig": "<img src='img/l2q3.png' style='width:100%;max-width:555px;display:block;margin:0 auto'>", "opts": ["16", "12", "18", "20"], "ans": 0, "why": "Count small triangles first, then triangles made of two or more pieces. Mark each one as you count. There are 16 in all.", "steps": [{"t": "Count small triangles first, then triangles made of two or more pieces."}, {"t": "Mark each one as you count."}, {"t": "There are 16 in all."}, {"t": "Correct answer: A.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 3</div>"}, {"q": "Choose the missing numbers in the figure.", "fig": "<img src='img/l2q4.png' style='width:100%;max-width:603px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 2, "why": "Each row adds the same number each time. Row 2 adds 3: 32, 35, 38. Row 3 adds 4: 42, 46, 50. Row 4 adds 5: 33, 38. So the missing numbers are 38, 46 and 33.", "steps": [{"t": "Each row adds the same number each time."}, {"t": "Row 2 adds 3: 32, 35, 38."}, {"t": "Row 3 adds 4: 42, 46, 50."}, {"t": "Row 4 adds 5: 33, 38."}, {"t": "So the missing numbers are 38, 46 and 33."}, {"t": "Correct answer: C.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 4</div>"}, {"q": "What fraction of the circle is shaded?", "fig": "<img src='img/l2q5.png' style='width:100%;max-width:399px;display:block;margin:0 auto'>", "opts": ["3/8", "3/4", "2/8", "8/3"], "ans": 0, "why": "The circle has 8 equal parts and 3 are shaded: 3/8.", "steps": [{"t": "The circle has 8 equal parts and 3 are shaded: 3/8."}, {"t": "Correct answer: A.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 5</div>"}, {"q": "In the balance, what is the value of one square?", "fig": "<img src='img/l2q6.png' style='width:100%;max-width:409px;display:block;margin:0 auto'>", "opts": ["4", "5", "6", "7"], "ans": 2, "why": "Left: 3 squares + 5. Right: 2 squares + 11. Take 2 squares off both sides: 1 square + 5 = 11, so 1 square = 6.", "steps": [{"t": "Left: 3 squares + 5."}, {"t": "Right: 2 squares + 11."}, {"t": "Take 2 squares off both sides: 1 square + 5 = 11, so 1 square = 6."}, {"t": "Correct answer: C.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 6</div>"}, {"q": "What fraction of the triangle is shaded?", "fig": "<img src='img/l2q7.png' style='width:100%;max-width:406px;display:block;margin:0 auto'>", "opts": ["1/8", "1/12", "3/8", "3/12"], "ans": 0, "why": "Count the equal parts the triangle is cut into, then count the shaded ones. The shaded part is 1 of 8 equal parts.", "steps": [{"t": "Count the equal parts the triangle is cut into, then count the shaded ones."}, {"t": "The shaded part is 1 of 8 equal parts."}, {"t": "Correct answer: A.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 7</div>"}, {"q": "Which numbers complete the figure?", "fig": "<img src='img/l2q8.png' style='width:100%;max-width:558px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 1, "why": "The left side matches the right side. On the right, 9 goes to 8 and then to 5. On the left, the numbers go 15, then 12, then 11.", "steps": [{"t": "The left side matches the right side."}, {"t": "On the right, 9 goes to 8 and then to 5."}, {"t": "On the left, the numbers go 15, then 12, then 11."}, {"t": "Correct answer: B.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 8</div>"}, {"q": "If gear A turns three quarters of a circle clockwise, what will gear B look like?", "fig": "<img src='img/l2q9.png' style='width:100%;max-width:583px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 2, "why": "Both gears sit on the same track, so B turns the same way as A: three quarters clockwise. The arrow pointing left turns to point up, then right, then down.", "steps": [{"t": "Both gears sit on the same track, so B turns the same way as A: three quarters clockwise."}, {"t": "The arrow pointing left turns to point up, then right, then down."}, {"t": "Correct answer: C.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 9</div>"}, {"q": "If gear A turns clockwise, then gears B and C:", "fig": "<img src='img/l2q10.png' style='width:100%;max-width:619px;display:block;margin:0 auto'>", "opts": ["Both turn clockwise", "Both turn counterclockwise", "A clockwise, B counterclockwise", "B clockwise, A counterclockwise"], "ans": 1, "why": "Gears that touch turn the opposite way. B and C both touch A, so both turn counterclockwise.", "steps": [{"t": "Gears that touch turn the opposite way."}, {"t": "B and C both touch A, so both turn counterclockwise."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 10</div>"}, {"q": "A half-full glass of water is on the dashboard of a car turning right. How will the water surface look?", "fig": "<img src='img/l2q11.png' style='width:100%;max-width:597px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 1, "why": "When a car turns right, things inside are pushed to the left. So the water goes higher on the left side.", "steps": [{"t": "When a car turns right, things inside are pushed to the left."}, {"t": "So the water goes higher on the left side."}, {"t": "Correct answer: B.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 11</div>"}, {"q": "Iron bar A is joined to iron bar B, which has coins stuck on with wax. If bar A is heated, which coins fall first?", "fig": "<img src='img/l2q12.png' style='width:100%;max-width:589px;display:block;margin:0 auto'>", "opts": ["1 and 2", "3 and 4", "2 and 3", "4 and 1"], "ans": 2, "why": "The heat travels from bar A into bar B where they touch. Coins 2 and 3 are closest, so their wax melts first.", "steps": [{"t": "The heat travels from bar A into bar B where they touch."}, {"t": "Coins 2 and 3 are closest, so their wax melts first."}, {"t": "Correct answer: C.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 12</div>"}, {"q": "sentence : paragraph is like word : ?", "fig": "<img src='img/l2q13.png' style='width:100%;max-width:594px;display:block;margin:0 auto'>", "opts": ["letter", "sentence", "essay", "book"], "ans": 1, "why": "Sentences make a paragraph, and words make a sentence.", "steps": [{"t": "Sentences make a paragraph, and words make a sentence."}, {"t": "Correct answer: B.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 13</div>"}, {"q": "cockroach → mouse → cat is like rabbit → snake → ?", "fig": "<img src='img/l2q14.png' style='width:100%;max-width:562px;display:block;margin:0 auto'>", "opts": ["Hawk", "Human", "Fish", "Rat"], "ans": 0, "why": "Each one is eaten by the next. A snake eats a rabbit, and a hawk eats a snake.", "steps": [{"t": "Each one is eaten by the next."}, {"t": "A snake eats a rabbit, and a hawk eats a snake."}, {"t": "Correct answer: A.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 14</div>"}, {"q": "room → bed → pillow is like classroom → ? → books", "fig": "<img src='img/l2q15.png' style='width:100%;max-width:578px;display:block;margin:0 auto'>", "opts": ["school", "table", "teacher", "board"], "ans": 1, "why": "A room has a bed, and on the bed is a pillow. A classroom has a table, and on the table are books.", "steps": [{"t": "A room has a bed, and on the bed is a pillow."}, {"t": "A classroom has a table, and on the table are books."}, {"t": "Correct answer: B.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 2 · Sample question 15</div>"}]}, {"name": "Level 3", "sub": "Grade 9 – 10 · hardest", "col": "#16a36a", "Q": [{"q": "What is the shape that should replace the question mark (?)?", "fig": "<img src='img/l3q1.png' style='width:100%;max-width:581px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 1, "why": "The curve switches sides every time, so next it is on the left. The split circle switches top and bottom, so it goes on top. The other circle goes empty, dot, filled, empty… so next it has a dot.", "steps": [{"t": "The curve switches sides every time, so next it is on the left."}, {"t": "The split circle switches top and bottom, so it goes on top."}, {"t": "The other circle goes empty, dot, filled, empty… so next it has a dot."}, {"t": "Correct answer: B.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 1</div>"}, {"q": "What is the shape that should replace the question mark (?)?", "fig": "<img src='img/l3q2.png' style='width:100%;max-width:586px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 3, "why": "Look at how the colours move from tower to tower and follow the same change once more. The next tower is blue on top and red at the bottom.", "steps": [{"t": "Look at how the colours move from tower to tower and follow the same change once more."}, {"t": "The next tower is blue on top and red at the bottom."}, {"t": "Correct answer: D.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 2</div>"}, {"q": "Which cube can be made by folding the net?", "fig": "<img src='img/l3q3.png' style='width:100%;max-width:572px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 2, "why": "Faces that are opposite in the net can never touch. Only cube C shows three faces that sit next to each other in the net.", "steps": [{"t": "Faces that are opposite in the net can never touch."}, {"t": "Only cube C shows three faces that sit next to each other in the net."}, {"t": "Correct answer: C.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 3</div>"}, {"q": "What is the suitable number so that all the shapes follow the same rule?", "fig": "<img src='img/l3q4.png' style='width:100%;max-width:554px;display:block;margin:0 auto'>", "opts": ["7", "2", "10", "14"], "ans": 1, "why": "Add the two bottom numbers, then divide by the top number: (10 + 10) ÷ 4 = 5, (6 + 6) ÷ 1 = 12, so (7 + 7) ÷ 7 = 2.", "steps": [{"t": "Add the two bottom numbers, then divide by the top number: (10 + 10) ÷ 4 = 5, (6 + 6) ÷ 1 = 12, so (7 + 7) ÷ 7 = 2."}, {"t": "Correct answer: B.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 4</div>"}, {"q": "The shaded part is 10 cm². The rectangle and the circle have the same area. Find the area of the rectangle.", "fig": "<img src='img/l3q5.png' style='width:100%;max-width:439px;display:block;margin:0 auto'>", "opts": ["20 cm²", "10 cm²", "30 cm²", "40 cm²"], "ans": 3, "why": "The shaded part is a quarter of the circle: 10 × 4 = 40 cm². The rectangle is the same: 40 cm².", "steps": [{"t": "The shaded part is a quarter of the circle: 10 × 4 = 40 cm²."}, {"t": "The rectangle is the same: 40 cm²."}, {"t": "Correct answer: D.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 5</div>"}, {"q": "What is the area of the shaded part?", "fig": "<img src='img/l3q6.png' style='width:100%;max-width:438px;display:block;margin:0 auto'>", "opts": ["24 cm²", "12 cm²", "20 cm²", "18 cm²"], "ans": 3, "why": "The rectangle is 6 × 8 = 48 cm², cut into 8 equal triangles of 6 cm² each. 3 are shaded: 3 × 6 = 18 cm².", "steps": [{"t": "The rectangle is 6 × 8 = 48 cm², cut into 8 equal triangles of 6 cm² each."}, {"t": "3 are shaded: 3 × 6 = 18 cm²."}, {"t": "Correct answer: D.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 6</div>"}, {"q": "The thermometer shows the temperature at 6:30 a.m. It goes up 1°C every 30 minutes. When will it reach 20°C?", "fig": "<img src='img/l3q7.png' style='width:100%;max-width:569px;display:block;margin:0 auto'>", "opts": ["8:15", "7:30", "7:45", "8:00"], "ans": 0, "why": "The arrow shows 16.5°C. It needs 3.5°C more, which is 3.5 × 30 = 105 minutes (1 hour 45 minutes). 6:30 + 1:45 = 8:15.", "steps": [{"t": "The arrow shows 16.5°C."}, {"t": "It needs 3.5°C more, which is 3.5 × 30 = 105 minutes (1 hour 45 minutes)."}, {"t": "6:30 + 1:45 = 8:15."}, {"t": "Correct answer: A.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 7</div>"}, {"q": "Which pair of shapes is the lightest?", "fig": "<img src='img/l3q8.png' style='width:100%;max-width:580px;display:block;margin:0 auto'>", "opts": ["A", "B", "C", "D"], "ans": 0, "why": "2 circles = 1 triangle. The triangle is heavier than a square + a circle, so a square is lighter than a circle. A star + a circle is lighter than a circle + a square, so a star is lighter than a square. The star is the lightest, so two stars is the lightest pair.", "steps": [{"t": "2 circles = 1 triangle."}, {"t": "The triangle is heavier than a square + a circle, so a square is lighter than a circle."}, {"t": "A star + a circle is lighter than a circle + a square, so a star is lighter than a square."}, {"t": "The star is the lightest, so two stars is the lightest pair."}, {"t": "Correct answer: A.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 8</div>"}, {"q": "If pulley A turns counterclockwise, how many pulleys turn clockwise?", "fig": "<img src='img/l3q9.png' style='width:100%;max-width:429px;display:block;margin:0 auto'>", "opts": ["2", "3", "5", "6"], "ans": 2, "why": "A straight belt keeps the same direction, and a crossed belt changes it. Follow each belt from A and mark the direction of every pulley.", "steps": [{"t": "A straight belt keeps the same direction, and a crossed belt changes it."}, {"t": "Follow each belt from A and mark the direction of every pulley."}, {"t": "Correct answer: C.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 9</div>"}, {"q": "How many switches must be closed for at least two lamps to light?", "fig": "<img src='img/l3q10.png' style='width:100%;max-width:418px;display:block;margin:0 auto'>", "opts": ["1", "3", "2", "4"], "ans": 2, "why": "Each lamp lights only when the switch on its own row is closed. To light two lamps, close two switches.", "steps": [{"t": "Each lamp lights only when the switch on its own row is closed."}, {"t": "To light two lamps, close two switches."}, {"t": "Correct answer: C.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 10</div>"}, {"q": "Which animal's number is equal to the average of all the animals?", "fig": "<img src='img/l3q11.png' style='width:100%;max-width:442px;display:block;margin:0 auto'>", "opts": ["Horse", "Giraffe", "Zebra", "Gazelle"], "ans": 2, "why": "3 + 4 + 5 + 8 = 20, and 20 ÷ 4 = 5. The zebra has 5.", "steps": [{"t": "3 + 4 + 5 + 8 = 20, and 20 ÷ 4 = 5."}, {"t": "The zebra has 5."}, {"t": "Correct answer: C.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 11</div>"}, {"q": "Five hanging balls collide as shown. Which statement is correct?", "fig": "<img src='img/l3q12.png' style='width:100%;max-width:609px;display:block;margin:0 auto'>", "opts": ["3 balls move while 2 remain still", "1 ball moves while 4 remain still", "4 balls move while 1 remains still", "2 balls move while 3 remain still"], "ans": 2, "why": "The same number of balls swings out as the number that hits. Four balls hit, so four balls move and one stays still.", "steps": [{"t": "The same number of balls swings out as the number that hits."}, {"t": "Four balls hit, so four balls move and one stays still."}, {"t": "Correct answer: C.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 12</div>"}, {"q": "water → heating → steam is like wheat → grinding → ?", "fig": "<img src='img/l3q13.png' style='width:100%;max-width:572px;display:block;margin:0 auto'>", "opts": ["salt", "sugar", "rice", "flour"], "ans": 3, "why": "Heating water makes steam, and grinding wheat makes flour.", "steps": [{"t": "Heating water makes steam, and grinding wheat makes flour."}, {"t": "Correct answer: D.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 13</div>"}, {"q": "If all Japanese people speak English, and all English speakers travel by train, then:", "fig": "", "opts": ["All Japanese people travel by train", "Some Japanese people travel by train", "Japanese people don't prefer their native language", "Some Japanese people speak Arabic"], "ans": 0, "why": "Every Japanese person speaks English, and every English speaker travels by train, so every Japanese person travels by train.", "steps": [{"t": "Every Japanese person speaks English, and every English speaker travels by train, so every Japanese person travels by train."}, {"t": "Correct answer: A.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 14</div>"}, {"q": "If the circle is a triangle, and the rectangle has four sides, then the circle has:", "fig": "", "opts": ["No sides", "3 sides", "5 sides", "2 sides"], "ans": 1, "why": "In this pretend world the circle is a triangle, and a triangle has 3 sides.", "steps": [{"t": "In this pretend world the circle is a triangle, and a triangle has 3 sides."}, {"t": "Correct answer: B.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Level 3 · Sample question 15</div>"}]}];
+let Q=[];
+let S={sec:null,i:0,picks:[],view:'home',best:{},prog:{}};
+const app=document.getElementById('app');
+function dots(){return `<div class="dots">${Q.map((_,k)=>{const p=S.picks[k];const cls=p==null?'':(p===Q[k].ans?'ok':'bad');return `<span class="${cls} ${k===S.i?'cur':''}">${k+1}</span>`}).join('')}</div>`}
+function go(v){S.view=v;render();save();scrollTo(0,0)}
+function render(){
+  if(S.view==='home')return renderHome();
+  Q=SECS[S.sec].Q;
+  if(S.view==='res')return renderRes();
+  const q=Q[S.i],p=S.picks[S.i],done=p!=null,sec=SECS[S.sec];
+  const fig=figure(q,{});
+  app.innerHTML=`<div class="top"><span class="tag" style="--c:${sec.col}">${sec.name}</span><span style="display:flex;gap:6px"><button class="ghost" id="over">Start over</button><button class="ghost" id="home">All sections</button></span></div>${dots()}
+  ${q.pre||''}<p class="q">${S.i+1}. ${q.q}</p>${fig?`<div class="fig">${fig}</div>`:''}
+  <div class="opts ${q.grid?'g2':''}">${q.opts.map((o,k)=>{let c='',lab='';if(done){if(k===q.ans){c='ok';lab='Correct answer'}else if(k===p){c='bad';lab='Your answer'}}else if(S.sel===k)c='sel';
+    return `<button class="opt ${c}" data-k="${k}" ${done?'disabled':''}><b>${L[k]}</b><span>${o}</span><span class="lab">${lab}</span></button>`}).join('')}</div>
+  ${done?`<div class="fb"><h3>${p===q.ans?'Well done, that’s correct!':'Not this one. Here’s why:'}</h3><p>${q.why}</p><button class="btn small" id="ex">Watch the explanation</button></div>`:''}
+  <button class="btn main" id="go" ${!done&&S.sel==null?'disabled':''}>${done?(S.i===Q.length-1?'See my result':'Next'):(S.sel==null?'Choose an answer':'Check answer')}</button>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.k;render()});
+  document.getElementById('go').onclick=()=>{if(!done){S.picks[S.i]=S.sel;S.sel=null;render();save()}else if(S.i<Q.length-1){S.i++;go('q')}else{const n=Q.filter((q,k)=>S.picks[k]===q.ans).length;S.best[S.sec]=Math.max(S.best[S.sec]||0,n);go('res')}};
+  document.getElementById('home').onclick=()=>go('home');
+  document.getElementById('over').onclick=()=>{if(S.over){S.over=0;S.i=0;S.picks=[];S.sel=null;go('q')}else{S.over=1;const b=document.getElementById('over');b.textContent='Tap again to restart';setTimeout(()=>{S.over=0;if(b.isConnected)b.textContent='Start over'},3000)}};
+  const ex=document.getElementById('ex');if(ex)ex.onclick=()=>explain(S.i);
+}
+function renderHome(){
+  app.innerHTML=`<p class="q" style="margin-bottom:4px">Choose a section</p><p class="sub2">Questions from the compilation booklet, sorted into four sections. After every answer you can watch how to solve it.</p>
+  <div class="secs">${SECS.map((s,k)=>`<button class="sec" data-s="${k}" style="--c:${s.col}"><i></i><span><b>${s.name}</b><small>${s.sub}</small></span><em>${(()=>{const p=S.prog[k];if(p&&!p.done&&p.picks.filter(x=>x!=null).length)return 'Continue · Q '+(p.i+1);return S.best[k]!=null?'Best '+S.best[k]+'/'+SECS[k].Q.length:SECS[k].Q.length+' Q'})()}</em></button>`).join('')}</div>`;
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=+b.dataset.s,p=S.prog[k];S.sec=k;S.sel=null;
+    if(p&&!p.done){S.i=p.i;S.picks=p.picks}else{S.i=0;S.picks=[]}go('q')});
+}
+function renderRes(){
+  const n=Q.filter((q,k)=>S.picks[k]===q.ans).length;
+  app.innerHTML=`<div class="res"><span class="tag" style="--c:${SECS[S.sec].col}">${SECS[S.sec].name} · your result</span><h2>${n} out of ${Q.length} correct</h2><div class="meter"><i style="width:${n/Q.length*100}%"></i></div>
+  <div class="row3"><button class="btn" id="again">Try again</button><button class="ghost" id="home">All sections</button></div>
+  ${Q.map((q,k)=>{const p=S.picks[k],ok=p===q.ans;return `<div class="rv"><h4>${k+1}. ${q.q}</h4>
+   <div class="k">Correct: <b class="c">${L[q.ans]}</b> &nbsp; Your answer: <b class="${ok?'c':'y'}">${p==null?'—':L[p]}</b></div>
+   <p>${q.why}</p><button class="btn small" data-x="${k}">Watch the explanation</button></div>`}).join('')}</div>`;
+  document.getElementById('again').onclick=()=>{S.i=0;S.picks=[];S.prog[S.sec]=null;go('q')};
+  document.getElementById('home').onclick=()=>go('home');
+  app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>explain(+b.dataset.x));
+}
+// ---------- explanation sheet ----------
+function explain(k){
+  const q=Q[k];let st=0;const ov=document.createElement('div');ov.className='ov';document.body.appendChild(ov);
+  const close=()=>ov.remove();
+  ov.onclick=e=>{if(e.target===ov)close()};
+  function draw(){
+    const s=q.steps[st],last=st===q.steps.length-1;
+    let vis='';const f=figure(q,{});
+    if(s.ans)vis=`<div class="opts"><div class="opt ok"><b>${L[q.ans]}</b><span>${q.opts[q.ans]}</span></div></div>`;
+    else if(f)vis=`<div class="fig">${f}</div>`;
+    ov.innerHTML=`<div class="sheet" role="dialog" aria-label="Explanation"><h2>Explanation</h2><div class="sub">${q.q.replace(/<div class="(tipq|psg)">[\s\S]*?<\/div>/g,'')}</div>${vis}
+    <div class="step">${s.t}</div><div class="bars">${q.steps.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>
+    <div class="row3"><button class="ghost" id="x1">${last?'Replay':'Stop'}</button><button class="ghost" id="x2" ${st?'':'disabled'}>Previous</button><button class="btn" id="x3">${last?'Got it':'Next'}</button></div></div>`;
+    ov.querySelector('#x1').onclick=()=>{if(last){st=0;draw()}else close()};
+    ov.querySelector('#x2').onclick=()=>{if(st){st--;draw()}};
+    ov.querySelector('#x3').onclick=()=>{if(last)close();else{st++;draw()}};
+  }
+  draw();
+}
+function save(){if(S.sec!=null&&S.view!=='home')S.prog[S.sec]={i:S.i,picks:S.picks,done:S.view==='res'};
+  window.claude?.hot?.snapshot?.(()=>S);try{localStorage.setItem('samples_state',JSON.stringify(S))}catch(e){}}
+function start(d){let st=null;try{st=JSON.parse(localStorage.getItem('samples_state'))}catch(e){}
+  if(d&&d.view)st=d;if(st&&st.view)S=Object.assign(S,st);S.prog=S.prog||{};S.best=S.best||{};S.sel=null;render();save()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<style>
+.tag::before{background:var(--c,#ff6b5b)!important}
+.sub2{color:var(--soft);margin:0 0 14px;font-size:15px}
+.secs{display:grid;gap:12px}
+.sec{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;min-height:76px}
+.sec i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--c)}
+.sec span{display:flex;flex-direction:column}
+.sec small{color:var(--soft);font-size:14px}
+.sec em{margin-left:auto;font-style:normal;font-weight:800;font-size:13px;color:var(--soft);white-space:nowrap}
+.sec:focus-visible{outline:3px solid var(--hl)}
+</style>
+</body>
+</html>
