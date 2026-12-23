@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>قياس أثر استراتيجية الحواس المتعددة</title><link rel="stylesheet" href="style.css">
+<style>
+.dots[hidden]{display:none!important}.dots{display:flex;gap:7px;margin-top:16px}.dots i{flex:1;height:9px;border-radius:9px;background:#c5d8d7;transition:background .3s}.dots i.on{background:#c2a263}
+.opts{display:grid;gap:10px}.opts button{text-align:right;font-size:19px;min-height:58px;padding-inline:20px}
+.row{margin-bottom:18px}.row p{margin:0 0 8px;font-weight:700}.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.seg button{padding:6px 2px;font-size:17px}
+.stars{display:flex;justify-content:center;gap:4px;direction:rtl}.stars button{border:0;background:none!important;padding:0;font:54px/1.1 Arial,sans-serif;color:#cbd9d8;width:58px}.stars button.on{color:#d9a62e}
+.nav{display:flex;gap:10px;margin-top:20px}.nav .back{flex:0 0 96px}
+.in{animation:in .3s}@keyframes in{from{opacity:0;transform:translateX(-24px)}}
+.end{text-align:center}.end b{font-size:60px;display:block;line-height:1.2}
+.conf{position:fixed;top:-20px;width:11px;height:17px;border-radius:3px;animation:fall 3s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#err{color:#a03226;margin:12px 0 0}
+</style></head><body><main>
+<img class="head" src="header.jpg" alt="استبيان قياس الأثر، استراتيجية الحواس المتعددة، رأيك يصنع الفرق">
+<div class="dots" id="dots" hidden></div><section class="card" id="card" aria-live="polite"></section></main>
+<script src="common.js"></script><script>
+const $ = s => document.querySelector(s), card = $('#card');
+const A = { subject: null, before: [], after: [], effect: null, stars: 0 };
+const hit = new Set(); let step = -1;
+const list = (o, k) => `<div class="opts">${o.map((t, i) => `<button data-k="${k}" data-v="${i}" aria-pressed="${A[k] === i}">${t}</button>`).join('')}</div>`;
+const grid = k => SKILLS.map((s, r) => `<div class="row"><p>${s}</p><div class="seg">${LEVELS.map((t, i) => `<button data-k="${k}" data-r="${r}" data-v="${i}" aria-pressed="${A[k][r] === i}">${t}</button>`).join('')}</div></div>`).join('');
+const full = a => [0, 1, 2].every(i => a[i] !== undefined);
+const Q = [
+  { t: '📚 المادة التي تدرّسينها', h: () => list(SUBJECTS, 'subject'), ok: () => A.subject !== null },
+  { t: '⏪ مستواي <u>قبل</u> الاطلاع على العرض', h: () => grid('before'), ok: () => full(A.before) },
+  { t: '🌟 مستواي <u>بعد</u> الاطلاع على العرض', h: () => grid('after'), ok: () => full(A.after) },
+  { t: '👧 كيف كان تحسن طالباتك بعد تطبيق الاستراتيجية؟', h: () => list(EFFECT, 'effect'), ok: () => A.effect !== null },
+  { t: '⭐ تقييمك للعرض', h: () => `<div class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-k="stars" data-v="${i}" class="${i <= A.stars ? 'on' : ''}" aria-label="${ar(i)} من ٥">★</button>`).join('')}</div>`, ok: () => A.stars > 0 }
+];
+$('#dots').innerHTML = Q.map(() => '<i></i>').join('');
+const saved = () => { try { return localStorage.getItem(NS); } catch (e) { return null; } };
+function draw(anim = true) {
+  $('#dots').hidden = step < 0 || step >= Q.length;
+  [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i <= step));
+  if (step < 0) card.innerHTML = `<h1>زميلتي المعلمة، رأيك يهمنا 🌿</h1><p>٥ أسئلة سريعة بالضغط فقط، وبدون اسم.</p><p class="muted">ابتدائية السيل الصغير<br>إعداد المعلمة: شيماء عوض الجعيد<br>مديرة المدرسة: هيا الحارثي</p><button class="main" id="next">لنبدأ</button>`;
+  else if (step >= Q.length) card.innerHTML = `<div class="end"><b>🎉</b><h1>شكرًا لكِ، وصلت إجابتك</h1><p>حفظ الله وطننا وبارك في جهودك 🇸🇦</p></div>`;
+  else { const q = Q[step], last = step === Q.length - 1;
+    card.innerHTML = `<div class="${anim ? 'in' : ''}"><h2>${q.t}</h2>${q.h()}</div><div class="nav"><button class="back" id="back">السابق</button><button class="main" id="next" ${q.ok() ? '' : 'disabled'}>${last ? 'إرسال' : 'التالي'}</button></div><p id="err" role="alert"></p>`; }
+}
+card.onclick = async e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.id === 'back') { step--; return draw(); }
+  if (b.id === 'next') { if (step === Q.length - 1) return send(b); step++; draw(); scrollTo(0, 0); return; }
+  const { k, r, v } = b.dataset; if (r) A[k][r] = +v; else A[k] = +v;
+  draw(false);
+  const f = card.querySelector(`[data-k="${k}"][data-v="${v}"]${r ? `[data-r="${r}"]` : ''}`); f && f.focus({ preventScroll: true });
+};
+async function send(b) {
+  b.disabled = true; $('#back').disabled = true; b.textContent = 'جاري الإرسال...'; card.style.pointerEvents = 'none';
+  const keys = ['subject' + A.subject, ...A.before.map((v, r) => `before${r}_${v}`), ...A.after.map((v, r) => `after${r}_${v}`), 'effect' + A.effect, 'stars' + A.stars, 'total'];
+  try {
+    for (const k of keys) if (!hit.has(k)) { await call('hit', k); hit.add(k); }
+    try { localStorage.setItem(NS, '1'); } catch (e) {}
+    card.style.pointerEvents = ''; step = Q.length; draw(); party();
+  } catch (e) { card.style.pointerEvents = ''; b.disabled = false; b.textContent = 'إعادة الإرسال'; $('#err').textContent = 'لم تكتمل عملية الإرسال. نأمل التأكد من الإنترنت ثم الضغط على إعادة الإرسال.'; }
+}
+function party() { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  for (let i = 0; i < 50; i++) { const c = document.createElement('i'); c.className = 'conf'; c.style.cssText = `left:${Math.random() * 100}%;background:${['#1a4c52', '#c2a263', '#5fa3a0', '#e8c96a'][i % 4]};animation-delay:${Math.random()}s`; document.body.append(c); setTimeout(() => c.remove(), 4200); } }
+if (saved() && !TEST) step = Q.length;
+draw();
+</script></body></html>

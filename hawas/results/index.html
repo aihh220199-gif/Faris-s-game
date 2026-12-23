@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>نتائج قياس الأثر</title><link rel="stylesheet" href="../style.css">
+<style>
+.top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.top div{background:#eef5f4;border-radius:14px;padding:14px 4px}.top b{display:block;font-size:34px;line-height:1.2;color:#1a4c52}.top span{font-size:15px}
+.b{margin:12px 0}.b p{display:flex;justify-content:space-between;margin:0 0 4px}.t{background:#e6efee;border-radius:9px;height:15px;overflow:hidden;margin-bottom:5px}.t i{display:block;height:100%;background:#1a4c52;border-radius:9px}.t i.g{background:#c2a263}
+.key{display:flex;gap:18px;font-size:16px}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-left:6px;background:#1a4c52}.key .g{background:#c2a263}
+</style></head><body><main><img class="head" src="../header.jpg" alt="استراتيجية الحواس المتعددة"><div id="out"><section class="card">جاري تحميل النتائج...</section></div>
+<button class="main" id="again" style="margin-top:14px">تحديث النتائج</button></main>
+<script src="../common.js"></script><script>
+const out = document.getElementById('out'), again = document.getElementById('again');
+const pc = (n, d) => d ? Math.round(n / d * 100) : 0, P = n => ar(n) + '٪';
+const sum = a => a.reduce((x, y) => x + y, 0);
+const lvl = a => sum(a) ? Math.round(sum(a.map((c, i) => c * (i + 1))) / sum(a) / 4 * 100) : 0;
+const bars = (names, c) => names.map((n, i) => `<div class="b"><p><span>${n}</span><span>${ar(c[i])} (${P(pc(c[i], sum(c)))})</span></p><div class="t"><i style="width:${pc(c[i], sum(c))}%"></i></div></div>`).join('');
+const sec = (t, h) => `<section class="card"><h2>${t}</h2>${h}</section>`;
+async function load() {
+  again.disabled = true; again.textContent = 'جاري التحديث...';
+  try {
+    const total = await call('get', 'total');
+    if (!total) out.innerHTML = sec('لا توجد استجابات بعد', '<p>أول ما تجاوب معلمة تظهر النتائج هنا.</p>');
+    else {
+      const keys = [...SUBJECTS.map((_, i) => 'subject' + i), ...['before', 'after'].flatMap(k => SKILLS.flatMap((_, r) => LEVELS.map((_, v) => `${k}${r}_${v}`))), ...EFFECT.map((_, i) => 'effect' + i), ...[1, 2, 3, 4, 5].map(i => 'stars' + i)], V = {};
+      for (let i = 0; i < keys.length; i += 6) { await Promise.all(keys.slice(i, i + 6).map(async k => V[k] = await call('get', k))); await wait(750); }
+      const G = k => SKILLS.map((_, r) => LEVELS.map((_, v) => V[`${k}${r}_${v}`])), be = G('before').map(lvl), af = G('after').map(lvl);
+      const B = Math.round(sum(be) / 3), F = Math.round(sum(af) / 3), st = [1, 2, 3, 4, 5].map(i => V['stars' + i]), avg = sum(st) ? (sum(st.map((c, i) => c * (i + 1))) / sum(st)).toFixed(1) : '0';
+      out.innerHTML = `<section class="card"><div class="top"><div><b>${ar(total)}</b><span>عدد الاستجابات</span></div><div><b>${F >= B ? '+' : '−'}${ar(Math.abs(F - B))}</b><span>نقطة، الفرق بعد العرض</span></div><div><b>${ar(avg)}</b><span>من ٥ نجوم</span></div></div></section>`
+        + sec('المستوى قبل العرض وبعده', `<div class="key"><span><i class="g"></i>قبل</span><span><i></i>بعد</span></div>` + ['المتوسط العام', ...SKILLS].map((n, i) => { const b = i ? be[i - 1] : B, a = i ? af[i - 1] : F; return `<div class="b"><p><span>${n}</span><span>من ${P(b)} إلى ${P(a)}</span></p><div class="t"><i class="g" style="width:${b}%"></i></div><div class="t"><i style="width:${a}%"></i></div></div>`; }).join('') + '<p class="muted">طريقة الحساب: ضعيف ٢٥٪، متوسط ٥٠٪، جيد ٧٥٪، ممتاز ١٠٠٪.</p>')
+        + sec('تحسن الطالبات بعد التطبيق', bars(EFFECT, EFFECT.map((_, i) => V['effect' + i])))
+        + sec('المواد', bars(SUBJECTS, SUBJECTS.map((_, i) => V['subject' + i])))
+        + sec('تقييم العرض', bars(['نجمة', 'نجمتان', '٣ نجوم', '٤ نجوم', '٥ نجوم'], st))
+        + `<p class="muted">آخر تحديث: ${new Date().toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' })}</p>`;
+    }
+  } catch (e) { out.innerHTML = sec('تعذر تحميل النتائج', '<p>النتائج محفوظة. تأكدي من الإنترنت واضغطي تحديث.</p>'); }
+  again.disabled = false; again.textContent = 'تحديث النتائج';
+}
+again.onclick = load; load();
+</script></body></html>
