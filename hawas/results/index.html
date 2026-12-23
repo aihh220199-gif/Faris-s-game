@@ -20,8 +20,11 @@ async function load() {
     const total = await call('get', 'total');
     if (!total) out.innerHTML = sec('لا توجد استجابات بعد', '<p>أول ما تجاوب معلمة تظهر النتائج هنا.</p>');
     else {
-      const keys = [...SUBJECTS.map((_, i) => 'subject' + i), ...['before', 'after'].flatMap(k => SKILLS.flatMap((_, r) => LEVELS.map((_, v) => `${k}${r}_${v}`))), ...EFFECT.map((_, i) => 'effect' + i), ...[1, 2, 3, 4, 5].map(i => 'stars' + i)], V = {};
-      for (let i = 0; i < keys.length; i += 6) { await Promise.all(keys.slice(i, i + 6).map(async k => V[k] = await call('get', k))); await wait(750); }
+      // نقرأ كل الخيارات ما عدا الأول في كل سؤال، ونحسب الأول من العدد الكلي
+      const groups = [...['before', 'after'].flatMap(k => SKILLS.map((_, r) => LEVELS.map((_, v) => `${k}${r}_${v}`))), EFFECT.map((_, i) => 'effect' + i), [1, 2, 3, 4, 5].map(i => 'stars' + i), SUBJECTS.map((_, i) => 'subject' + i)];
+      const keys = groups.flatMap(g => g.slice(1)), V = {};
+      for (let i = 0; i < keys.length; i += 10) await Promise.all(keys.slice(i, i + 10).map(async k => V[k] = await call('get', k)));
+      groups.forEach(g => V[g[0]] = Math.max(0, total - sum(g.slice(1).map(k => V[k]))));
       const G = k => SKILLS.map((_, r) => LEVELS.map((_, v) => V[`${k}${r}_${v}`])), be = G('before').map(lvl), af = G('after').map(lvl);
       const B = Math.round(sum(be) / 3), F = Math.round(sum(af) / 3), st = [1, 2, 3, 4, 5].map(i => V['stars' + i]), avg = sum(st) ? (sum(st.map((c, i) => c * (i + 1))) / sum(st)).toFixed(1) : '0';
       out.innerHTML = `<section class="card"><div class="top"><div><b>${ar(total)}</b><span>عدد الاستجابات</span></div><div><b>${F >= B ? '+' : '−'}${ar(Math.abs(F - B))}</b><span>نقطة، الفرق بعد العرض</span></div><div><b>${ar(avg)}</b><span>من ٥ نجوم</span></div></div></section>`
@@ -32,6 +35,7 @@ async function load() {
         + `<p class="muted">آخر تحديث: ${new Date().toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' })}</p>`;
     }
   } catch (e) { out.innerHTML = sec('تعذر تحميل النتائج', '<p>النتائج محفوظة. تأكدي من الإنترنت واضغطي تحديث.</p>'); }
+  for (let n = 10; n; n--) { again.textContent = `التحديث متاح بعد ${ar(n)}`; await wait(1000); }
   again.disabled = false; again.textContent = 'تحديث النتائج';
 }
 again.onclick = load; load();
