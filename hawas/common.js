@@ -1,6 +1,6 @@
 // مفاتيح العد: كل إجابة لها عداد مستقل، بدون أي بيانات شخصية
 const TEST = new URLSearchParams(location.search).has('test');
-const NS = 'hawas-sayl-1448-k7q' + (TEST ? '-test' : '');
+const NS = 'hawas-sayl-1448-r2m' + (TEST ? '-test' : '');
 const API = 'https://abacus.jasoncameron.dev/';
 const LEVELS = ['ضعيف', 'متوسط', 'جيد', 'ممتاز'];
 const SKILLS = ['فهمي للاستراتيجية', 'معرفتي بخطواتها', 'قدرتي على تطبيقها'];
