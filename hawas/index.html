@@ -29,17 +29,17 @@ const Q = [
   { t: '⭐ تقييمك للعرض', h: () => `<div class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-k="stars" data-v="${i}" class="${i <= A.stars ? 'on' : ''}" aria-label="${ar(i)} من ٥">★</button>`).join('')}</div>`, ok: () => A.stars > 0 }
 ];
 $('#dots').innerHTML = Q.map(() => '<i></i>').join('');
-const saved = () => { try { return localStorage.getItem(NS); } catch (e) { return null; } };
 function draw(anim = true) {
   $('#dots').hidden = step < 0 || step >= Q.length;
   [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i <= step));
   if (step < 0) card.innerHTML = `<h1>زميلتي المعلمة، رأيك يهمنا 🌿</h1><p>٥ أسئلة سريعة بالضغط فقط، وبدون اسم.</p><p class="muted">ابتدائية السيل الصغير<br>إعداد المعلمة: شيماء عوض الجعيد<br>مديرة المدرسة: هيا الحارثي</p><button class="main" id="next">لنبدأ</button>`;
-  else if (step >= Q.length) card.innerHTML = `<div class="end"><b>🎉</b><h1>شكرًا لكِ، وصلت إجابتك</h1><p>حفظ الله وطننا وبارك في جهودك 🇸🇦</p></div>`;
+  else if (step >= Q.length) card.innerHTML = `<div class="end"><b>🎉</b><h1>شكرًا لكِ، وصلت إجابتك</h1><p>حفظ الله وطننا وبارك في جهودك 🇸🇦</p><button id="again">إجابة جديدة</button></div>`;
   else { const q = Q[step], last = step === Q.length - 1;
     card.innerHTML = `<div class="${anim ? 'in' : ''}"><h2>${q.t}</h2>${q.h()}</div><div class="nav"><button class="back" id="back">السابق</button><button class="main" id="next" ${q.ok() ? '' : 'disabled'}>${last ? 'إرسال' : 'التالي'}</button></div><p id="err" role="alert"></p>`; }
 }
 card.onclick = async e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.id === 'again') { Object.assign(A, { subject: null, before: [], after: [], effect: null, stars: 0 }); hit.clear(); step = -1; return draw(); }
   if (b.id === 'back') { step--; return draw(); }
   if (b.id === 'next') { if (step === Q.length - 1) return send(b); step++; draw(); scrollTo(0, 0); return; }
   const { k, r, v } = b.dataset; if (r) A[k][r] = +v; else A[k] = +v;
@@ -51,12 +51,10 @@ async function send(b) {
   const keys = ['subject' + A.subject, ...A.before.map((v, r) => `before${r}_${v}`), ...A.after.map((v, r) => `after${r}_${v}`), 'effect' + A.effect, 'stars' + A.stars, 'total'];
   try {
     for (const k of keys) if (!hit.has(k)) { await call('hit', k); hit.add(k); }
-    try { localStorage.setItem(NS, '1'); } catch (e) {}
     card.style.pointerEvents = ''; step = Q.length; draw(); party();
   } catch (e) { card.style.pointerEvents = ''; b.disabled = false; b.textContent = 'إعادة الإرسال'; $('#err').textContent = 'لم تكتمل عملية الإرسال. نأمل التأكد من الإنترنت ثم الضغط على إعادة الإرسال.'; }
 }
 function party() { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   for (let i = 0; i < 50; i++) { const c = document.createElement('i'); c.className = 'conf'; c.style.cssText = `left:${Math.random() * 100}%;background:${['#1a4c52', '#c2a263', '#5fa3a0', '#e8c96a'][i % 4]};animation-delay:${Math.random()}s`; document.body.append(c); setTimeout(() => c.remove(), 4200); } }
-if (saved() && !TEST) step = Q.length;
 draw();
 </script></body></html>
