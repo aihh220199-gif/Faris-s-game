@@ -1,13 +1,13 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>اليوم العالمي للغة العربية</title><meta property="og:title" content="اليوم العالمي للغة العربية"><meta property="og:description" content="سجلي مشاركتك في أقل من دقيقة"><link rel="stylesheet" href="style.css"></head><body><main>
+<title>اليوم العالمي للغة العربية</title><meta property="og:title" content="اليوم العالمي للغة العربية"><meta property="og:description" content="سجلي مشاركتك في أقل من دقيقة"><link rel="stylesheet" href="style.css?v=2"></head><body><main>
 <header><div class="dad" aria-hidden="true">ض</div><h1>اليوم العالمي للغة العربية</h1><p id="school"></p></header>
 <section id="s1"><h2>اختاري اسمك</h2><input id="q" type="search" placeholder="اكتبي أول حروف اسمك" aria-label="البحث عن الاسم" autocomplete="off"><div class="list" id="list"></div></section>
 <section id="s2" hidden><h2><span class="me"></span><br>هل شاركتِ في اليوم العالمي للغة العربية؟</h2><div class="two"><button class="big yes" id="yes">نعم، شاركت</button><button class="big no" id="no">لا، لم أشارك</button></div><button class="back" data-to="s1">هذا ليس اسمي</button></section>
-<section id="s3" hidden><h2>ما نوع مشاركتك؟</h2><p class="hint">يمكنك اختيار أكثر من نوع</p><div class="types" id="types"></div><button class="big yes" id="send" disabled>إرسال</button><button class="back" data-to="s2">رجوع</button></section>
+<section id="s3" hidden><h2>على أي مرحلة كانت مشاركتك؟</h2><div class="types three" id="stages"></div><h2>ما نوع مشاركتك؟</h2><p class="hint">يمكنك اختيار أكثر من نوع</p><div class="types" id="types"></div><button class="big yes" id="send" disabled>إرسال</button><button class="back" data-to="s2">رجوع</button></section>
 <section id="s4" hidden class="done"><b id="ic">🌿</b><h2 id="msg"></h2><p id="sub"></p><button class="back" id="again">تسجيل اسم آخر أو تعديل الإجابة</button></section>
 <p class="err" id="err" role="alert" hidden></p></main>
-<script src="data.js"></script><script src="common.js"></script><script>
-let who = -1, mask = 0, busy = false;
+<script src="data.js"></script><script src="common.js?v=2"></script><script>
+let who = -1, mask = 0, stage = 0, busy = false;
 const show = id => { for (const s of ['s1','s2','s3','s4']) $(s).hidden = s !== id; $('err').hidden = true; scrollTo(0, 0); };
 const fail = t => { $('err').textContent = t; $('err').hidden = false; };
 const norm = s => s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ًٌٍَُِّْ\s]/g,'');
@@ -22,16 +22,18 @@ async function submit(yes) {
   if (busy) return; busy = true; $('err').hidden = true;
   const b = yes ? $('send') : $('no'), old = b.textContent; b.textContent = 'لحظة…'; b.disabled = true;
   try {
-    await save(who, yes, yes ? mask : 0);
+    await save(who, yes, yes ? mask : 0, yes ? stage : 0);
     $('ic').textContent = yes ? '🎉' : '🌿';
     $('msg').textContent = yes ? 'شكرًا لك، تم تسجيل مشاركتك' : 'شكرًا لك، تم تسجيل إجابتك';
     $('sub').textContent = PEOPLE[who][0]; show('s4');
   } catch (e) { fail('لم تصل الإجابة، تأكدي من الإنترنت واضغطي مرة ثانية'); }
   b.textContent = old; b.disabled = false; busy = false;
 }
-TYPES.forEach(([e, t], i) => { const b = document.createElement('button'); b.className = 'opt'; b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<i aria-hidden="true">' + e + '</i>' + t; b.onclick = () => { mask ^= 1 << i; b.setAttribute('aria-pressed', !!(mask & 1 << i)); $('send').disabled = !mask; }; $('types').append(b); });
+const ready = () => { $('send').disabled = !mask || !stage; };
+STAGES.slice(1).forEach((t, i) => { const b = document.createElement('button'); b.className = 'opt'; b.setAttribute('aria-pressed', 'false'); b.textContent = t; b.onclick = () => { stage = i + 1; [...$('stages').children].forEach(x => x.setAttribute('aria-pressed', x === b)); ready(); }; $('stages').append(b); });
+TYPES.forEach(([e, t], i) => { const b = document.createElement('button'); b.className = 'opt'; b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<i aria-hidden="true">' + e + '</i>' + t; b.onclick = () => { mask ^= 1 << i; b.setAttribute('aria-pressed', !!(mask & 1 << i)); ready(); }; $('types').append(b); });
 $('q').oninput = draw; $('yes').onclick = () => show('s3'); $('no').onclick = () => submit(false); $('send').onclick = () => submit(true);
 document.querySelectorAll('[data-to]').forEach(b => b.onclick = () => { if (!busy) show(b.dataset.to); });
-$('again').onclick = () => { mask = 0; who = -1; $('q').value = ''; document.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', 'false')); $('send').disabled = true; draw(); show('s1'); };
+$('again').onclick = () => { mask = 0; stage = 0; who = -1; $('q').value = ''; document.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', 'false')); $('send').disabled = true; draw(); show('s1'); };
 unlock().then(() => { $('school').textContent = SCHOOL; draw(); }).catch(() => { $('s1').hidden = true; fail('الرابط ناقص، افتحيه من الرسالة نفسها بدون تعديل'); });
 </script></body></html>

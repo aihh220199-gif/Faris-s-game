@@ -1,15 +1,16 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>نتائج المشاركة</title><link rel="stylesheet" href="../style.css"></head><body><main>
+<title>نتائج المشاركة</title><link rel="stylesheet" href="../style.css?v=2"></head><body><main>
 <header><h1>نتائج المشاركة في اليوم العالمي للغة العربية</h1><p id="school"></p></header><p class="hint" id="state" style="margin:0 0 14px">جاري تحميل النتائج…</p>
 <div id="out" hidden><div class="stats"><div><b id="ny"></b>شاركن</div><div><b id="nn"></b>لم يشاركن</div><div><b id="nw"></b>لم يسجلن بعد</div></div>
 <div class="acts"><button class="big yes" id="ref">تحديث</button><button class="big no" id="copy">نسخ النتائج</button></div>
-<div class="card"><h3>المشاركات</h3><div id="ly"></div></div><div class="card"><h3>عدد المشاركات حسب النوع</h3><div id="lt"></div></div>
+<div class="card"><h3>المشاركات</h3><div id="ly"></div></div><div class="card"><h3>عدد المشاركات حسب المرحلة</h3><div id="lg"></div></div><div class="card"><h3>عدد المشاركات حسب النوع</h3><div id="lt"></div></div>
 <div class="card"><h3>لم يشاركن</h3><div id="ln"></div></div><div class="card"><h3>لم يسجلن بعد</h3><div id="lw"></div></div></div></main>
-<script src="data.js"></script><script src="../common.js"></script><script>
+<script src="data.js"></script><script src="../common.js?v=2"></script><script>
 let text = '';
 const row = (n, s) => { const d = document.createElement('div'); d.className = 'row'; d.textContent = n; if (s) { const m = document.createElement('small'); m.textContent = s; d.append(m); } return d; };
 const fill = (id, r) => $(id).replaceChildren(...(r.length ? r : [row('لا يوجد')]));
 const kinds = m => TYPES.filter((_, i) => m & 1 << i).map(t => t[1]).join('، ');
+const where = r => r.stage ? 'المرحلة: ' + STAGES[r.stage] : 'المرحلة غير محددة';
 const abc = (a, b) => PEOPLE[a.who][0].localeCompare(PEOPLE[b.who][0], 'ar');
 async function load() {
   $('ref').disabled = true; $('state').hidden = false; $('state').textContent = 'جاري تحميل النتائج…';
@@ -27,9 +28,10 @@ async function load() {
     const all = Object.values(last), y = all.filter(r => r.yes).sort(abc), n = all.filter(r => !r.yes).sort(abc), w = PEOPLE.map((_, i) => ({ who: i })).filter(p => !last[p.who]).sort(abc);
     $('ny').textContent = ar(y.length); $('nn').textContent = ar(n.length); $('nw').textContent = ar(w.length);
     const nm = r => PEOPLE[r.who][0], role = r => PEOPLE[r.who][1] ? 'إدارية' : 'معلمة';
-    fill('ly', y.map(r => row(nm(r), role(r) + ' | ' + kinds(r.mask)))); fill('ln', n.map(r => row(nm(r), role(r)))); fill('lw', w.map(r => row(nm(r), role(r))));
+    fill('ly', y.map(r => row(nm(r), role(r) + ' | ' + where(r) + ' | ' + kinds(r.mask)))); fill('ln', n.map(r => row(nm(r), role(r)))); fill('lw', w.map(r => row(nm(r), role(r))));
+    fill('lg', [1, 2, 3, 0].map(s => [STAGES[s] || 'غير محددة', y.filter(r => r.stage === s).length]).filter(t => t[1]).map(([t, c]) => row(t + ': ' + ar(c))));
     fill('lt', TYPES.map(([, t], i) => [t, y.filter(r => r.mask & 1 << i).length]).filter(t => t[1]).sort((a, b) => b[1] - a[1]).map(([t, c]) => row(t + ': ' + ar(c))));
-    text = 'المشاركات في اليوم العالمي للغة العربية\nالعدد ' + ar(y.length) + '\n\n' + y.map(r => nm(r) + '\n' + kinds(r.mask)).join('\n\n');
+    text = 'المشاركات في اليوم العالمي للغة العربية\nالعدد ' + ar(y.length) + '\n\n' + y.map(r => nm(r) + '\n' + where(r) + '\n' + kinds(r.mask)).join('\n\n');
     $('out').hidden = false; $('state').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' });
   } catch (e) { $('state').textContent = 'ما تحملت النتائج، تأكدي من الإنترنت وحدثي الصفحة'; }
   $('ref').disabled = false;

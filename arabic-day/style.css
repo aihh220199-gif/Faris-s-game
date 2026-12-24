@@ -36,3 +36,4 @@ input{width:100%;padding:15px 18px;border:2px solid var(--g);border-radius:16px;
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .acts button{font-size:18px;padding:13px}
 @media print{.acts{display:none}body{background:#fff}main{max-width:none}}
+.three{grid-template-columns:repeat(3,1fr)}
