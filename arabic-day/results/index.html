@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>نتائج المشاركة</title><link rel="stylesheet" href="../style.css"></head><body><main>
+<header><h1>نتائج المشاركة في اليوم العالمي للغة العربية</h1><p id="school"></p></header><p class="hint" id="state" style="margin:0 0 14px">جاري تحميل النتائج…</p>
+<div id="out" hidden><div class="stats"><div><b id="ny"></b>شاركن</div><div><b id="nn"></b>لم يشاركن</div><div><b id="nw"></b>لم يسجلن بعد</div></div>
+<div class="acts"><button class="big yes" id="ref">تحديث</button><button class="big no" id="copy">نسخ النتائج</button></div>
+<div class="card"><h3>المشاركات</h3><div id="ly"></div></div><div class="card"><h3>عدد المشاركات حسب النوع</h3><div id="lt"></div></div>
+<div class="card"><h3>لم يشاركن</h3><div id="ln"></div></div><div class="card"><h3>لم يسجلن بعد</h3><div id="lw"></div></div></div></main>
+<script src="data.js"></script><script src="../common.js"></script><script>
+let text = '';
+const row = (n, s) => { const d = document.createElement('div'); d.className = 'row'; d.textContent = n; if (s) { const m = document.createElement('small'); m.textContent = s; d.append(m); } return d; };
+const fill = (id, r) => $(id).replaceChildren(...(r.length ? r : [row('لا يوجد')]));
+const kinds = m => TYPES.filter((_, i) => m & 1 << i).map(t => t[1]).join('، ');
+const abc = (a, b) => PEOPLE[a.who][0].localeCompare(PEOPLE[b.who][0], 'ar');
+async function load() {
+  $('ref').disabled = true; $('state').hidden = false; $('state').textContent = 'جاري تحميل النتائج…';
+  try {
+    let old = {}; try { old = JSON.parse(localStorage.getItem(NS) || '{}'); } catch (e) {}
+    const total = await call('get/' + NS + '/count') || 0, need = [];
+    for (let i = 1; i <= total; i++) if (!(i in old)) need.push(i);
+    for (let i = 0; i < need.length; i += 5) {
+      await Promise.all(need.slice(i, i + 5).map(async k => { const v = await call('get/' + NS + '/s-' + k); if (v !== null) old[k] = v; }));
+      $('state').textContent = 'تحميل ' + ar(Math.min(i + 5, need.length)) + ' من ' + ar(need.length);
+    }
+    try { localStorage.setItem(NS, JSON.stringify(old)); } catch (e) {}
+    const last = {};
+    for (const k of Object.keys(old).map(Number).sort((a, b) => a - b)) { const r = unpack(old[k]); if (PEOPLE[r.who]) last[r.who] = r; }
+    const all = Object.values(last), y = all.filter(r => r.yes).sort(abc), n = all.filter(r => !r.yes).sort(abc), w = PEOPLE.map((_, i) => ({ who: i })).filter(p => !last[p.who]).sort(abc);
+    $('ny').textContent = ar(y.length); $('nn').textContent = ar(n.length); $('nw').textContent = ar(w.length);
+    const nm = r => PEOPLE[r.who][0], role = r => PEOPLE[r.who][1] ? 'إدارية' : 'معلمة';
+    fill('ly', y.map(r => row(nm(r), role(r) + ' | ' + kinds(r.mask)))); fill('ln', n.map(r => row(nm(r), role(r)))); fill('lw', w.map(r => row(nm(r), role(r))));
+    fill('lt', TYPES.map(([, t], i) => [t, y.filter(r => r.mask & 1 << i).length]).filter(t => t[1]).sort((a, b) => b[1] - a[1]).map(([t, c]) => row(t + ': ' + ar(c))));
+    text = 'المشاركات في اليوم العالمي للغة العربية\nالعدد ' + ar(y.length) + '\n\n' + y.map(r => nm(r) + '\n' + kinds(r.mask)).join('\n\n');
+    $('out').hidden = false; $('state').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' });
+  } catch (e) { $('state').textContent = 'ما تحملت النتائج، تأكدي من الإنترنت وحدثي الصفحة'; }
+  $('ref').disabled = false;
+}
+$('ref').onclick = load;
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(text); $('copy').textContent = 'تم النسخ'; setTimeout(() => $('copy').textContent = 'نسخ النتائج', 2000); } catch (e) {} };
+unlock().then(() => { $('school').textContent = SCHOOL; load(); }).catch(() => { $('state').textContent = 'الرابط ناقص، افتحيه من الرسالة نفسها بدون تعديل'; });
+</script></body></html>
