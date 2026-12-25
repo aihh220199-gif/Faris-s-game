@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faris Maths Review</title>
+<meta name="claude:search" content="English practice game with 208 Mawhiba-style questions in four sections, with explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1fb,#11132b);--card:light-dark(#fff,#1c1f42);--ink:light-dark(#141737,#eef0ff);--soft:light-dark(#5b6084,#a9aed6);--line:light-dark(#d9ddf0,#33376a);--brand:#2b2fa8;--deep:light-dark(#1b1e6e,#0b0d33);--ok:#18a058;--bad:#d8343a;--hl:#f2b400;--pick:#e9ecff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+table.nbx,table.pyr{border-collapse:collapse;margin:6px auto}table.nbx td,table.pyr td{border:1.5px solid currentColor;padding:4px 10px;text-align:center;font-weight:800;min-width:30px}
+.dias{display:flex;flex-wrap:wrap;gap:14px;padding:10px}.dia{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid currentColor;transform:rotate(45deg)}.dia b,.dia i{transform:rotate(-45deg);font-style:normal;font-weight:800;line-height:1.1}
+.story{border-left:4px solid currentColor;padding:6px 12px;margin:8px 0;font-weight:400}
+table.nrow td{vertical-align:middle;padding:2px}
+.q svg{max-width:100%;height:auto}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+.tipq{font-size:14px;font-weight:700;color:var(--soft);border-left:4px solid var(--hl);padding:4px 10px;margin-bottom:10px}
+.psg{font-size:16px;font-weight:600;background:light-dark(#fff7dc,#2a2a40);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.q img,.fig img,.opt img{max-width:100%;height:auto;vertical-align:middle}
+.fig img{max-height:240px}
+.opt img{max-height:90px;background:#fff;border-radius:6px}
+.opts.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.q table,.fig table{border-collapse:collapse;margin:6px 0}
+table.an td{border:2px solid var(--line);padding:6px 10px;text-align:center;font-weight:800;min-width:56px}
+table.an td.col{border:none;min-width:0}
+table.an img{max-height:70px}
+table.ln td{padding:3px 12px;font-weight:800;text-align:center}
+table.ln tr.top td{border-bottom:2.5px solid var(--ink)}
+table.tt{font-size:13px}table.tt th,table.tt td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.qm{color:#e2185b;font-size:20px}
+.cur{font-family:'Dancing Script',cursive;font-size:26px;font-weight:700;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;display:inline-block;margin:4px 0}
+.sticks{display:flex;font-weight:800;font-size:14px}.sticks span{flex:1;text-align:center}
+.cmp{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.cmp img{max-height:50px}
+.legend{font-size:13px;color:var(--soft);margin-top:4px}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;padding:18px 16px 22px}
+.hin{max-width:640px;margin:auto;display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;flex:none}
+header h1{font-size:26px;line-height:1.05;margin:0;font-weight:900}
+header p{margin:2px 0 0;color:#c7caff;font-size:14px}
+main{max-width:640px;margin:-12px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 6px 24px #0b0d3318}
+</style>
+<header><div class="hin">
+<svg class="logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#ff6b5b"/><circle cx="24" cy="24" r="13" fill="#fff"/><circle cx="24" cy="24" r="6" fill="#2b2fa8"/><circle cx="38" cy="9" r="5" fill="#f2b400"/></svg>
+<div><h1>Faris Maths Review</h1><p>30 questions · the ones he missed · learn why after each answer</p></div>
+</div></header>
+<main><div class="card" id="app"></div></main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.tag{font-weight:800;color:var(--brand);font-size:15px;display:flex;align-items:center;gap:6px}
+:root[data-theme=dark] .tag{color:#aab0ff}
+.tag::before{content:"";width:10px;height:14px;background:#ff6b5b;clip-path:polygon(0 0,100% 30%,0 100%)}
+.ghost{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:6px 14px;min-height:40px;font-weight:700}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:6px 0 16px}
+.dots span{aspect-ratio:1;max-width:34px;border-radius:9px;background:var(--pick);color:#4a4f7a;display:grid;place-items:center;font-size:12px;font-weight:800}
+:root[data-theme=dark] .dots span{background:#2a2e5e;color:#c7caff}
+.dots .ok{background:var(--ok);color:#fff}.dots .bad{background:var(--bad);color:#fff}
+.dots .cur{outline:2.5px solid var(--ink);outline-offset:1px}
+.q{font-size:21px;font-weight:800;line-height:1.35;margin:0 0 14px}
+.fig{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;background:light-dark(#fbfcff,#171a3a)}
+.fig svg{display:block;width:100%;height:auto}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;min-height:56px;font-weight:700}
+.opt b{flex:none;width:34px;height:34px;border-radius:10px;background:var(--pick);color:var(--brand);display:grid;place-items:center}
+:root[data-theme=dark] .opt b{background:#2a2e5e;color:#c7caff}
+.opt .lab{margin-left:auto;font-size:13px;font-weight:800}
+.opt.sel{border-color:var(--brand)}
+.opt.ok{border-color:var(--ok)}.opt.ok b{background:var(--ok);color:#fff}.opt.ok .lab{color:var(--ok)}
+.opt.bad{border-color:var(--bad)}.opt.bad b{background:var(--bad);color:#fff}.opt.bad .lab{color:var(--bad)}
+.opt:disabled{cursor:default}
+.opt svg{width:46px;height:46px}
+.fb{border-radius:14px;padding:14px;margin-top:14px;background:light-dark(#f2f4ff,#23275a)}
+.fb h3{margin:0 0 4px;font-size:17px}
+.fb p{margin:0 0 10px}
+.btn{background:var(--deep);color:#fff;border:0;border-radius:14px;padding:12px 18px;min-height:50px;font-weight:800}
+:root[data-theme=dark] .btn{background:#4b50d8}
+.main{width:100%;margin-top:16px}
+.btn:disabled{background:#9aa0bd}
+.btn:focus-visible,.opt:focus-visible,.ghost:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;background:#0b0d33aa;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:9}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;padding:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet h2{margin:0;font-size:22px}
+.sheet .sub{color:var(--soft);font-size:14px;margin:2px 0 12px}
+.step{font-size:18px;font-weight:800;margin:12px 0;min-height:54px}
+.bars{display:flex;gap:6px;margin:6px 0 14px}
+.bars i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.bars i.on{background:var(--brand)}
+.row3{display:flex;gap:8px}.row3 button{flex:1}
+.work{font-size:20px;font-weight:800;text-align:center;padding:10px;line-height:1.7}
+.work .hi{background:#fff2c2;color:#141737;border-radius:8px;padding:0 6px}
+</style>
+
+<style>
+.res h2{font-size:34px;line-height:1.05;margin:4px 0}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0 18px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#ff6b5b,#f2b400)}
+.rv{border-top:1.5px solid var(--line);padding:14px 0}
+.rv h4{margin:0 0 6px;font-size:16px}
+.rv .k{font-size:15px;color:var(--soft)}
+.rv .k b{color:var(--ink)}
+.rv .y{color:var(--bad)}.rv .c{color:var(--ok)}
+.rv p{margin:6px 0 8px;font-size:15px}
+.small{padding:8px 14px;min-height:42px;font-size:15px}
+</style>
+
+<script>
+{
+const C={gold:'#c9a227',pink:'#c2187f',blue:'#2f5fd8',red:'#d93a2b'};
+const L='ABCD';
+// ---------- drawing helpers (SVG strings) ----------
+function shape(t,col,fill,x,y,s){
+  const f=fill?col:'none',w=fill?0:4,h=s/2,cx=x+h,cy=y+h;
+  if(t==='square')return `<rect x="${x+s*.18}" y="${y+s*.18}" width="${s*.64}" height="${s*.64}" fill="${f}" stroke="${col}" stroke-width="${w}"/>`;
+  if(t==='circle')return `<circle cx="${cx}" cy="${cy}" r="${s*.33}" fill="${f}" stroke="${col}" stroke-width="${w}"/>`;
+  if(t==='triangle')return `<polygon points="${cx},${y+s*.16} ${x+s*.86},${y+s*.82} ${x+s*.14},${y+s*.82}" fill="${f}" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  if(t==='diamond')return `<polygon points="${cx},${y+s*.14} ${x+s*.86},${cy} ${cx},${y+s*.86} ${x+s*.14},${cy}" fill="${f}" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  return '';
+}
+const box=(x,y,s,stroke='var(--ink)',sw=2.5)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="4" fill="var(--card)" stroke="${stroke}" stroke-width="${sw}"/>`;
+const qm=(x,y,s)=>`<text x="${x+s/2}" y="${y+s/2+9}" text-anchor="middle" font-size="28" font-weight="900" fill="var(--ink)">?</text>`;
+function dot(c,x,y,s){const p=s*.2,q=s-p;const m={TL:[x+p,y+p],TR:[x+q,y+p],BR:[x+q,y+q],BL:[x+p,y+q]}[c];return `<circle cx="${m[0]}" cy="${m[1]}" r="${s*.1}" fill="${C.red}"/>`}
+function arrow(dir,x,y,s){const r={up:0,right:90,down:180,left:270,upright:45,upleft:315}[dir];const cx=x+s/2,cy=y+s/2;
+  return `<g transform="rotate(${r} ${cx} ${cy})" fill="${C.gold}"><polygon points="${cx},${y+s*.12} ${x+s*.84},${y+s*.46} ${x+s*.62},${y+s*.46} ${x+s*.62},${y+s*.88} ${x+s*.38},${y+s*.88} ${x+s*.38},${y+s*.46} ${x+s*.16},${y+s*.46}"/></g>`}
+function item(it,x,y,s){
+  if(it==='?')return qm(x,y,s);
+  if(it.d)return dot(it.d,x,y,s);
+  if(it.a)return arrow(it.a,x,y,s);
+  return shape(it.t,C[it.c]||it.c,it.f!==false,x+(s-s*(it.z||1))/2,y+(s-s*(it.z||1))/2,s*(it.z||1));
+}
+const svg=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+// figure renderers; hl = highlight spec
+function figSeq(q,hl={}){const n=q.seq.length,s=64,g=12,w=n*s+(n-1)*g;let o='';
+  q.seq.forEach((it,i)=>{const x=i*(s+g),on=hl.cells&&hl.cells.includes(i);o+=(q.boxed?box(x,4,s,on?'var(--hl)':'var(--ink)',on?5:2.5):(on?`<rect x="${x}" y="4" width="${s}" height="${s}" rx="8" fill="none" stroke="var(--hl)" stroke-width="5"/>`:''))+item(it==='?'&&hl.fill?q.opts[q.ans]:it,x,4,s);
+    if(hl.labels&&i<n-1)o+=`<text x="${x+s+g/2}" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="${C.blue}">${hl.labels}</text>`});
+  return svg(w,hl.labels?92:72,o)}
+function figTr(q,hl={}){const s=70,ar=36;const xs=[0,s+ar,2*s+ar+40,3*s+2*ar+40],w=4*s+2*ar+40;let o='';
+  const items=[q.tr[0],q.tr[1],q.tr[2],'?'];
+  items.forEach((it,i)=>{const on=(hl.cells||[]).includes(i);o+=box(xs[i],4,s,on?'var(--hl)':'var(--ink)',on?5:2.5)+item(it==='?'&&hl.fill?q.opts[q.ans]:it,xs[i],4,s)});
+  [0,2].forEach(i=>o+=`<path d="M${xs[i]+s+6} 39h${ar-14}" stroke="var(--ink)" stroke-width="3"/><polygon points="${xs[i]+s+ar-6},39 ${xs[i]+s+ar-16},33 ${xs[i]+s+ar-16},45" fill="var(--ink)"/>`);
+  return svg(w,80,o)}
+function figGrid(q,hl={}){const s=78,w=3*s;let o='';
+  q.grid.forEach((r,ri)=>r.forEach((it,ci)=>{o+=box(ci*s,ri*s,s,'var(--line)',2)+(typeof it==='number'||(it==='?'&&q.num)?`<text x="${ci*s+s/2}" y="${ri*s+s/2+11}" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">${it==='?'&&hl.fill?q.opts[q.ans]:it}</text>`:item(it==='?'&&hl.fill?q.opts[q.ans]:it,ci*s,ri*s,s))}));
+  const cols=['#2f5fd8','#2f5fd8','#f2b400'];
+  (hl.rows||[]).forEach(ri=>o+=`<rect x="3" y="${ri*s+3}" width="${w-6}" height="${s-6}" rx="8" fill="none" stroke="${ri===2?'#f2b400':'#2f5fd8'}" stroke-width="5"/>`);
+  (hl.cols||[]).forEach(ci=>o+=`<rect x="${ci*s+6}" y="6" width="${s-12}" height="${3*s-12}" rx="8" fill="none" stroke="${C.red}" stroke-width="4"/>`);
+  let side='';
+  if(hl.sums){side=hl.sums.map((t,i)=>`<text x="${w+16}" y="${i*s+s/2+7}" font-size="19" font-weight="800" fill="${i===2?C.ok||'#18a058':'#2f5fd8'}">${t}</text>`).join('')}
+  return svg(hl.sums?w+130:w,3*s,o+side)}
+function figOdd(q,hl={}){const s=72,g=14;let o='';
+  q.opts.forEach((it,i)=>{const x=i*(s+g);o+=box(x,4,s,(hl.cells||[]).includes(i)?'var(--hl)':'var(--line)',(hl.cells||[]).includes(i)?5:2)+item(it,x,4,s)+`<text x="${x+s/2}" y="98" text-anchor="middle" font-size="15" font-weight="800" fill="var(--soft)">${L[i]}${hl.tags?' · '+hl.tags[i]:''}</text>`});
+  return svg(4*s+3*g,106,o)}
+const optSvg=(it,bx)=>svg(64,64,(bx?box(2,2,60):'')+item(it,0,0,64));
+function figure(q,hl){if(q.fig!==undefined)return q.fig;if(q.lever)return figLever(q,hl);if(q.gears)return figGears(q,hl);if(q.cubes)return figCubes(q,hl);if(q.rect)return figRect(q,hl);if(q.squares)return figSquares(q,hl);if(q.pizza)return figPizza(q,hl);if(q.bag)return figBag(q,hl);if(q.seq)return figSeq(q,hl);if(q.tr)return figTr(q,hl);if(q.grid)return figGrid(q,hl);if(q.odd)return figOdd(q,hl);return ''}
+
+const R=(t,c,f=true,z)=>({t,c,f,z});
+// ---------- extra figures ----------
+function figLever(q,hl={}){const W=360,cx=180,u=40,by=70;let o='';
+  o+=`<line x1="16" y1="${by}" x2="${W-16}" y2="${by}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
+  for(let p=-4;p<=4;p++)o+=`<line x1="${cx+p*u}" y1="${by-6}" x2="${cx+p*u}" y2="${by+6}" stroke="var(--ink)" stroke-width="2"/>`;
+  o+=`<polygon points="${cx},${by+4} ${cx+20},${by+40} ${cx-20},${by+40}" fill="${C.gold}"/>`;
+  q.lever.forEach(b=>{const x=cx+b.pos*u;const lab=b.label==='?'&&hl.fill?q.opts[q.ans].replace(' kg',''):b.label;
+    o+=`<rect x="${x-17}" y="${by-38}" width="34" height="34" rx="4" fill="${C[b.col]}"/><text x="${x}" y="${by-14}" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${lab}</text>`;
+    if(hl.dist)o+=`<text x="${x}" y="${by+26}" text-anchor="middle" font-size="15" font-weight="800" fill="${C.red}">${Math.abs(b.pos)}</text>`;
+    if(hl.prod&&b.prod)o+=`<text x="${x}" y="${by-48}" text-anchor="middle" font-size="15" font-weight="800" fill="${b.col==='blue'?C.blue:C.red}">${b.label==='?'&&!hl.fill?'? × '+Math.abs(b.pos):b.prod}</text>`;
+    if(hl.cells&&hl.cells.includes(b.label))o+=`<rect x="${x-22}" y="${by-43}" width="44" height="44" rx="7" fill="none" stroke="var(--hl)" stroke-width="4"/>`;});
+  if(hl.dist){o+=`<text x="${cx}" y="${by+58}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--soft)">distance from the pivot</text>`}
+  return svg(W,by+64,o)}
+function gear(x,y,r,col,n){let t='';for(let k=0;k<10;k++){const a=k*36*Math.PI/180;t+=`<rect x="${x-6}" y="${y-r-9}" width="12" height="14" rx="2" fill="${col}" transform="rotate(${k*36} ${x} ${y})"/>`}
+  return t+`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#fff"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-weight="900" fill="#141737">${n}</text>`}
+function figGears(q,hl={}){const r=34,ys=56,xs=[60,150,240];const cols=[C.red,C.blue,C.gold];let o='';
+  xs.forEach((x,i)=>{o+=gear(x,ys,r,cols[i],i+1);if(hl.ring===i+1)o+=`<circle cx="${x}" cy="${ys}" r="${r+14}" fill="none" stroke="${C.ok||'#18a058'}" stroke-width="5"/>`;
+    const lb=(hl.labels||[])[i];if(lb)o+=`<text x="${x}" y="${ys+r+36}" text-anchor="middle" font-size="30" font-weight="900" fill="${lb==='opposite'?C.red:C.blue}">${lb==='with'?'↻':'↺'}</text>`});
+  return svg(300,ys+r+44,o)}
+// ---------- math figures ----------
+function isoCube(cx,cy,a,lab){const h=a*0.5,c1='#f6a9d6',c2='#d0479b',c3='#e877b9';
+  const top=`${cx},${cy-h} ${cx+a},${cy} ${cx},${cy+h} ${cx-a},${cy}`;
+  const left=`${cx-a},${cy} ${cx},${cy+h} ${cx},${cy+h+a*1.1} ${cx-a},${cy+a*1.1}`;
+  const right=`${cx+a},${cy} ${cx},${cy+h} ${cx},${cy+h+a*1.1} ${cx+a},${cy+a*1.1}`;
+  return `<polygon points="${top}" fill="${c1}" stroke="#6b1048" stroke-width="2"/><polygon points="${left}" fill="${c2}" stroke="#6b1048" stroke-width="2"/><polygon points="${right}" fill="${c3}" stroke="#6b1048" stroke-width="2"/>`+(lab?`<text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="17" font-weight="900" fill="#141737">${lab}</text>`:'')}
+function figCubes(q,hl={}){const a=30,ox=150,oy=110;let o='';const cols=q.cubes.slice().sort((p,r)=>(p[0]+p[1])-(r[0]+r[1]));
+  cols.forEach(([x,y,hgt])=>{for(let z=0;z<hgt;z++){const cx=ox+(x-y)*a,cy=oy+(x+y)*a*0.5-z*a*1.1;o+=isoCube(cx,cy,a,hl.nums&&z===hgt-1?hgt:'')}});
+  return svg(300,220,o)}
+function figRect(q,hl={}){const W=300,x0=60,y0=20,w=180,h=104;let o=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#d9ecfb" stroke="var(--ink)" stroke-width="3"/>`;
+  const sides=[[x0,y0,x0+w,y0],[x0+w,y0,x0+w,y0+h],[x0,y0+h,x0+w,y0+h],[x0,y0,x0,y0+h]];
+  (hl.sides||[]).forEach(i=>{const s=sides[i];o+=`<line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}" stroke="${C.red}" stroke-width="6" stroke-linecap="round"/>`});
+  o+=`<text x="${x0+w/2}" y="${y0+h+26}" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)">7</text><text x="${x0-18}" y="${y0+h/2+7}" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)">4</text>`;
+  if(hl.all)o+=`<text x="${x0+w/2}" y="${y0-4}" text-anchor="middle" font-size="18" font-weight="900" fill="${C.red}">7</text><text x="${x0+w+18}" y="${y0+h/2+7}" text-anchor="middle" font-size="18" font-weight="900" fill="${C.red}">4</text>`;
+  return svg(W,y0+h+36,o)}
+function figSquares(q,hl={}){const s=34,cols=6,rows=4,x0=40;let o='';const fills=['#f8c8e4','#fbe7a1'];
+  for(let r=0;r<rows;r++){for(let c=0;c<cols;c++){const f=hl.rows&&r<hl.rows?fills[r%2]:'#d9ecfb';o+=`<rect x="${x0+c*s}" y="${r*s+4}" width="${s}" height="${s}" fill="${f}" stroke="#1b1e6e" stroke-width="1.5"/>`}
+    if(hl.rows&&r<hl.rows)o+=`<text x="${x0-16}" y="${r*s+4+s/2+7}" text-anchor="middle" font-size="18" font-weight="900" fill="${C.blue}">6</text>`}
+  return svg(x0+cols*s+10,rows*s+10,o)}
+function figPizza(q,hl={}){const cx=90,cy=90,r=80;let o='';for(let k=0;k<8;k++){const a1=(k*45-90)*Math.PI/180,a2=((k+1)*45-90)*Math.PI/180;const eaten=k<3;
+  const col=eaten?(hl.eaten?'#cfd3e6':'#f5b041'):(hl.left?'#f7c948':'#f5b041');
+  o+=`<path d="M${cx} ${cy} L${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)} A${r} ${r} 0 0 1 ${cx+r*Math.cos(a2)} ${cy+r*Math.sin(a2)} Z" fill="${col}" stroke="#8a4b08" stroke-width="2"/>`;
+  if(!(eaten&&hl.eaten))o+=`<circle cx="${cx+r*.55*Math.cos((a1+a2)/2)}" cy="${cy+r*.55*Math.sin((a1+a2)/2)}" r="7" fill="#c0392b"/>`}
+  if(hl.frac)o+=`<text x="230" y="80" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">${hl.frac}</text><line x1="205" y1="92" x2="255" y2="92" stroke="var(--ink)" stroke-width="3"/><text x="230" y="124" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">8</text>`;
+  return svg(280,184,o)}
+function figBag(q,hl={}){let o=`<path d="M30 40 Q20 150 60 160 L240 160 Q280 150 270 40 Z" fill="light-dark(#f1e3c8,#3a3150)" stroke="#8a6a3a" stroke-width="3"/>`;
+  const balls=[['red',5],['blue',2],['gold',1]];let i=0;balls.forEach(([c,n])=>{for(let k=0;k<n;k++){const x=62+(i%5)*44,y=80+Math.floor(i/5)*46;o+=`<circle cx="${x}" cy="${y}" r="18" fill="${c==='gold'?'#f2c200':C[c]}" stroke="#0002" stroke-width="2"/>`;i++}});
+  if(hl.count)o+=`<text x="150" y="190" text-anchor="middle" font-size="17" font-weight="900" fill="var(--ink)">red 5 · blue 2 · yellow 1</text>`;
+  return svg(300,hl.count?200:172,o)}
+
+const SECS=[{"name": "Maths review", "sub": "Only the 30 questions Faris missed", "col": "#f0a020", "Q": [{"q": "Put these numbers in order from smallest to largest: 365, 672, 532, 526, 659", "fig": "", "opts": ["672, 596, 532, 526, 365", "365, 532, 659, 672, 526", "532, 526, 365, 659, 672", "365, 526, 532, 659, 672"], "ans": 3, "why": "From smallest: 365, 526, 532, 659, 672.", "steps": [{"t": "From smallest: 365, 526, 532, 659, 672."}, {"t": "Correct answer: D.", "ans": 1}], "grid": true, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q17 · Booklet question 40</div>"}, {"q": "A football match starts at exactly 7 o’clock and lasts one hour and thirty minutes, with a 15-minute break in the middle. When does the match end?", "fig": "", "opts": ["7:30", "8:45", "8:30", "8:05"], "ans": 1, "why": "7:00 + 1 hour 30 minutes + 15 minutes break = 8:45.", "steps": [{"t": "7:00 + 1 hour 30 minutes + 15 minutes break = 8:45."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q20 · Booklet question 43</div>"}, {"q": "Which number does not belong: 17, 27, 37, 47, 67?", "fig": "", "opts": ["27", "37", "47", "17"], "ans": 0, "why": "17, 37, 47 and 67 are prime numbers. 27 is not (27 = 3 × 9).", "steps": [{"t": "17, 37, 47 and 67 are prime numbers."}, {"t": "27 is not (27 = 3 × 9)."}, {"t": "Correct answer: A.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q27 · Booklet question 69</div>"}, {"q": "A two-digit number has digits that add up to 13, and it is a multiple of 5. What is the number?", "fig": "", "opts": ["85", "94", "76", "940"], "ans": 0, "why": "85 ends in 5, so it is a multiple of 5, and 8 + 5 = 13.", "steps": [{"t": "85 ends in 5, so it is a multiple of 5, and 8 + 5 = 13."}, {"t": "Correct answer: A.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q29 · Booklet question 71</div>"}, {"q": "What fraction of the whole shape is shaded?", "fig": "<img src='../grade3a/img/b2q22.png' style='height:44.9mm'>", "opts": ["1/2", "1/4", "1/3", "2/3"], "ans": 0, "why": "2 of the 4 equal parts are shaded: 2/4 = 1/2.", "steps": [{"t": "2 of the 4 equal parts are shaded: 2/4 = 1/2."}, {"t": "Correct answer: A.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q32 · Booklet question 74</div>"}, {"q": "The distance from A to B is 400 metres, and the distance from B to C is 300 metres. What is the distance from A to C?", "fig": "", "opts": ["100 metres", "500 metres", "700 metres", "It cannot be known"], "ans": 3, "why": "We do not know if A, B and C are on one straight line, so the distance cannot be known.", "steps": [{"t": "We do not know if A, B and C are on one straight line, so the distance cannot be known."}, {"t": "Correct answer: D.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q33 · Booklet question 76</div>"}, {"q": "What is the smallest number we can take away from 596 to make it divisible by 5?", "fig": "", "opts": ["Zero", "1", "4", "9"], "ans": 1, "why": "596 − 1 = 595, which ends in 5, so it can be divided by 5.", "steps": [{"t": "596 − 1 = 595, which ends in 5, so it can be divided by 5."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q34 · Booklet question 77</div>"}, {"q": "Two numbers add up to 12, and the difference between them is 6. What do they make when multiplied?", "fig": "", "opts": ["20", "32", "27", "35"], "ans": 2, "why": "The numbers are 9 and 3 (9 + 3 = 12 and 9 − 3 = 6). 9 × 3 = 27.", "steps": [{"t": "The numbers are 9 and 3 (9 + 3 = 12 and 9 − 3 = 6)."}, {"t": "9 × 3 = 27."}, {"t": "Correct answer: C.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q37 · Booklet question 80</div>"}, {"q": "The number made of 30 thousands, 30 hundreds and 30 is:", "fig": "", "opts": ["303030", "33430", "33030", "33300"], "ans": 2, "why": "30000 + 3000 + 30 = 33030.", "steps": [{"t": "30000 + 3000 + 30 = 33030."}, {"t": "Correct answer: C.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q38 · Booklet question 81</div>"}, {"q": "A phone call in a city costs 3 riyals a minute for the first three minutes, then 4 riyals a minute after that. How much do you pay for a 9-minute call?", "fig": "", "opts": ["33", "21", "12", "36"], "ans": 0, "why": "First 3 minutes: 3 × 3 = 9. Next 6 minutes: 6 × 4 = 24. 9 + 24 = 33 riyals.", "steps": [{"t": "First 3 minutes: 3 × 3 = 9."}, {"t": "Next 6 minutes: 6 × 4 = 24."}, {"t": "9 + 24 = 33 riyals."}, {"t": "Correct answer: A.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q43 · Booklet question 93</div>"}, {"q": "If today is Friday, what day will it be in 16 days?", "fig": "", "opts": ["Saturday", "Sunday", "Monday", "Tuesday"], "ans": 1, "why": "16 days = 2 weeks + 2 days. Friday + 2 days = Sunday.", "steps": [{"t": "16 days = 2 weeks + 2 days."}, {"t": "Friday + 2 days = Sunday."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q46 · Booklet question 99</div>"}, {"q": "Abu Wael went to the school party. The table shows the parts of the party. Choose the time when the play starts.<br><table class='tt'><tr><th>Part</th><th>From</th><th>To</th></tr><tr><td>Principal’s speech</td><td>2:00</td><td>3:30</td></tr><tr><td>Play</td><td>3:30</td><td>4:00</td></tr><tr><td>Song</td><td>4:00</td><td>4:30</td></tr></table>", "fig": "", "opts": ["2:00", "3:30", "4:00", "4:30"], "ans": 1, "why": "The table shows the play starts at 3:30.", "steps": [{"t": "The table shows the play starts at 3:30."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q48 · Booklet question 103</div>"}, {"q": "7 kilograms of apples cost 21 riyals. How much do 8 kilograms of apples cost?", "fig": "", "opts": ["21 riyals", "29 riyals", "24 riyals", "28 riyals"], "ans": 2, "why": "1 kg costs 21 ÷ 7 = 3 riyals, so 8 kg cost 8 × 3 = 24 riyals.", "steps": [{"t": "1 kg costs 21 ÷ 7 = 3 riyals, so 8 kg cost 8 × 3 = 24 riyals."}, {"t": "Correct answer: C.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q52 · Booklet question 121</div>"}, {"q": "If we write the digit 0 to the right of the number 1, the result becomes ...... bigger.", "fig": "", "opts": ["0 times", "10 times", "100 times", "1 time"], "ans": 1, "why": "1 becomes 10, which is 10 times bigger.", "steps": [{"t": "1 becomes 10, which is 10 times bigger."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q57 · Booklet question 126</div>"}, {"q": "Which number can be divided by 2 and by 4 with no remainder?", "fig": "", "opts": ["122", "114", "118", "124"], "ans": 3, "why": "124 ÷ 4 = 31 and 124 ÷ 2 = 62, with no remainder.", "steps": [{"t": "124 ÷ 4 = 31 and 124 ÷ 2 = 62, with no remainder."}, {"t": "Correct answer: D.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q60 · Booklet question 129</div>"}, {"q": "Majdi was born on the 15th of March. His friend was born 7 days after him. His friend’s birthday is:", "fig": "", "opts": ["15/3", "22/3", "8/3", "7/3"], "ans": 1, "why": "15 + 7 = 22, so the birthday is 22/3.", "steps": [{"t": "15 + 7 = 22, so the birthday is 22/3."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q61 · Booklet question 130</div>"}, {"q": "Majdi has 8 half-riyal coins and 7 one-riyal coins. How much money does Majdi have?", "fig": "", "opts": ["15 riyals", "1 riyal", "11 riyals", "7 riyals"], "ans": 2, "why": "8 halves = 4 riyals, plus 7 riyals = 11 riyals.", "steps": [{"t": "8 halves = 4 riyals, plus 7 riyals = 11 riyals."}, {"t": "Correct answer: C.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q62 · Booklet question 132</div>"}, {"q": "How many halves are there in one cake?", "fig": "", "opts": ["1", "2", "3", "4"], "ans": 1, "why": "One whole has 2 halves.", "steps": [{"t": "One whole has 2 halves."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q63 · Booklet question 133</div>"}, {"q": "Saeed has one 50-riyal note, two 10-riyal notes and one 5-riyal note. How many more riyals does he need to buy a toy that costs 80 riyals?", "fig": "", "opts": ["5 riyals", "10 riyals", "15 riyals", "20 riyals"], "ans": 0, "why": "He has 50 + 10 + 10 + 5 = 75 riyals. 80 − 75 = 5 riyals.", "steps": [{"t": "He has 50 + 10 + 10 + 5 = 75 riyals."}, {"t": "80 − 75 = 5 riyals."}, {"t": "Correct answer: A.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q67 · Booklet question 149</div>"}, {"q": "Use the table to answer.<br><table class='tt'><tr><th colspan='2'>Shoe sizes of Grade 3 students</th></tr><tr><td>33</td><td style='text-align:left'>👟</td></tr><tr><td>34</td><td style='text-align:left'>👟 👟 👟</td></tr><tr><td>35</td><td style='text-align:left'>👟 👟 👟 👟 👟</td></tr><tr><td>36</td><td style='text-align:left'>👟</td></tr><tr><td colspan='2'>Key: 👟 = 4 students</td></tr></table>Which shoe size is the most common?", "fig": "", "opts": ["33", "34", "35", "36"], "ans": 2, "why": "Size 35 has the most pictures (5 pictures).", "steps": [{"t": "Size 35 has the most pictures (5 pictures)."}, {"t": "Correct answer: C.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q70 · Booklet question 154</div>"}, {"q": "Use the table to answer.<br><table class='tt'><tr><th colspan='2'>Shoe sizes of Grade 3 students</th></tr><tr><td>33</td><td style='text-align:left'>👟</td></tr><tr><td>34</td><td style='text-align:left'>👟 👟 👟</td></tr><tr><td>35</td><td style='text-align:left'>👟 👟 👟 👟 👟</td></tr><tr><td>36</td><td style='text-align:left'>👟</td></tr><tr><td colspan='2'>Key: 👟 = 4 students</td></tr></table>How many shoes are size 34?", "fig": "", "opts": ["4", "8", "12", "20"], "ans": 2, "why": "Size 34 has 3 pictures, and each picture = 4 students: 3 × 4 = 12.", "steps": [{"t": "Size 34 has 3 pictures, and each picture = 4 students: 3 × 4 = 12."}, {"t": "Correct answer: C.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q71 · Booklet question 155</div>"}, {"q": "How many square units are coloured yellow?", "fig": "<img src='../grade3a/img/b4q6.png' style='height:44.9mm'>", "opts": ["4", "5", "6", "7"], "ans": 1, "why": "3 whole yellow squares + 4 half-yellow squares (= 2 squares) = 5.", "steps": [{"t": "3 whole yellow squares + 4 half-yellow squares (= 2 squares) = 5."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q74 · Booklet question 162</div>"}, {"q": "A cake seller has 90 cakes. Karam buys 15 cakes, and 10 students from his class buy 7 cakes each. How many cakes does the seller have left?", "fig": "", "opts": ["75", "65", "5", "80"], "ans": 2, "why": "10 × 7 = 70. 15 + 70 = 85. 90 − 85 = 5 cakes.", "steps": [{"t": "10 × 7 = 70."}, {"t": "15 + 70 = 85."}, {"t": "90 − 85 = 5 cakes."}, {"t": "Correct answer: C.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q76 · Booklet question 183</div>"}, {"q": "How many halves are there in one and a half?", "fig": "", "opts": ["3", "2", "4", "6"], "ans": 0, "why": "1 = 2 halves, plus 1 half = 3 halves.", "steps": [{"t": "1 = 2 halves, plus 1 half = 3 halves."}, {"t": "Correct answer: A.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q78 · Booklet question 185</div>"}, {"q": "If we remove the digit 5 from the number 205, we get:", "fig": "", "opts": ["two hundred", "twenty", "twenty-five", "zero"], "ans": 1, "why": "205 without the 5 becomes 20 (twenty).", "steps": [{"t": "205 without the 5 becomes 20 (twenty)."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q79 · Booklet question 186</div>"}, {"q": "How many thirds are there in the number 6?", "fig": "", "opts": ["3", "6", "9", "18"], "ans": 3, "why": "Each whole has 3 thirds: 6 × 3 = 18.", "steps": [{"t": "Each whole has 3 thirds: 6 × 3 = 18."}, {"t": "Correct answer: D.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q80 · Booklet question 187</div>"}, {"q": "Which fraction is the smallest?", "fig": "", "opts": ["1/2", "1/4", "1/3", "2/6"], "ans": 1, "why": "1/4 is smaller than 1/3 and 1/2, and 2/6 = 1/3.", "steps": [{"t": "1/4 is smaller than 1/3 and 1/2, and 2/6 = 1/3."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q81 · Booklet question 188</div>"}, {"q": "What fraction of the shape is shaded?", "fig": "<img src='../grade3a/img/b4q33.png' style='height:44.9mm'>", "opts": ["1/4", "1/3", "1/6", "1/2"], "ans": 1, "why": "2 of the 6 equal parts are shaded: 2/6 = 1/3.", "steps": [{"t": "2 of the 6 equal parts are shaded: 2/6 = 1/3."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q82 · Booklet question 189</div>"}, {"q": "Which fraction becomes 9 times bigger when it is flipped (turned upside down)?", "fig": "", "opts": ["1/2", "1/3", "1/4", "1/9"], "ans": 1, "why": "1/3 flipped is 3, and 3 = 9 × 1/3.", "steps": [{"t": "1/3 flipped is 3, and 3 = 9 × 1/3."}, {"t": "Correct answer: B.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q85 · Booklet question 192</div>"}, {"q": "For which fraction does (half of its denominator) × (3 times its numerator) = 36?", "fig": "", "opts": ["4/9", "3/6", "3/8", "4/7"], "ans": 2, "why": "For 3/8: half of 8 = 4, and 3 × 3 = 9. 4 × 9 = 36.", "steps": [{"t": "For 3/8: half of 8 = 4, and 3 × 3 = 9."}, {"t": "4 × 9 = 36."}, {"t": "Correct answer: C.", "ans": 1}], "grid": false, "pre": "<div style='font-size:12px;opacity:.6;margin-bottom:4px'>Maths & space Q91 · Booklet question 198</div>"}]}];
+let Q=[];
+let S={sec:null,i:0,picks:[],view:'home',best:{},prog:{}};
+const app=document.getElementById('app');
+function dots(){return `<div class="dots">${Q.map((_,k)=>{const p=S.picks[k];const cls=p==null?'':(p===Q[k].ans?'ok':'bad');return `<span class="${cls} ${k===S.i?'cur':''}">${k+1}</span>`}).join('')}</div>`}
+function go(v){S.view=v;render();save();scrollTo(0,0)}
+function render(){
+  if(S.view==='home')return renderHome();
+  Q=SECS[S.sec].Q;
+  if(S.view==='res')return renderRes();
+  const q=Q[S.i],p=S.picks[S.i],done=p!=null,sec=SECS[S.sec];
+  const fig=figure(q,{});
+  app.innerHTML=`<div class="top"><span class="tag" style="--c:${sec.col}">${sec.name}</span><span style="display:flex;gap:6px"><button class="ghost" id="over">Start over</button><button class="ghost" id="home">All sections</button></span></div>${dots()}
+  ${q.pre||''}<p class="q">${S.i+1}. ${q.q}</p>${fig?`<div class="fig">${fig}</div>`:''}
+  <div class="opts ${q.grid?'g2':''}">${q.opts.map((o,k)=>{let c='',lab='';if(done){if(k===q.ans){c='ok';lab='Correct answer'}else if(k===p){c='bad';lab='Your answer'}}else if(S.sel===k)c='sel';
+    return `<button class="opt ${c}" data-k="${k}" ${done?'disabled':''}><b>${L[k]}</b><span>${o}</span><span class="lab">${lab}</span></button>`}).join('')}</div>
+  ${done?`<div class="fb"><h3>${p===q.ans?'Well done, that’s correct!':'Not this one. Here’s why:'}</h3><p>${q.why}</p><button class="btn small" id="ex">Watch the explanation</button></div>`:''}
+  <button class="btn main" id="go" ${!done&&S.sel==null?'disabled':''}>${done?(S.i===Q.length-1?'See my result':'Next'):(S.sel==null?'Choose an answer':'Check answer')}</button>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.k;render()});
+  document.getElementById('go').onclick=()=>{if(!done){S.picks[S.i]=S.sel;S.sel=null;render();save()}else if(S.i<Q.length-1){S.i++;go('q')}else{const n=Q.filter((q,k)=>S.picks[k]===q.ans).length;S.best[S.sec]=Math.max(S.best[S.sec]||0,n);go('res')}};
+  document.getElementById('home').onclick=()=>go('home');
+  document.getElementById('over').onclick=()=>{if(S.over){S.over=0;S.i=0;S.picks=[];S.sel=null;go('q')}else{S.over=1;const b=document.getElementById('over');b.textContent='Tap again to restart';setTimeout(()=>{S.over=0;if(b.isConnected)b.textContent='Start over'},3000)}};
+  const ex=document.getElementById('ex');if(ex)ex.onclick=()=>explain(S.i);
+}
+function renderHome(){
+  app.innerHTML=`<p class="q" style="margin-bottom:4px">Choose a section</p><p class="sub2">The maths questions Faris got wrong in Booklet A. After every answer you can watch how to solve it.</p>
+  <div class="secs">${SECS.map((s,k)=>`<button class="sec" data-s="${k}" style="--c:${s.col}"><i></i><span><b>${s.name}</b><small>${s.sub}</small></span><em>${(()=>{const p=S.prog[k];if(p&&!p.done&&p.picks.filter(x=>x!=null).length)return 'Continue · Q '+(p.i+1);return S.best[k]!=null?'Best '+S.best[k]+'/'+SECS[k].Q.length:SECS[k].Q.length+' Q'})()}</em></button>`).join('')}</div>`;
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=+b.dataset.s,p=S.prog[k];S.sec=k;S.sel=null;
+    if(p&&!p.done){S.i=p.i;S.picks=p.picks}else{S.i=0;S.picks=[]}go('q')});
+}
+function renderRes(){
+  const n=Q.filter((q,k)=>S.picks[k]===q.ans).length;
+  app.innerHTML=`<div class="res"><span class="tag" style="--c:${SECS[S.sec].col}">${SECS[S.sec].name} · your result</span><h2>${n} out of ${Q.length} correct</h2><div class="meter"><i style="width:${n/Q.length*100}%"></i></div>
+  <div class="row3"><button class="btn" id="again">Try again</button><button class="ghost" id="home">All sections</button></div>
+  ${Q.map((q,k)=>{const p=S.picks[k],ok=p===q.ans;return `<div class="rv"><h4>${k+1}. ${q.q}</h4>
+   <div class="k">Correct: <b class="c">${L[q.ans]}</b> &nbsp; Your answer: <b class="${ok?'c':'y'}">${p==null?'—':L[p]}</b></div>
+   <p>${q.why}</p><button class="btn small" data-x="${k}">Watch the explanation</button></div>`}).join('')}</div>`;
+  document.getElementById('again').onclick=()=>{S.i=0;S.picks=[];S.prog[S.sec]=null;go('q')};
+  document.getElementById('home').onclick=()=>go('home');
+  app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>explain(+b.dataset.x));
+}
+// ---------- explanation sheet ----------
+function explain(k){
+  const q=Q[k];let st=0;const ov=document.createElement('div');ov.className='ov';document.body.appendChild(ov);
+  const close=()=>ov.remove();
+  ov.onclick=e=>{if(e.target===ov)close()};
+  function draw(){
+    const s=q.steps[st],last=st===q.steps.length-1;
+    let vis='';const f=figure(q,{});
+    if(s.ans)vis=`<div class="opts"><div class="opt ok"><b>${L[q.ans]}</b><span>${q.opts[q.ans]}</span></div></div>`;
+    else if(f)vis=`<div class="fig">${f}</div>`;
+    ov.innerHTML=`<div class="sheet" role="dialog" aria-label="Explanation"><h2>Explanation</h2><div class="sub">${q.q.replace(/<div class="(tipq|psg)">[\s\S]*?<\/div>/g,'')}</div>${vis}
+    <div class="step">${s.t}</div><div class="bars">${q.steps.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>
+    <div class="row3"><button class="ghost" id="x1">${last?'Replay':'Stop'}</button><button class="ghost" id="x2" ${st?'':'disabled'}>Previous</button><button class="btn" id="x3">${last?'Got it':'Next'}</button></div></div>`;
+    ov.querySelector('#x1').onclick=()=>{if(last){st=0;draw()}else close()};
+    ov.querySelector('#x2').onclick=()=>{if(st){st--;draw()}};
+    ov.querySelector('#x3').onclick=()=>{if(last)close();else{st++;draw()}};
+  }
+  draw();
+}
+function save(){if(S.sec!=null&&S.view!=='home')S.prog[S.sec]={i:S.i,picks:S.picks,done:S.view==='res'};
+  window.claude?.hot?.snapshot?.(()=>S);try{localStorage.setItem('g3a_mreview',JSON.stringify(S))}catch(e){}}
+function start(d){let st=null;try{st=JSON.parse(localStorage.getItem('g3a_mreview'))}catch(e){}
+  if(d&&d.view)st=d;if(st&&st.view)S=Object.assign(S,st);S.prog=S.prog||{};S.best=S.best||{};S.sel=null;render();save()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<style>
+.tag::before{background:var(--c,#ff6b5b)!important}
+.sub2{color:var(--soft);margin:0 0 14px;font-size:15px}
+.secs{display:grid;gap:12px}
+.sec{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;min-height:76px}
+.sec i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--c)}
+.sec span{display:flex;flex-direction:column}
+.sec small{color:var(--soft);font-size:14px}
+.sec em{margin-left:auto;font-style:normal;font-weight:800;font-size:13px;color:var(--soft);white-space:nowrap}
+.sec:focus-visible{outline:3px solid var(--hl)}
+</style>
+</body>
+</html>
