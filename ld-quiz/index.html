@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>اختبري نفسك قبل الورشة</title><meta property="og:title" content="اختبري نفسك قبل الورشة"><meta property="og:description" content="٧ أسئلة سريعة على نمط اختبار الرخصة المهنية"><link rel="stylesheet" href="style.css?v=1">
+<style>
+.dots[hidden]{display:none!important}.dots{display:flex;gap:6px;margin-top:14px}.dots i{flex:1;height:9px;border-radius:9px;background:#d3deea;transition:background .3s}.dots i.on{background:#f2b84b}
+.num{color:#3b6a9a;font-weight:700;font-size:15px;margin-bottom:4px}
+.opts{display:grid;gap:10px}.opts button{text-align:right;font-size:18px;min-height:56px;padding-inline:18px;line-height:1.5}
+.nav{display:flex;gap:10px;margin-top:20px}.nav .back{flex:0 0 96px}
+.in{animation:in .3s}@keyframes in{from{opacity:0;transform:translateX(-24px)}}
+.end{text-align:center}.score{font-size:64px;font-weight:700;color:#27466e;line-height:1.2}
+.conf{position:fixed;top:-20px;width:11px;height:17px;border-radius:3px;animation:fall 3s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#err{color:#a03226;margin:12px 0 0}
+</style></head><body><main>
+<header><small id="tag">استبيان قبلي</small><h1 id="ttl">اختبري نفسك قبل الورشة</h1><p>ورشة صعوبات التعلم وبرنامج يسير والإعاقة الجسدية</p><p>الابتدائية التاسعة والمتوسطة الثانية عشرة</p></header>
+<div class="dots" id="dots" hidden></div><section class="card" id="card" aria-live="polite"></section></main>
+<script src="common.js?v=1"></script><script>
+const $ = s => document.querySelector(s), card = $('#card'), post = PHASE === 'post';
+if (post) { $('#tag').textContent = 'استبيان بعدي'; $('#ttl').textContent = 'اختبري نفسك بعد الورشة'; document.title = 'اختبري نفسك بعد الورشة'; }
+const A = { stage: null, a: [] }, hit = new Set(); let step = -1;
+const S = [{ t: 'المرحلة التي تدرّسين فيها', o: STAGES, k: 'stage' }, ...Q.map((q, i) => ({ ...q, i }))];
+$('#dots').innerHTML = S.map(() => '<i></i>').join('');
+const val = q => q.k ? A.stage : A.a[q.i];
+function draw(anim = true) {
+  $('#dots').hidden = step < 0 || step >= S.length;
+  [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i <= step));
+  if (step < 0) card.innerHTML = `<h1>زميلتي المعلمة، حياكِ 🌿</h1><p>${post ? 'نفس الأسئلة مرة ثانية، لنرى الفرق بعد الورشة.' : 'نأمل منكِ الإجابة عن ٧ أسئلة سريعة على نمط أسئلة اختبار الرخصة المهنية، تساعدنا في إعداد الورشة بما يناسب احتياجكِ.'}</p><p class="muted">بالضغط فقط، وبدون اسم، وتأخذ دقيقتين.</p><button class="main" id="next">لنبدأ</button>`;
+  else if (step >= S.length) {
+    const sc = Q.filter((q, i) => A.a[i] === q.c).length;
+    card.innerHTML = `<div class="end"><p>درجتكِ</p><div class="score">${ar(sc)} من ${ar(Q.length)}</div><h1>شكرًا لكِ، وصلت إجابتكِ</h1><p>${post ? 'نتمنى أن الورشة أفادتكِ 💙' : 'الإجابات الصحيحة وتفاصيلها تنتظركِ في الورشة 😉'}</p><p class="muted">حفظ الله وطننا وبارك في جهودكِ 🇸🇦</p></div>`;
+  } else {
+    const q = S[step], last = step === S.length - 1, v = val(q);
+    card.innerHTML = `<div class="${anim ? 'in' : ''}">${q.k ? '' : `<div class="num">السؤال ${ar(q.i + 1)} من ${ar(Q.length)}</div>`}<h2>${q.t}</h2><div class="opts">${q.o.map((t, j) => `<button data-v="${j}" aria-pressed="${v === j}">${t}</button>`).join('')}</div></div><div class="nav"><button class="back" id="back">السابق</button><button class="main" id="next" ${v == null ? 'disabled' : ''}>${last ? 'إرسال' : 'التالي'}</button></div><p id="err" role="alert"></p>`;
+  }
+}
+card.onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.id === 'back') { step--; return draw(); }
+  if (b.id === 'next') { if (step === S.length - 1) return send(b); step++; draw(); scrollTo(0, 0); return; }
+  const q = S[step]; if (q.k) A.stage = +b.dataset.v; else A.a[q.i] = +b.dataset.v;
+  draw(false);
+};
+async function send(b) {
+  b.disabled = true; $('#back').disabled = true; b.textContent = 'جاري الإرسال...'; card.style.pointerEvents = 'none';
+  const sc = Q.filter((q, i) => A.a[i] === q.c).length;
+  const keys = [PHASE + '_stage' + A.stage, ...A.a.map((v, i) => `${PHASE}_q${i}_${v}`), PHASE + '_score' + sc, PHASE + '_total'];
+  try {
+    for (const k of keys) if (!hit.has(k)) { await call('hit', k); hit.add(k); }
+    card.style.pointerEvents = ''; step = S.length; draw(); party();
+  } catch (e) { card.style.pointerEvents = ''; b.disabled = false; b.textContent = 'إعادة الإرسال'; $('#err').textContent = 'لم تكتمل عملية الإرسال. نأمل التأكد من الإنترنت ثم الضغط على إعادة الإرسال.'; }
+}
+function party() { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  for (let i = 0; i < 50; i++) { const c = document.createElement('i'); c.className = 'conf'; c.style.cssText = `left:${Math.random() * 100}%;background:${['#27466e', '#f2b84b', '#3b6a9a', '#7fb3d5'][i % 4]};animation-delay:${Math.random()}s`; document.body.append(c); setTimeout(() => c.remove(), 4200); } }
+draw();
+</script></body></html>

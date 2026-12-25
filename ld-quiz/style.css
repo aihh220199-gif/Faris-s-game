@@ -1,0 +1,18 @@
+@font-face{font-family:T;src:url(tajawal-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:T;src:url(tajawal-arabic-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f8;color:#1f2f45;font:500 18px/1.65 T,Arial,sans-serif;min-height:100vh}
+main{max-width:620px;margin:auto;padding:14px 14px 40px}
+header{background:linear-gradient(135deg,#27466e,#3b6a9a);color:#fff;border-radius:20px;padding:22px 20px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:#f2b84b33}
+header small{display:inline-block;background:#f2b84b;color:#27334a;font-weight:700;border-radius:20px;padding:2px 12px;font-size:15px}
+header h1{color:#fff;font-size:27px;margin:10px 0 4px}header p{margin:0;opacity:.9;font-size:16px}
+.card{background:#fff;border-radius:20px;padding:24px 20px;margin-top:14px;box-shadow:0 6px 24px #27466e18}
+h1,h2{margin:0 0 14px;color:#27466e;line-height:1.5;font-size:25px}h2{font-size:21px}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid #d3deea;background:#fff;border-radius:14px;min-height:52px;padding:8px 14px}
+button:focus-visible{outline:3px solid #f2b84b}
+button[aria-pressed=true]{background:#27466e;border-color:#27466e;color:#fff}
+.main{background:#f2b84b;border-color:#f2b84b;color:#27334a;font-weight:700;width:100%;font-size:20px;min-height:58px}
+.main:disabled{opacity:.4;cursor:default}
+.muted{color:#5d6d82;font-size:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
