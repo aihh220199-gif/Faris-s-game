@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>صعوبات التعلم.. نفهمها فنُحسن الدعم</title>
+<style>
+@font-face{font-family:T;src:url(tajawal-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:T;src:url(tajawal-arabic-700-normal.woff2);font-weight:700}
+:root{--bg:#f5f8f4;--ink:#1f3b36;--mut:#5f7671;--gold:#c79a3e;--teal:#3f8f86;--coral:#d9785a;--sky:#e7f1ee;--card:#fff;--line:#dbe6e1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#e9efeb;overflow:hidden;font-family:T,Arial,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1600px;height:900px;position:relative;background:var(--bg);overflow:hidden;transform-origin:center center;box-shadow:0 10px 60px #1f3b3622;flex:none}
+.s{position:absolute;inset:0;padding:70px 90px 120px;display:none;flex-direction:column}
+.s.on{display:flex;animation:enter .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateX(-50px)}}
+.tag{font-size:26px;color:var(--gold);font-weight:700;margin-bottom:6px}
+h1{font-size:78px;line-height:1.15;margin:0;font-weight:700}
+h2{font-size:58px;line-height:1.2;margin:0 0 30px;font-weight:700}
+p{margin:0}
+.big{font-size:40px;line-height:1.6}
+.mut{color:var(--mut)}
+.st{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.st.in{opacity:1;transform:none}
+.src{position:absolute;bottom:96px;right:90px;font-size:19px;color:#90a29e}
+.row{display:grid;gap:28px}
+.card{background:var(--card);border-radius:28px;padding:34px;box-shadow:0 8px 30px #1f3b3612;border:2px solid var(--line)}
+.card h3{margin:0 0 12px;font-size:38px}
+.card p{font-size:31px;line-height:1.55}
+.pill{display:inline-block;padding:6px 22px;border-radius:40px;font-size:26px;font-weight:700;color:#fff}
+.btn{font:inherit;font-weight:700;border:0;border-radius:20px;padding:16px 40px;font-size:32px;cursor:pointer;background:var(--teal);color:#fff;box-shadow:0 6px 0 #2c6c65}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #2c6c65}
+.btn.g{background:var(--gold);box-shadow:0 6px 0 #9b7629}
+/* nav */
+#nav{position:absolute;left:0;right:0;bottom:0;height:84px;display:flex;align-items:center;gap:20px;padding:0 40px;z-index:50}
+#nav button{font:inherit;font-weight:700;font-size:26px;border:0;border-radius:18px;height:58px;padding:0 34px;cursor:pointer}
+#prev{background:#fff;color:var(--ink);border:2px solid var(--line)!important;order:1}
+#next{background:var(--gold);color:#1f2f2b;order:3}
+#bar{flex:1;order:2;height:10px;background:#dbe6e1;border-radius:9px;overflow:hidden;direction:rtl}
+#bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:9px;transition:width .4s}
+#num{order:2;font-size:20px;color:var(--mut);min-width:70px;text-align:center}
+#fs{position:absolute;top:18px;left:18px;z-index:60;width:46px;height:46px;border-radius:12px;border:0;background:#ffffffcc;color:var(--ink);font-size:24px;cursor:pointer}
+/* divider */
+.div{background:var(--ink);color:#fff;justify-content:center}
+.div .n{font-size:200px;font-weight:700;color:var(--gold);line-height:1;opacity:.95}
+.div h2{font-size:84px;margin:10px 0 10px}.div p{font-size:36px;color:#c9dcd6}
+.div svg{position:absolute;left:-40px;top:0;height:100%;opacity:.25}
+</style></head>
+<body><div id="wrap"><div id="stage">
+<button id="fs" aria-label="ملء الشاشة">⛶</button>
+
+<!-- 1 الغلاف -->
+<section class="s" data-t="الغلاف">
+ <style>.cov{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;height:100%;gap:30px}.cov small{font-size:28px;color:var(--mut)}.cov h1{font-size:104px;margin:14px 0}.cov h1 b{color:var(--gold)}.cov .sl{font-size:46px;color:var(--teal);font-weight:700}#knot{width:100%;height:640px}#knot path{fill:none;stroke-linecap:round;stroke-linejoin:round}</style>
+ <div class="cov">
+  <div><small>ورشة عمل لمعلمات التعليم العام</small><h1>صعوبات <b>التعلم</b></h1><p class="sl">نفهمها.. فنُحسن الدعم</p>
+  <p class="mut" style="font-size:28px;margin-top:40px">الابتدائية التاسعة والمتوسطة الثانية عشرة<br>العام الدراسي ١٤٤٨هـ</p></div>
+  <svg id="knot" viewBox="0 0 600 640"></svg>
+ </div>
+</section>
+
+<!-- 2 موقف -->
+<section class="s" data-t="لنبدأ بموقف">
+ <style>.three{grid-template-columns:repeat(3,1fr);margin-top:10px}.three .card{border-top:12px solid var(--teal);min-height:330px}.three .card:nth-child(2){border-top-color:var(--gold)}.three .card:nth-child(3){border-top-color:var(--coral)}.q{margin-top:36px;font-size:44px;font-weight:700;text-align:center}</style>
+ <div class="tag">لنبدأ بموقف</div><h2>ثلاث طالبات في فصلكِ…</h2>
+ <div class="row three">
+  <div class="card st"><h3>الطالبة (أ)</h3><p>ذكية في النقاش وتجيب شفهيًا بتميّز.. لكن دفتر الإملاء مليء بالأخطاء، وقراءتها متقطعة.</p></div>
+  <div class="card st"><h3>الطالبة (ب)</h3><p>تحتاج تكرارًا كثيرًا في كل شيء، ومستواها ضعيف ومتقارب في جميع المواد.</p></div>
+  <div class="card st"><h3>الطالبة (ج)</h3><p>كانت متفوقة، ثم تراجع مستواها بعد غياب طويل وظروف أسرية مرّت بها هذا العام.</p></div>
+ </div>
+ <p class="q st">هل جميعهن لديهن صعوبات تعلم؟ <span class="mut" style="font-weight:500">احتفظي بإجابتكِ.. سنعود إليهن</span></p>
+</section>
+
+<!-- 3 نتائج الاستبيان القبلي -->
+<section class="s" data-t="نتائج الاستبيان القبلي" id="pre">
+ <style>.pres{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:center;flex:1}.rb{margin:0 0 34px}.rb p{display:flex;justify-content:space-between;font-size:32px;margin-bottom:10px}.rb p b{color:var(--teal);font-size:40px}.rb .t{height:30px;border-radius:20px;background:#e1ebe7;overflow:hidden}.rb .t i{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--teal),#6fb7ad);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}.qrb{text-align:center;font-size:24px;color:var(--mut)}.qrb img{width:260px;border-radius:20px;background:#fff;padding:14px;box-shadow:0 8px 30px #1f3b3618}</style>
+ <div class="tag">قبل أن نبدأ</div><h2>ماذا قالت إجاباتكن في الاستبيان القبلي؟</h2>
+ <div class="pres"><div id="preBars"><p class="big mut">جاري تحميل النتائج…</p></div>
+ <div class="qrb"><img src="m/qr_pre.svg" alt=""><p>لم تجيبي بعد؟<br>امسحي الرمز</p></div></div>
+</section>
+
+<!-- 4 تجربة القراءة -->
+<section class="s" data-t="تجربة القراءة" id="sim">
+ <style>#jtxt{font-size:66px;line-height:1.8;font-weight:700;text-align:center;margin:20px 40px;min-height:260px}.tbar{height:26px;border-radius:20px;background:#f3d9d0;overflow:hidden;margin:10px 120px}.tbar i{display:block;height:100%;width:100%;background:#d9534f;border-radius:20px}.ctr{text-align:center;margin-top:24px}.ans{font-size:38px;text-align:center;color:var(--teal);margin-top:20px}.feel{font-size:42px;text-align:center;font-weight:700;margin-top:18px}</style>
+ <div class="tag">الهدف: أن تعيشي جهد الطالبة وتوترها</div><h2>تجربة: اقرئي بصوت مرتفع.. بسرعة!</h2>
+ <p id="jtxt"></p>
+ <div class="tbar"><i id="jbar"></i></div>
+ <div class="ctr"><button class="btn" id="jgo">ابدئي ▶</button></div>
+ <p class="ans st">النص الصحيح: ذهبت نورة إلى المدرسة صباحًا، وقرأت قصة جميلة عن البحر.</p>
+ <p class="feel st">كيف شعرتِ؟ وكيف شعرتِ والجميع ينتظر؟ هذا ما قد تعيشه الطالبة كل يوم</p>
+</section>
+
+<!-- 5 فاصل -->
+<section class="s div"><div class="n">١</div><h2>ما صعوبات التعلم؟</h2><p>التعريف المعتمد لدى وزارة التعليم.. ببساطة</p></section>
+
+<!-- 6 التعريف -->
+<section class="s" data-t="التعريف" id="def">
+ <style>.dtx{font-size:34px;line-height:1.8;background:#fff;border-radius:28px;padding:34px 40px;border:2px solid var(--line)}.dtx mark{background:none;color:inherit;border-radius:10px;padding:0 6px;transition:background .5s,color .5s}.dtx mark.h1{background:#d7efe9;color:#1d5f57}.dtx mark.h2{background:#f6e7c6;color:#7a5813}.dtx mark.h3{background:#f7ddd3;color:#8c3c22}.dtx mark.h4{background:#e3e6f6;color:#3b4787}.dk{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:26px}.dk div{border-radius:22px;padding:20px 24px;font-size:26px;line-height:1.45}.dk b{display:block;font-size:32px;margin-bottom:4px}</style>
+ <div class="tag">مع كل ضغطة نظلّل جزءًا من التعريف ونشرحه</div><h2 style="margin-bottom:20px">التعريف المعتمد.. نفنّده معًا</h2>
+ <p class="dtx">صعوبات التعلم: <mark data-k="1">اضطرابات في واحدة أو أكثر من العمليات النفسية الأساسية</mark> التي تتضمن فهم واستخدام اللغة المكتوبة أو المنطوقة، والتي تبدو في <mark data-k="2">اضطرابات الاستماع والتفكير والكلام والقراءة والكتابة والرياضيات</mark>، والتي <mark data-k="3">لا تعود إلى أسباب تتعلق بالإعاقة العقلية أو السمعية أو البصرية</mark> أو غيرها، <mark data-k="4">أو ظروف التعلم أو الرعاية الأسرية</mark>.</p>
+ <div class="dk">
+  <div class="st" style="background:#d7efe9"><b>١ ذكاؤها عادي</b>خلل في طريقة معالجة المعلومة.. لا نقص في الذكاء ولا كسل.</div>
+  <div class="st" style="background:#f6e7c6"><b>٢ في مهارة محددة</b>قراءة أو كتابة أو رياضيات.. وقد تتميز في غيرها.</div>
+  <div class="st" style="background:#f7ddd3"><b>٣ ليست إعاقة أخرى</b>لا إعاقة عقلية ولا سمعية ولا بصرية تفسّر الضعف.</div>
+  <div class="st" style="background:#e3e6f6"><b>٤ ولا ظرفًا خارجيًا</b>الضعف بسبب غياب أو ظرف أسري.. هو تأخر دراسي.</div>
+ </div>
+ <p class="src">المصدر: دليل معلم صعوبات التعلم، وزارة التعليم، صفحة ١٢</p>
+</section>
+
+<!-- 7 صح أم خطأ -->
+<section class="s" data-t="صح أم خطأ" id="tf">
+ <style>.flips{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1}.flip{perspective:1400px;cursor:pointer}.flip>div{position:relative;height:100%;min-height:230px;transition:transform .7s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d}.flip.f>div{transform:rotateY(180deg)}.flip .fa,.flip .fb{position:absolute;inset:0;border-radius:28px;padding:30px 36px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}.flip .fa{background:#fff;border:2px solid var(--line);font-size:36px;font-weight:700;line-height:1.5}.flip .fa small{font-size:22px;color:var(--mut);font-weight:500;margin-top:10px}.flip .fb{transform:rotateY(180deg);color:#fff}.flip .fb b{font-size:50px}.flip .fb span{font-size:30px;line-height:1.5}</style>
+ <div class="tag">ارفعي يدكِ: صح أم خطأ؟ ثم نقلب البطاقة</div><h2>صح أم خطأ؟</h2>
+ <div class="flips">
+  <div class="flip"><div><div class="fa">طالبة صعوبات التعلم ذكاؤها أقل من زميلاتها.<small>اضغطي لقلب البطاقة</small></div><div class="fb" style="background:var(--coral)"><b>خطأ ✗</b><span>ذكاؤها عادي أو أعلى، والفجوة في التحصيل.</span></div></div></div>
+  <div class="flip"><div><div class="fa">كل طالبات صعوبات التعلم متشابهات.<small>اضغطي لقلب البطاقة</small></div><div class="fb" style="background:var(--coral)"><b>خطأ ✗</b><span>مجموعة غير متجانسة، وخصائصها تختلف من طالبة لأخرى.</span></div></div></div>
+  <div class="flip"><div><div class="fa">يلزم تشخيصها من جهة خارج المدرسة.<small>اضغطي لقلب البطاقة</small></div><div class="fb" style="background:var(--coral)"><b>خطأ ✗</b><span>يكفي التقييم التربوي داخل المدرسة وقرار فريق العمل.</span></div></div></div>
+  <div class="flip"><div><div class="fa">معلمة الفصل أول من يكتشف الصعوبة غالبًا.<small>اضغطي لقلب البطاقة</small></div><div class="fb" style="background:var(--teal)"><b>صح ✓</b><span>ملاحظتكِ وإحالتكِ هي البداية.</span></div></div></div>
+ </div>
+ <p class="src">المصدر: دليل معلم صعوبات التعلم، صفحة ١٢ و٢٥ و٥١ و٥٩ و٦١</p>
+</section>
+
+<!-- 8 فاصل -->
+<section class="s div"><div class="n">٢</div><h2>صعوبة؟ بطء؟ أم تأخر؟</h2><p>ثلاث حالات تتشابه في الدفتر.. وتختلف في كل شيء آخر</p></section>
+
+<!-- 9 الفرق -->
+<section class="s" data-t="الفرق في لمحة">
+ <style>.cmp{display:grid;gap:14px;font-size:28px;line-height:1.45}.cmp .r{display:grid;grid-template-columns:280px repeat(4,1fr);gap:12px}.cmp .r>div{padding:20px 22px;border-radius:18px;background:#fff}.cmp .hr>div{background:none!important;color:var(--mut);font-weight:700;font-size:26px;padding:4px 22px!important}.cmp .k{color:#fff;font-weight:700;font-size:32px;display:flex;align-items:center}</style>
+ <div class="tag">الفرق في لمحة</div><h2>ثلاث حالات.. ثلاثة أسباب</h2>
+ <div class="cmp">
+  <div class="r hr"><div></div><div>الذكاء</div><div>أين الضعف؟</div><div>السبب</div><div>مثال من الفصل</div></div>
+  <div class="r st"><div class="k" style="background:var(--teal)">صعوبات التعلم</div><div>عادي أو أعلى</div><div>في مهارة محددة، وتتميز في غيرها</div><div>اختلاف في طريقة معالجة المعلومات</div><div>ممتازة شفهيًا.. وإملاؤها ضعيف جدًا</div></div>
+  <div class="r st"><div class="k" style="background:var(--gold)">بطء التعلم</div><div>أقل من المتوسط بقليل</div><div>عام في أغلب المواد</div><div>قدرة عقلية حدّية تجعل تعلمها أبطأ</div><div>تحتاج تكرارًا أكثر في كل المواد</div></div>
+  <div class="r st"><div class="k" style="background:var(--coral)">التأخر الدراسي</div><div>عادي</div><div>مرتبط بفترة الظرف أو ما فاتها</div><div>ظرف خارجي: غياب، انتقال، ظرف أسري</div><div>كانت جيدة.. وتراجعت بعد الغياب</div></div>
+ </div>
+ <p class="src">المصدر: دليل معلم صعوبات التعلم، صفحة ١٢ و٥٩</p>
+</section>
+
+<!-- 10 نعود للطالبات -->
+<section class="s" data-t="نعود إلى طالباتنا">
+ <style>.back3{grid-template-columns:repeat(3,1fr)}.back3 .card{text-align:center;padding:40px 30px}.back3 .card h3{font-size:44px}.back3 .pill{font-size:30px;margin:16px 0;padding:10px 26px}</style>
+ <div class="tag">تذكرين إجابتكِ؟</div><h2>نعود إلى طالباتنا الثلاث…</h2>
+ <div class="row back3">
+  <div class="card"><h3>الطالبة (أ)</h3><div class="st"><span class="pill" style="background:var(--teal)">مؤشرات صعوبات تعلم</span><p>قدرة شفهية جيدة، وضعف في مهارة محددة.</p></div></div>
+  <div class="card"><h3>الطالبة (ب)</h3><div class="st"><span class="pill" style="background:var(--gold)">أقرب إلى بطء التعلم</span><p>ضعف عام ومتقارب في كل المواد.</p></div></div>
+  <div class="card"><h3>الطالبة (ج)</h3><div class="st"><span class="pill" style="background:var(--coral)">أقرب إلى التأخر الدراسي</span><p>كان مستواها جيدًا، والتراجع له سبب خارجي واضح.</p></div></div>
+ </div>
+ <p class="q st" style="font-size:36px;text-align:center;margin-top:40px;font-weight:700">هذه مؤشرات لا تشخيص.. والقرار لفريق العمل بعد التقييم</p>
+</section>
+
+<!-- 11 فاصل -->
+<section class="s div"><div class="n">٣</div><h2>كيف تظهر في فصلي؟</h2><p>ما ترينه في الدفتر.. وما قد يكون خلفه</p></section>
+
+<!-- 12 جبل الجليد -->
+<section class="s" data-t="جبل الجليد" style="padding:0">
+ <style>.ice{position:absolute;inset:0;background:url(m/s15_1.jpg) center/cover}.ice .a,.ice .b{position:absolute;right:110px;width:640px;border-radius:28px;padding:30px 36px}.ice .a{top:70px;background:#ffffffe8;color:var(--ink)}.ice .b{bottom:130px;background:#0d3b4dcc;color:#fff}.ice h3{margin:0 0 6px;font-size:44px}.ice p{font-size:32px;line-height:1.6}.ice .t{position:absolute;left:90px;top:70px;font-size:56px;font-weight:700;color:var(--ink);width:600px;line-height:1.25}.ice .note{position:absolute;left:90px;bottom:140px;width:560px;color:#fff;font-size:32px;line-height:1.5;font-weight:700}</style>
+ <div class="ice">
+  <p class="t">جبل الجليد: ما نراه.. وما لا نراه</p>
+  <div class="a st"><h3>ما ترينه: الأكاديمية</h3><p>القراءة • الكتابة • الإملاء • الرياضيات</p></div>
+  <div class="b st"><h3>ما لا ترينه: النمائية</h3><p>الانتباه • الذاكرة • الإدراك • التفكير • اللغة</p></div>
+  <p class="note st">والخصائص تختلف من طالبة لأخرى.. لا تتشابه طالبتان</p>
+ </div>
+</section>
+
+<style>.fc{display:grid;grid-template-columns:1fr 470px;gap:34px;flex:1;min-height:0}.fc .vv{background:#10201d;border-radius:28px;overflow:hidden;display:flex;align-items:center;justify-content:center}.fc video{width:100%;height:100%;object-fit:contain;background:#10201d}.fl{display:flex;flex-direction:column;gap:12px;overflow:auto}.fl button{font:inherit;text-align:right;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:14px 18px;cursor:pointer;display:flex;gap:14px;align-items:center}.fl button b{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:26px}.fl button span{font-size:29px;font-weight:700;display:block}.fl button small{font-size:22px;color:var(--mut);display:block;margin-top:2px;line-height:1.4}.fl button.on{border-color:var(--k);box-shadow:0 0 0 3px var(--k) inset}.gd{margin-top:4px;font-size:21px;color:var(--k);font-weight:700}</style><section class="s fcs" data-t="من فصولنا: القراءة" id="fcR" style="--k:#3f8f86">
+ <div class="tag">ما ترينه فوق الماء.. كيف يبدو في الحصة؟</div><h2 style="margin-bottom:16px">من فصولنا: القراءة</h2>
+ <div class="fc"><div class="vv"><video playsinline controls preload="metadata"></video></div><div class="fl"></div></div>
+ <p class="src">مقاطع حقيقية من غرفة المصادر بإذن أولياء الأمور.. الأيدي والورق فقط. الخصائص من دليل معلم صعوبات التعلم، صفحة ٤٣ إلى ٤٩</p>
+</section>
+<!-- 13 دفتر الإملاء -->
+<section class="s" data-t="من دفتر الإملاء">
+ <style>.nb{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;flex:1}.nb figure{margin:0;background:#fff;border-radius:24px;border:2px solid var(--line);overflow:hidden;display:flex;flex-direction:column}.nb img{width:100%;display:block}.nb figcaption{padding:14px 20px;font-size:26px;line-height:1.45}.nb figcaption b{display:block;font-size:34px;color:var(--coral)}</style>
+ <div class="tag">ما الخطأ في كل دفتر؟ نخمّن.. ثم نكشف</div><h2>من دفتر الإملاء</h2>
+ <div class="nb">
+  <figure><img src="m/s16_1.jpg" alt=""><figcaption class="st"><b>قلب</b>الصواب: دار، قلم، نور</figcaption></figure>
+  <figure><img src="m/s16_2.jpg" alt=""><figcaption class="st"><b>إبدال</b>الصواب: بيت، صباح، ظهر، مدرسة</figcaption></figure>
+  <figure><img src="m/s16_3.jpg" alt=""><figcaption class="st"><b>حذف</b>الصواب: مدرسة، الشمس، كتاب، حديقة</figcaption></figure>
+  <figure><img src="m/s16_4.jpg" alt=""><figcaption class="st"><b>إضافة</b>الصواب: بيتٌ، قلم، عمر</figcaption></figure>
+ </div>
+ <p class="src">أمثلة توضيحية لأخطاء ذكرها دليل معلم صعوبات التعلم، صفحة ٤٣ و٤٥</p>
+</section>
+
+<section class="s fcs" data-t="من فصولنا: الكتابة والإملاء" id="fcW" style="--k:#c79a3e">
+ <div class="tag">الأخطاء نفسها التي في الدليل.. من دفاتر طالباتنا</div><h2 style="margin-bottom:16px">من فصولنا: الكتابة والإملاء</h2>
+ <div class="fc"><div class="vv"><video playsinline controls preload="metadata"></video></div><div class="fl"></div></div>
+ <p class="src">مقاطع حقيقية من غرفة المصادر بإذن أولياء الأمور.. الأيدي والورق فقط. الخصائص من دليل معلم صعوبات التعلم، صفحة ٤٣ إلى ٤٩</p>
+</section>
+<!-- 14 دفتر الرياضيات -->
+<section class="s" data-t="من دفتر الرياضيات">
+ <style>.mt{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;flex:1}.mt img{width:100%;border-radius:26px;border:2px solid var(--line)}.ml div{display:flex;gap:18px;align-items:center;font-size:32px;margin-bottom:22px;background:#fff;border-radius:20px;padding:16px 22px}.ml b{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:28px}</style>
+ <div class="tag">مثال توضيحي لخصائص ذكرها الدليل</div><h2>من دفتر الرياضيات</h2>
+ <div class="mt"><img src="m/s17_1.jpg" alt="">
+  <div class="ml"><div class="st"><b>١</b>تطرح الأصغر من الأكبر في كل منزلة</div><div class="st"><b>٢</b>تجمع بدل أن تطرح</div><div class="st"><b>٣</b>تعكس العدد عند كتابته</div><div class="st"><b>٤</b>لا ترتب المنازل: آحاد تحت آحاد</div></div>
+ </div>
+ <p class="src">المصدر: دليل معلم صعوبات التعلم، صفحة ٤٦</p>
+</section>
+
+<section class="s fcs" data-t="من فصولنا: الرياضيات" id="fcM" style="--k:#d9785a">
+ <div class="tag">من الدليل إلى الحصة</div><h2 style="margin-bottom:16px">من فصولنا: الرياضيات</h2>
+ <div class="fc"><div class="vv"><video playsinline controls preload="metadata"></video></div><div class="fl"></div></div>
+ <p class="src">مقاطع حقيقية من غرفة المصادر بإذن أولياء الأمور.. الأيدي والورق فقط. الخصائص من دليل معلم صعوبات التعلم، صفحة ٤٣ إلى ٤٩</p>
+</section>
+<!-- 16 السلوك -->
+<section class="s" data-t="ما لا يظهر في الدفتر">
+ <style>.bh{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;flex:1;align-items:start}.bh .card{text-align:center;padding:30px 20px;min-height:320px}.bh .ic{font-size:64px;display:block;margin-bottom:10px}.bh h3{font-size:36px}.bh p{font-size:28px}</style>
+ <div class="tag">من الخصائص الفكرية في الدليل</div><h2>وما لا يظهر في الدفتر.. يظهر في سلوكها</h2>
+ <div class="bh">
+  <div class="card st"><span class="ic">🎯</span><h3>الانتباه</h3><p>تبدأ المهمة ولا تكملها، وتتشتت بسهولة.</p></div>
+  <div class="card st"><span class="ic">🧠</span><h3>الذاكرة</h3><p>تحفظ اليوم وتنسى غدًا، وتنسى التعليمات.</p></div>
+  <div class="card st"><span class="ic">👁️</span><h3>الإدراك</h3><p>تخلط بين الحروف أو الأصوات المتشابهة.</p></div>
+  <div class="card st"><span class="ic">💭</span><h3>التفكير</h3><p>تتسرع في الإجابة قبل فهم السؤال.</p></div>
+  <div class="card st"><span class="ic">💬</span><h3>اللغة الشفوية</h3><p>تعرف الإجابة.. ولا تجد الكلمات.</p></div>
+ </div>
+ <p class="src">المصدر: دليل معلم صعوبات التعلم، صفحة ٤٧ إلى ٤٩</p>
+</section>
+
+<!-- 17 فاصل -->
+<section class="s div"><div class="n">٤</div><h2>الذاكرة العاملة.. ببساطة</h2><p>النقطة التي تفسّر كثيرًا مما يحيّرنا في الفصل</p></section>
+
+<!-- 18 تجربة الأرقام -->
+<section class="s" data-t="تجربة الأرقام" id="dig">
+ <style>.dg{font-size:150px;font-weight:700;text-align:center;letter-spacing:40px;margin:30px 0 10px;transition:opacity .4s;color:var(--ink)}.dg.h{opacity:0}.dq{font-size:46px;text-align:center;font-weight:700;color:var(--teal);min-height:70px}.dbar{height:22px;border-radius:20px;background:#e1ebe7;margin:10px 200px;overflow:hidden}.dbar i{display:block;height:100%;width:100%;background:var(--gold)}.dfin{font-size:34px;text-align:center;line-height:1.6;margin-top:16px}</style>
+ <div class="tag">شاركينا</div><h2>تجربة سريعة.. احفظي هذه الأرقام</h2>
+ <p class="dg h" id="dgs">٧ ٢ ٩ ٤ ١ ٦</p>
+ <div class="dbar"><i id="dbar"></i></div>
+ <div style="text-align:center"><button class="btn" id="dgo">اعرضي الأرقام ▶</button></div>
+ <p class="dq" id="dq"></p>
+ <p class="dfin st"><b style="font-size:60px;letter-spacing:20px;color:var(--teal)">١ ٢ ٤ ٦ ٧ ٩</b><br>احتفظتِ بالأرقام وعملتِ عليها في الوقت نفسه.. هذه هي <b>الذاكرة العاملة</b><br>وما شعرتِ به الآن.. قد تعيشه الطالبة في كل حصة</p>
+</section>
+
+<!-- 19 فيديو الدماغ -->
+<section class="s" data-t="الذاكرة العاملة في الدماغ">
+ <style>.vid{flex:1;display:flex;justify-content:center;min-height:0}.vid video{height:100%;max-width:100%;border-radius:26px;background:#000}</style>
+ <div class="tag">اضغطي على الفيديو لتشغيله</div><h2 style="margin-bottom:16px">الذاكرة العاملة في الدماغ</h2>
+ <div class="vid"><video src="m/brain.mp4" controls playsinline preload="metadata"></video></div>
+</section>
+
+<!-- 20 في حصتك -->
+<section class="s" data-t="الذاكرة العاملة في حصتكِ">
+ <style>.sub{grid-template-columns:repeat(3,1fr)}.sub .card{padding:30px}.sub h3{color:var(--teal);font-size:40px}.sub p{font-size:29px;margin-bottom:12px}.sub b{color:var(--gold)}.def{font-size:32px;background:#f6e7c6;border-radius:22px;padding:18px 28px;margin-bottom:26px;line-height:1.5}</style>
+ <div class="tag">أمثلة توضيحية من الصف</div><h2 style="margin-bottom:18px">الذاكرة العاملة في حصتكِ</h2>
+ <p class="def">هي «القدرة على الاحتفاظ بالمعلومات في الذهن ومعالجتها لفترات قصيرة».. مثل سبورة صغيرة تُمسح بسرعة</p>
+ <div class="row sub">
+  <div class="card st"><h3>الرياضيات</h3><p><b>كيف تظهر؟</b> تجمع في ذهنها.. فتنسى العدد المحمول.</p><p><b>ماذا أفعل؟</b> اسمحي بالورقة وخط الأعداد.</p></div>
+  <div class="card st"><h3>لغتي</h3><p><b>كيف تظهر؟</b> تُملين جملة طويلة.. فتكتب كلمتين وتتوقف.</p><p><b>ماذا أفعل؟</b> أملي جملًا أقصر وكرري المهم.</p></div>
+  <div class="card st"><h3>الدراسات الإسلامية</h3><p><b>كيف تظهر؟</b> تحفظ الآية القصيرة.. وتتعثر في الطويلة.</p><p><b>ماذا أفعل؟</b> جزّئي مادة الحفظ إلى مقاطع.</p></div>
+ </div>
+ <p class="src">المصدر: غاذركول وألواي (٢٠٠٧)؛ دليل معلم صعوبات التعلم، صفحة ٤٧</p>
+</section>
+
+<!-- 21 فيديو لمى -->
+<section class="s" data-t="سبورة لمى الصغيرة">
+ <div class="tag">مثال توضيحي من الفصل.. اضغطي على الفيديو لتشغيله</div><h2 style="margin-bottom:16px">سبّورة لمى الصغيرة</h2>
+ <div class="vid"><video src="m/lama.mp4" controls playsinline preload="metadata"></video></div>
+</section>
+
+<!-- 22 فاصل -->
+<section class="s div"><div class="n">٥</div><h2>ماذا أفعل في فصلي؟</h2><p>حلول واقعية تناسب وقتكِ ومنهجكِ</p></section>
+
+<!-- 23 تكييفات -->
+<section class="s" data-t="تكييفات بسيطة">
+ <style>.ad{grid-template-columns:repeat(3,1fr)}.ad .card{border-top:12px solid var(--teal);padding:34px}.ad .card:nth-child(2){border-top-color:var(--gold)}.ad .card:nth-child(3){border-top-color:var(--coral)}.ad h3{font-size:42px}.ad li{font-size:31px;line-height:1.5;margin-bottom:14px}.ad ul{margin:0;padding-right:30px}.why{font-size:32px;text-align:center;margin-top:30px;font-weight:700}</style>
+ <div class="tag">من الدليل، وتناسب أي مادة</div><h2>تكييفات بسيطة.. أثرها كبير</h2>
+ <div class="row ad">
+  <div class="card st"><h3>في الشرح</h3><ul><li>ركّزي على المفاهيم الأساسية</li><li>ملخص قصير بأهم المعلومات</li><li>نص طويل؟ قسّميه فقرات</li></ul></div>
+  <div class="card st"><h3>في الواجبات</h3><ul><li>جزّئي الواجب</li><li>وقت كافٍ لإنجازه</li><li>المهم المرتبط بنواتج التعلم</li></ul></div>
+  <div class="card st"><h3>في الاختبارات</h3><ul><li>أسئلة مباشرة وخيارات أقل</li><li>قبول الإجابة الشفهية</li><li>وقت إضافي</li></ul></div>
+ </div>
+ <p class="why st">معظم يومها في فصلكِ.. ودعمكِ في مادتكِ هو ما يكمل خطة معلمة الصعوبات</p>
+ <p class="src">المصدر: دليل معلم صعوبات التعلم، صفحة ٢٤ و٩٥ و٩٦</p>
+</section>
+
+<!-- 24 منهجها المختصر -->
+<section class="s" data-t="منهجها المختصر">
+ <style>.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}.steps4 .card{padding:30px 26px;min-height:300px}.steps4 .nu{width:70px;height:70px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:38px;font-weight:700;margin-bottom:16px}.steps4 h3{font-size:36px}.steps4 p{font-size:28px}.ex{margin-top:28px;font-size:29px;line-height:1.55;background:#d7efe9;border-radius:22px;padding:20px 28px}</style>
+ <div class="tag">ملخص بأهم المعلومات من الكتاب نفسه</div><h2>فكرة عملية: «منهجها المختصر»</h2>
+ <div class="steps4">
+  <div class="card st"><div class="nu">١</div><h3>تعرّفي عليها</h3><p>خلال الشهر الأول: ما الذي تقدر عليه؟ وأين تتعثر؟</p></div>
+  <div class="card st"><div class="nu">٢</div><h3>حدّدي الأساسيات</h3><p>من كتاب مادتكِ نفسه: التعريفات والمهارات الأساسية فقط.</p></div>
+  <div class="card st"><div class="nu">٣</div><h3>اجمعيها في كتيّب</h3><p>مختصر، واضح الخط، قليل الكلام، فيه صور.</p></div>
+  <div class="card st"><div class="nu">٤</div><h3>شاركي الأم</h3><p>سلّميها الكتيّب، واشرحي لها كيف تراجع معها في البيت.</p></div>
+ </div>
+ <p class="ex st"><b>مثال:</b> في الدراسات الإسلامية تأخذ من كل درس تعريفه الأساسي ودليلًا واحدًا.. فتحتفظ بالمهم بصورة بسيطة.</p>
+ <p class="src">المصدر: دليل معلم صعوبات التعلم، صفحة ٣٣ و٣٤ و٩٦</p>
+</section>
+
+<!-- 25 إذا شككت -->
+<section class="s" data-t="إذا شككتِ في طالبة">
+ <style>.path{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;position:relative}.path:before{content:"";position:absolute;top:58px;right:12%;left:12%;height:8px;background:#dbe6e1;border-radius:9px}.path>div{text-align:center;position:relative;padding:0 16px}.path .dot{width:124px;height:124px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;font-size:56px;background:#fff;border:6px solid var(--teal);position:relative}.path h3{font-size:38px;margin:0 0 8px}.path p{font-size:28px;line-height:1.5}.warn{text-align:center;font-size:38px;font-weight:700;margin-top:46px;color:var(--coral)}</style>
+ <div class="tag">من دليل معلم صعوبات التعلم</div><h2>إذا شككتِ في طالبة.. ماذا تفعلين؟</h2>
+ <div class="path">
+  <div class="st"><div class="dot">📝</div><h3>لاحظي ودوّني</h3><p>اجمعي أمثلة من دفترها وقراءتها.</p></div>
+  <div class="st"><div class="dot">🧩</div><h3>جرّبي داخل الفصل</h3><p>تكييفات بسيطة لعدة أسابيع، ودوّني أثرها.</p></div>
+  <div class="st"><div class="dot">📨</div><h3>أحيلي</h3><p>نموذج الإحالة رقم (١) لمعلمة صعوبات التعلم.</p></div>
+  <div class="st"><div class="dot">🤝</div><h3>شاركي في الفريق</h3><p>معلوماتكِ عن الطالبة جزء من القرار.</p></div>
+ </div>
+ <p class="warn st">لا تشخيص بالانطباع.. القرار لفريق العمل بعد التقييم</p>
+ <p class="src">المصدر: دليل معلم صعوبات التعلم، صفحة ٢٨ و٥٧</p>
+</section>
+
+<!-- 26 فاصل -->
+<section class="s div"><div class="n">٦</div><h2>أنتنّ اليوم «محققات تربويات»</h2><p>نشاط تطبيقي في مجموعات: هل هي صعوبة تعلّم أم مجرد تعثّر دراسي؟</p></section>
+
+<!-- 27 تعليمات النشاط + المؤقت -->
+<section class="s" data-t="وقت المجموعات" id="act">
+ <style>.how{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:40px}.how div{background:#fff;border-radius:22px;padding:24px 28px;font-size:31px;line-height:1.5;border:2px solid var(--line)}.how b{display:block;color:var(--gold);font-size:40px}.abar{height:44px;border-radius:30px;background:#f3d9d0;overflow:hidden;margin:0 60px}.abar i{display:block;height:100%;width:100%;background:#d9534f;border-radius:30px}.actl{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:26px}.atime{font-size:60px;font-weight:700;min-width:200px;text-align:center}.adone{text-align:center;font-size:44px;font-weight:700;color:#d9534f;margin-top:18px;min-height:60px}</style>
+ <div class="tag">كل مجموعة مع بطاقتها</div><h2>وقت العمل في المجموعات</h2>
+ <div class="how"><div><b>١</b>اقرئي الموقف في بطاقة مجموعتكِ</div><div><b>٢</b>حدّدي ما تلاحظه المعلمة أو تفعله.. دون تشخيص الطالبة</div><div><b>٣</b>اختاري متحدثة تعرض إجابة المجموعة</div></div>
+ <div class="abar"><i id="abar"></i></div>
+ <div class="actl"><button class="btn" id="ago">ابدئي ▶</button><span class="atime" id="atime">٧:٠٠</span><button class="btn g" id="arst">من جديد ↻</button></div>
+ <p class="adone" id="adone"></p>
+</section>
+
+<!-- 28-30 ملفات الحالات -->
+<section class="s" data-t="ملف الحالة ١">
+ <style>.case{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1}.folder{background:#f2e3bd;border-radius:10px 30px 30px 30px;padding:40px;position:relative;box-shadow:0 10px 30px #7a581322}.folder:before{content:"سرّي";position:absolute;top:-38px;right:0;background:#f2e3bd;border-radius:16px 16px 0 0;padding:6px 30px;font-size:24px;font-weight:700;color:#7a5813}.folder h3{font-size:40px;margin:0 0 16px;color:#7a5813}.folder p{font-size:34px;line-height:1.6}.folder .gq{margin-top:26px;font-size:30px;background:#fff8e6;border-radius:18px;padding:18px 22px}.clues div{background:#fff;border-radius:20px;padding:20px 26px;font-size:30px;line-height:1.5;margin-bottom:16px;border-right:10px solid var(--teal)}.clues b{color:var(--teal)}.clues .dec{background:var(--ink);color:#fff;border:0;font-size:38px;font-weight:700;text-align:center}</style>
+ <div class="tag">ملف تحقيق تربوي.. نجمع الأدلة دون تشخيص الطالبة</div><h2 style="margin-bottom:46px">البطاقة الأولى</h2>
+ <div class="case"><div class="folder"><h3>ملف الحالة رقم ١</h3><p>طالبة تغيبت عن عدة حصص، ثم واجهت صعوبة في قراءة المهارة التي شُرحت أثناء غيابها.</p><p class="gq"><b>سؤال المجموعة:</b> ما المعلومات التي تحتاج المعلمة إلى التحقق منها قبل تفسير الصعوبة؟</p></div>
+ <div class="clues"><div class="st"><b>خيط ١:</b> كم حصة غابت؟ وهل عوّضت ما فاتها من شرح وتدريب؟</div><div class="st"><b>خيط ٢:</b> هل تتقن المهارات التي قبلها؟</div><div class="st"><b>خيط ٣:</b> الغياب ظرف تعلّم، فالبداية: تعويض ما فات.. ثم الملاحظة</div><div class="st dec">القرار: تحقّقي قبل أن تفسّري</div></div></div>
+ <p class="src">المصدر: دليل معلم صعوبات التعلم، صفحة ١٢ و٥٩</p>
+</section>
+<section class="s" data-t="ملف الحالة ٢">
+ <div class="tag">ملف تحقيق تربوي.. نجمع الأدلة دون تشخيص الطالبة</div><h2 style="margin-bottom:46px">البطاقة الثانية</h2>
+ <div class="case"><div class="folder"><h3>ملف الحالة رقم ٢</h3><p>طالبة تتلقى تدريبًا متكررًا على قراءة الكلمات، لكنها ما زالت تواجه صعوبة في دمج الأصوات وقراءة كلمات جديدة.</p><p class="gq"><b>سؤال المجموعة:</b> ما الخطوات المناسبة للملاحظة والدعم والمتابعة؟</p></div>
+ <div class="clues"><div class="st"><b>خيط ١:</b> دوّني: ماذا دربتِها عليه؟ وكم مدته؟ وماذا تحسّن؟</div><div class="st"><b>خيط ٢:</b> استمرار الصعوبة رغم التدريب المنتظم مؤشر مهم</div><div class="st"><b>خيط ٣:</b> أحيلي لمعلمة الصعوبات.. والقرار لفريق العمل</div><div class="st dec">القرار: وثّقي.. ثم أحيلي</div></div></div>
+ <p class="src">المصدر: دليل معلم صعوبات التعلم، صفحة ٥٧ و٦١</p>
+</section>
+<section class="s" data-t="ملف الحالة ٣">
+ <div class="tag">ملف تحقيق تربوي.. نجمع الأدلة دون تشخيص الطالبة</div><h2 style="margin-bottom:46px">البطاقة الثالثة</h2>
+ <div class="case"><div class="folder"><h3>ملف الحالة رقم ٣</h3><p>طالبة تجيب شفهيًا عن الأسئلة، لكنها ترتكب أخطاء كثيرة عندما تقرأ النص بنفسها.</p><p class="gq"><b>سؤال المجموعة:</b> كيف يمكن للمعلمة أن تستفيد من هذه الملاحظة في تخطيط الدعم؟</p></div>
+ <div class="clues"><div class="st"><b>خيط ١:</b> فهمها الشفهي نقطة قوة نبني عليها</div><div class="st"><b>خيط ٢:</b> اقرئي لها السؤال أو النص، واقبلي إجابتها الشفهية</div><div class="st"><b>خيط ٣:</b> دوّني هذا الفرق وشاركيه معلمة الصعوبات</div><div class="st dec">القرار: ابني على قوتها</div></div></div>
+ <p class="src">المصدر: دليل معلم صعوبات التعلم، صفحة ٥٩ و٩٦</p>
+</section>
+
+<!-- 31 تحدي الدقيقتين -->
+<section class="s" data-t="تحدي الدقيقتين" id="quiz">
+ <style>.qz{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px}.qz .it{background:#fff;border-radius:22px;padding:20px 26px;border:2px solid var(--line)}.qz .it:last-child{grid-column:1/-1}.qz p{font-size:31px;font-weight:700;margin-bottom:12px}.qz .op{display:flex;gap:14px}.qz button{font:inherit;flex:1;font-size:27px;border-radius:16px;border:2px solid var(--line);background:#f7faf8;color:var(--ink);padding:12px;cursor:pointer;transition:background .3s,color .3s}.qz button.ok{background:var(--teal);border-color:var(--teal);color:#fff}.qz button.no{background:#f7ddd3;border-color:var(--coral);color:#8c3c22}</style>
+ <div class="tag">أسرع مجموعة ترفع يدها بالإجابة الصحيحة</div><h2 style="margin-bottom:22px">تحدي الدقيقتين ⏱</h2>
+ <div class="qz" id="qz"></div>
+</section>
+
+<!-- 32 بطاقة الخروج -->
+<section class="s" data-t="بطاقة الخروج">
+ <style>.ex3{grid-template-columns:repeat(3,1fr)}.ex3 .card{text-align:center;padding:40px 30px;min-height:330px}.ex3 .nu{font-size:90px;font-weight:700;color:var(--gold);line-height:1}.ex3 h3{font-size:40px}.ex3 p{font-size:29px;color:var(--mut)}.one{text-align:center;font-size:46px;font-weight:700;margin-top:40px;color:var(--teal)}</style>
+ <div class="tag">دقيقة واحدة.. في ذهنكِ أو على ورقة صغيرة</div><h2>قبل أن تخرجي.. بطاقة الخروج</h2>
+ <div class="row ex3">
+  <div class="card st"><div class="nu">١</div><h3>فكّري في طالبة واحدة</h3><p>تذكرتِها اليوم وأنتِ تسمعين الورشة.. من هي؟</p></div>
+  <div class="card st"><div class="nu">٢</div><h3>ما الذي لاحظتِه عليها؟</h3><p>خطأ متكرر؟ نسيان؟ فهم شفهي أفضل من كتابتها؟</p></div>
+  <div class="card st"><div class="nu">٣</div><h3>ما أول خطوة غدًا؟</h3><p>تدوين ملاحظة؟ تبسيط درس؟ حديث مع معلمة الصعوبات؟</p></div>
+ </div>
+ <p class="one st">طالبة واحدة.. وخطوة واحدة.. تكفي لتبدئي</p>
+</section>
+
+<!-- 33 الختام -->
+<section class="s" data-t="الختام" style="background:var(--ink);color:#fff">
+ <style>.end{display:grid;grid-template-columns:1fr 330px;gap:60px;align-items:center;flex:1}.end h2{font-size:64px;color:#fff;margin-bottom:20px}.end .v{font-size:32px;line-height:1.6;color:#c9dcd6}.end .d{font-size:40px;color:var(--gold);font-weight:700;margin:30px 0}.end .th{font-size:56px;font-weight:700}.end .qr{text-align:center;font-size:26px;color:#c9dcd6}.end .qr img{width:300px;background:#fff;border-radius:24px;padding:16px}#line{position:absolute;left:0;right:0;top:40px;width:100%;height:120px}#line path{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round}</style>
+ <svg id="line" viewBox="0 0 1600 120" preserveAspectRatio="none"></svg>
+ <div class="end"><div>
+  <h2>وطنٌ يتعلّم فيه كل أبنائه وبناته.. كلٌّ بطريقته</h2>
+  <p class="v">رؤية المملكة ٢٠٣٠: تعليم يضمن استقلاليتهم واندماجهم بوصفهم عناصر فاعلة في المجتمع</p>
+  <p class="d">اللهم احفظ وطننا وولاة أمرنا، وبارك في أبنائنا وبناتنا</p>
+  <p class="th">شكرًا لحسن إصغائكن 🌿</p></div>
+  <div class="qr"><img src="m/qr_post.svg" alt=""><p>الاستبيان البعدي<br>دقيقة واحدة تكفي</p></div>
+ </div>
+</section>
+
+<nav id="nav"><button id="prev">السابق ›</button><div id="bar"><i></i></div><span id="num"></span><button id="next">‹ التالي</button></nav>
+</div></div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const stage = $('#stage'), S = $$('.s');
+let cur = 0;
+
+// ملاءمة المسرح لأي شاشة
+function fit() { const k = Math.min(innerWidth / 1600, innerHeight / 900); stage.style.transform = `scale(${k})`; }
+addEventListener('resize', fit); fit();
+
+// خطوات كل شريحة: عناصر .st تظهر بالترتيب، وبعض الشرائح لها خطوات خاصة
+const hooks = {};
+function steps(s) { return $$('.st', s); }
+function nextStep() {
+  const s = S[cur], h = hooks[s.id];
+  if (h && h.next && h.next()) return;
+  const st = steps(s).find(e => !e.classList.contains('in'));
+  if (st) { st.classList.add('in'); return; }
+  go(cur + 1);
+}
+function prevStep() {
+  const s = S[cur], h = hooks[s.id];
+  if (h && h.prev && h.prev()) return;
+  const done = steps(s).filter(e => e.classList.contains('in'));
+  if (done.length) { done.pop().classList.remove('in'); return; }
+  go(cur - 1, true);
+}
+function go(i, fromEnd) {
+  if (i < 0 || i >= S.length) return;
+  S[cur].classList.remove('on'); $$('video', S[cur]).forEach(v => v.pause());
+  const old = hooks[S[cur].id]; if (old && old.leave) old.leave();
+  cur = i; const s = S[cur];
+  steps(s).forEach(e => e.classList.toggle('in', !!fromEnd));
+  s.classList.add('on');
+  const h = hooks[s.id]; if (h && h.enter) h.enter(fromEnd);
+  $('#bar i').style.width = (cur / (S.length - 1) * 100) + '%';
+  $('#num').textContent = ar(cur + 1) + ' / ' + ar(S.length);
+  try { location.hash = 's' + (cur + 1); } catch (e) {}
+}
+$('#next').onclick = nextStep; $('#prev').onclick = prevStep;
+addEventListener('keydown', e => { if (['ArrowLeft', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); nextStep(); } if (['ArrowRight', 'PageUp'].includes(e.key)) { e.preventDefault(); prevStep(); } });
+// السحب المقصود فقط ينقل الشريحة
+let tx = null;
+stage.addEventListener('touchstart', e => { tx = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+stage.addEventListener('touchend', e => { if (!tx || e.target.closest('video,iframe,button')) return; const dx = e.changedTouches[0].clientX - tx[0], dy = e.changedTouches[0].clientY - tx[1]; if (Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 1.5) dx > 0 ? nextStep() : prevStep(); tx = null; });
+$('#fs').onclick = () => { const d = document.documentElement; try { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (d.requestFullscreen || d.webkitRequestFullscreen).call(d); } catch (e) {} };
+
+// الغلاف: خيط متشابك يرتسم
+function knot() {
+  const svg = $('#knot'); let seed = 7; const R = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  let pts = [], x = 300, y = 330;
+  for (let i = 0; i < 64; i++) { const a = R() * Math.PI * 2, r = 50 + R() * 200; pts.push([300 + Math.cos(a) * r, 330 + Math.sin(a) * r * .9]); }
+  let d = `M60,600 C150,560 200,460 ${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) { const p = pts[i], q = pts[i + 1]; d += ` Q${p[0]},${p[1]} ${(p[0] + q[0]) / 2},${(p[1] + q[1]) / 2}`; }
+  svg.innerHTML = `<path d="${d}" stroke="#3f8f86" stroke-width="4.5" opacity=".95"/><g font-size="64" font-weight="700" fill="#c79a3e" font-family="T,Arial"><text x="70" y="140" class="qm">؟</text><text x="500" y="110" class="qm">؟</text><text x="530" y="520" class="qm">؟</text></g>`;
+  const p = $('path', svg), L = p.getTotalLength();
+  p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+  p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 6s ease-in-out'; p.style.strokeDashoffset = 0;
+  $$('.qm', svg).forEach((q, i) => { q.style.opacity = 0; q.style.transition = 'opacity .8s ' + (2 + i * 1.2) + 's'; requestAnimationFrame(() => q.style.opacity = 1); });
+}
+S[0].id = 'cover'; hooks.cover = { enter: knot };
+
+// الختام: الخيط صار مستقيمًا وهادئًا
+S[S.length - 1].id = 'end';
+hooks.end = { enter() { const svg = $('#line'); svg.innerHTML = '<path d="M-20,90 C300,90 360,30 640,60 S1100,100 1620,50"/>'; const p = $('path', svg), L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 3s ease'; p.style.strokeDashoffset = 0; } };
+
+// نتائج الاستبيان القبلي مباشرة
+const NS = 'ldws-1448-53110b-v2', API = 'https://abacus.jasoncameron.dev/get/' + NS + '/';
+const PQ = [[0, 0, 'تفرّق بين صعوبات التعلم وبطء التعلم'], [2, 1, 'تعرف محك التباعد في تحديد صعوبات التعلم'], [4, 0, 'تعرف أول إجراء عند الشك في طالبة']];
+let preLoaded = false;
+hooks.pre = { async enter() {
+  if (preLoaded) return; const box = $('#preBars');
+  try {
+    const get = async k => { const r = await fetch(API + k, { cache: 'no-store' }); return r.ok ? (await r.json()).value : 0; };
+    const tot = await get('pre_total'); if (!tot) throw 0;
+    const vals = await Promise.all(PQ.map(([q, c]) => q === 0 && c === 0 ? null : get(`pre_q${q}_${c}`)));
+    // الخيار الأول لا يُعدّ مباشرة، يحسب من الباقي
+    for (let i = 0; i < PQ.length; i++) if (vals[i] === null) { const [q] = PQ[i]; let s = 0; for (let v = 1; v < 4; v++) s += await get(`pre_q${q}_${v}`); vals[i] = Math.max(0, tot - s); }
+    box.innerHTML = `<p class="big" style="margin-bottom:30px">أجابت <b style="color:var(--gold)">${ar(tot)}</b> معلمة.. ونسبة من أجبن إجابة صحيحة:</p>` + PQ.map((p, i) => { const pc = Math.round(vals[i] / tot * 100); return `<div class="rb"><p><span>${p[2]}</span><b>${ar(pc)}٪</b></p><div class="t"><i data-w="${pc}"></i></div></div>`; }).join('');
+    requestAnimationFrame(() => setTimeout(() => $$('.rb i', box).forEach(i => i.style.width = i.dataset.w + '%'), 60));
+    preLoaded = true;
+  } catch (e) { box.innerHTML = '<p class="big mut">تظهر هنا نتائج الاستبيان القبلي تلقائيًا بعد إجابة المعلمات.</p>'; }
+} };
+
+// تجربة القراءة: حروف تتبدل باستمرار
+const TXT = 'ذهبت نورة إلى المدرسة صباحًا، وقرأت قصة جميلة عن البحر.';
+const SW = [['ب', 'ت', 'ث', 'ن'], ['د', 'ذ'], ['ر', 'ز'], ['ح', 'خ', 'ج'], ['ص', 'ض'], ['ع', 'غ'], ['ف', 'ق'], ['س', 'ش'], ['ط', 'ظ']];
+const alt = ch => { const g = SW.find(g => g.includes(ch)); return g ? g[Math.floor(Math.random() * g.length)] : ch; };
+let jt = null, jb = null;
+function jumble() { $('#jtxt').textContent = [...TXT].map(c => Math.random() < .45 ? alt(c) : c).join('').split(' ').map(w => Math.random() < .25 && w.length > 3 ? w.slice(0, 1) + [...w.slice(1, -1)].reverse().join('') + w.slice(-1) : w).join(' '); }
+hooks.sim = {
+  enter() { jumble(); $('#jbar').style.transition = 'none'; $('#jbar').style.width = '100%'; $('#jgo').style.visibility = 'visible'; clearInterval(jt); jt = setInterval(jumble, 700); },
+  leave() { clearInterval(jt); clearTimeout(jb); }
+};
+$('#jgo').onclick = () => { const b = $('#jbar'); b.style.transition = 'none'; b.style.width = '100%'; b.getBoundingClientRect(); b.style.transition = 'width 20s linear'; b.style.width = '0%'; $('#jgo').style.visibility = 'hidden'; clearInterval(jt); jt = setInterval(jumble, 450); clearTimeout(jb); jb = setTimeout(() => { clearInterval(jt); $('#jgo').style.visibility = 'visible'; $('#jgo').textContent = 'من جديد ↻'; }, 20000); };
+
+// التعريف: تظليل جزء مع كل ضغطة
+hooks.def = { next() { const m = $$('#def mark'), cs = steps($('#def')); const i = cs.findIndex(e => !e.classList.contains('in')); if (i < 0) return false; m.forEach(x => x.className = ''); m[i].className = 'h' + (i + 1); cs[i].classList.add('in'); return true; },
+  prev() { const cs = steps($('#def')).filter(e => e.classList.contains('in')); if (!cs.length) return false; cs.pop().classList.remove('in'); const m = $$('#def mark'); m.forEach(x => x.className = ''); if (cs.length) m[cs.length - 1].className = 'h' + cs.length; return true; },
+  enter(fe) { const m = $$('#def mark'); m.forEach(x => x.className = ''); if (fe) m[3].className = 'h4'; } };
+
+// صح أم خطأ: البطاقات تنقلب
+$$('#tf .flip').forEach(f => f.onclick = () => f.classList.toggle('f'));
+hooks.tf = { next() { const f = $$('#tf .flip').find(x => !x.classList.contains('f')); if (!f) return false; f.classList.add('f'); return true; },
+  prev() { const f = $$('#tf .flip.f').pop(); if (!f) return false; f.classList.remove('f'); return true; },
+  enter(fe) { $$('#tf .flip').forEach(x => x.classList.toggle('f', !!fe)); } };
+
+// مقاطع من فصولنا: كل مقطع في مكانه من الدليل
+const FC = {
+ fcR: [['r1','إبدال كلمة بكلمة','«حصان» تقرؤها «حمارة».. تخمّن من أول صوت','في الدليل: الإبدال'],['r2','الإدراك البصري','تخلط بين الكلمات المتشابهة: طريق وطرق وطروق','في الدليل: تخلط بين الحروف المتشابهة'],['r3','بطء القراءة','«كتب».. وقت طويل قبل أن تقرأها','في الدليل: البطء والتوقف أثناء القراءة'],['r4','الإضافة','«فيل» بمدّ زائد.. وينتهي الوقت قبل القائمة','في الدليل: الإضافة']],
+ fcW: [['w1','الإدراك السمعي','«يرسم».. تكتب الصوت الأوضح وتسقط الساكن','في الدليل: الحذف، والخلط بين الأصوات المتشابهة'],['w2','الحذف','«يلعب الأطفال في الساحة».. تفصل الكلمة وتحذف المدود','في الدليل: الحذف'],['w3','القلب','«العصفور».. ترتيب الحروف مقلوب','في الدليل: القلب'],['w4','القلب','«سعيد».. تصح حين تُنطق لها حرفًا حرفًا','في الدليل: القلب'],['w5','الإبدال','«كبير» تكتبها «كثير»','في الدليل: الإبدال']],
+ fcM: [['m1','عكس العدد','«ثلاثة وخمسون».. تتردد بين ٣٥ و٥٣ و٥٠٣','في الدليل: تعكس العدد'],['m2','عكس العدد','تقرأ ٣٢ «٢٣».. فيخرج الترتيب خطأ','في الدليل: تعكس العدد'],['m3','المنازل','٨٩٤ تقرؤها «أربعة تسعة»','في الدليل: لا ترتب المنازل'],['m4','الذاكرة','بعد ٤٩ لا تعرف ٥٠','في الدليل: تحفظ اليوم وتنسى غدًا']]
+};
+const FCI = {};
+for (const sid in FC) {
+  const s = document.getElementById(sid), list = $('.fl', s), vid = $('video', s);
+  list.innerHTML = FC[sid].map((c, i) => `<button><b style="background:var(--k)">${ar(i + 1)}</b><div><span>${c[1]}</span><small>${c[2]}</small><div class="gd">${c[3]}</div></div></button>`).join('');
+  const pick = i => { FCI[sid] = i; $$('button', list).forEach((b, k) => b.classList.toggle('on', k === i)); vid.src = 'v/' + FC[sid][i][0] + '.mp4'; };
+  $$('button', list).forEach((b, k) => b.onclick = () => { pick(k); vid.play().catch(() => {}); });
+  hooks[sid] = { enter() { pick(0); }, leave() { vid.pause(); },
+    next() { if (FCI[sid] < FC[sid].length - 1) { pick(FCI[sid] + 1); return true; } return false; },
+    prev() { if (FCI[sid] > 0) { pick(FCI[sid] - 1); return true; } return false; } };
+}
+
+// تجربة الأرقام
+let dt = [];
+hooks.dig = { enter() { dt.forEach(clearTimeout); $('#dgs').classList.add('h'); $('#dq').textContent = ''; $('#dbar').style.transition = 'none'; $('#dbar').style.width = '100%'; $('#dgo').style.visibility = 'visible'; }, leave() { dt.forEach(clearTimeout); } };
+$('#dgo').onclick = () => { $('#dgo').style.visibility = 'hidden'; $('#dgs').classList.remove('h'); $('#dq').textContent = ''; const b = $('#dbar'); b.style.transition = 'none'; b.style.width = '100%'; b.getBoundingClientRect(); b.style.transition = 'width 6s linear'; b.style.width = '0%';
+  dt.push(setTimeout(() => { $('#dgs').classList.add('h'); $('#dq').textContent = 'الآن.. رتّبيها من الأصغر إلى الأكبر في ذهنكِ فقط، دون أن تكتبي!'; }, 6000)); };
+
+// مؤقت النشاط ٧ دقائق
+let at = null, aend = 0;
+const ADUR = 7 * 60;
+function aReset() { clearInterval(at); const b = $('#abar'); b.style.transition = 'none'; b.style.width = '100%'; $('#atime').textContent = ar('7:00'); $('#adone').textContent = ''; $('#ago').textContent = 'ابدئي ▶'; $('#ago').disabled = false; }
+$('#ago').onclick = () => { aReset(); const b = $('#abar'); b.getBoundingClientRect(); b.style.transition = `width ${ADUR}s linear`; b.style.width = '0%'; aend = Date.now() + ADUR * 1000; $('#ago').disabled = true; $('#ago').textContent = 'جارٍ…';
+  at = setInterval(() => { const r = Math.max(0, Math.round((aend - Date.now()) / 1000)); $('#atime').textContent = ar(Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0')); if (!r) { clearInterval(at); $('#adone').textContent = 'انتهى الوقت.. لنسمع إجاباتكن'; $('#ago').disabled = false; $('#ago').textContent = 'ابدئي ▶'; } }, 500); };
+$('#arst').onclick = aReset;
+hooks.act = { enter() { if (!at || Date.now() > aend) aReset(); } };
+
+// تحدي الدقيقتين
+const QZ = [['ذكاء طالبة صعوبات التعلم…', 'عادي أو أعلى', 'أقل من زميلاتها', 0], ['تراجعت بعد غياب طويل.. هي أقرب إلى', 'صعوبات التعلم', 'التأخر الدراسي', 1], ['هل يلزم تشخيص من خارج المدرسة؟', 'نعم', 'لا', 1], ['أول ما أفعله إذا شككتُ في طالبة', 'ألاحظ وأدوّن', 'أحكم عليها', 0], ['الذاكرة العاملة تشبه…', 'خزانة لا تمتلئ', 'سبورة صغيرة تُمسح بسرعة', 1]];
+$('#qz').innerHTML = QZ.map((q, i) => `<div class="it"><p>${ar(i + 1)}. ${q[0]}</p><div class="op"><button data-q="${i}" data-v="0">${q[1]}</button><button data-q="${i}" data-v="1">${q[2]}</button></div></div>`).join('');
+const mark = i => $$(`#qz button[data-q="${i}"]`).forEach(b => b.classList.add(+b.dataset.v === QZ[i][3] ? 'ok' : 'x'));
+$$('#qz button').forEach(b => b.onclick = () => { const i = +b.dataset.q; if (+b.dataset.v !== QZ[i][3]) b.classList.add('no'); mark(i); });
+hooks.quiz = { next() { for (let i = 0; i < QZ.length; i++) if (!$(`#qz button[data-q="${i}"].ok`)) { mark(i); return true; } return false; },
+  enter(fe) { $$('#qz button').forEach(b => b.classList.remove('ok', 'no', 'x')); if (fe) QZ.forEach((_, i) => mark(i)); } };
+
+// البداية من رابط الشريحة إن وجد
+const m = /^#s(\d+)$/.exec(location.hash); S[0].classList.remove('on');
+cur = 0; go(m ? Math.min(S.length, +m[1]) - 1 : 0);
+if (!m) S[0].classList.add('on');
+}
+</script>
+</body></html>
