@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>نتائج قياس أثر لقاء الأمهات</title><meta property="og:title" content="نتائج قياس أثر لقاء الأمهات"><meta property="og:description" content="نتائج الاستبيان"><link rel="stylesheet" href="../style.css">
+<title>نتائج قياس أثر لقاء الأمهات</title><meta property="og:title" content="نتائج قياس أثر لقاء الأمهات"><meta property="og:description" content="نتائج الاستبيان"><link rel="stylesheet" href="../style.css?v=2">
 <style>.top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.top b{display:block;font-size:32px;line-height:1.3;color:#1f7a6f}.top span{font-size:15px}
-.b{margin:12px 0}.b p{display:flex;justify-content:space-between;margin:0 0 4px}.t{background:#e3f0ed;border-radius:9px;height:15px;overflow:hidden}.t i{display:block;height:100%;background:#1f7a6f}</style>
+.b{margin:12px 0}.b p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px}.b p span:last-child{white-space:nowrap}.t{background:#e3f0ed;border-radius:9px;height:15px;overflow:hidden}.t i{display:block;height:100%;background:#1f7a6f}</style>
 </head><body><main>
 <div class="org"><div>الإدارة العامة للتعليم بمحافظة الطائف<br>ابتدائية السيل الصغير</div><img src="../logo.png" alt="وزارة التعليم"></div>
 <header class="head"><h1>نتائج قياس الأثر</h1><p>لقاء أمهات طالبات صعوبات التعلم</p><p>المعلمة شيماء عوض الجعيد</p><p>الخميس ٩&rlm;/&rlm;٦&rlm;/&rlm;١٤٤٨هـ</p></header>
 <div id="out"><section class="card">جاري تحميل النتائج...</section></div><button class="main" id="again">تحديث النتائج</button></main>
-<script src="../common.js"></script><script>
+<script src="../common.js?v=2"></script><script>
 const out = document.getElementById('out'), again = document.getElementById('again');
 const sum = a => a.reduce((x, y) => x + y, 0), avg = a => sum(a) ? sum(a.map((c, i) => c * (i + 1))) / sum(a) : 0, f = x => ar(+x.toFixed(1));
 const bar = (n, v, w) => `<div class="b"><p><span>${n}</span><span>${v}</span></p><div class="t"><i style="width:${w}%"></i></div></div>`;
@@ -17,12 +17,12 @@ async function load() {
     const total = await call('get', 'total');
     if (!total) out.innerHTML = '<section class="card"><h2>لا توجد إجابات بعد</h2>أول ما تجاوب أم تظهر النتائج هنا.</section>';
     else {
-      const ten = k => [...Array(10)].map((_, i) => k + (i + 1)), keys = [...ten('before'), ...ten('after'), ...APPLY.map((_, i) => 'apply' + i)], V = {};
-      for (let i = 0; i < keys.length; i += 8) await Promise.all(keys.slice(i, i + 8).map(async k => V[k] = await call('get', k)));
-      const b = avg(ten('before').map(k => V[k])), a = avg(ten('after').map(k => V[k])), d = +(a - b).toFixed(1), ap = APPLY.map((_, i) => V['apply' + i]);
-      out.innerHTML = `<section class="card top"><div><b>${ar(total)}</b><span>عدد الإجابات</span></div><div><b>${f(b)}</b><span>متوسط الفهم قبل</span></div><div><b>${f(a)}</b><span>متوسط الفهم بعد</span></div></section>
-<section class="card"><h2>${d > 0 ? 'ارتفع متوسط الفهم بمقدار ' + f(d) : d < 0 ? 'انخفض متوسط الفهم بمقدار ' + f(-d) : 'لم يتغير متوسط الفهم'}</h2>${bar('قبل اللقاء', f(b) + ' من ١٠', b * 10)}${bar('بعد اللقاء', f(a) + ' من ١٠', a * 10)}</section>
-<section class="card"><h2>القراءة مع ابنتها عشر دقائق في البيت</h2>${APPLY.map((n, i) => bar(n, ar(ap[i]), sum(ap) ? ap[i] / sum(ap) * 100 : 0)).join('')}</section>`;
+      // نقرأ الخيارات من ٢ إلى ٥، ونحسب الخيار ١ من العدد الكلي
+      const keys = QS.flatMap((_, i) => [2, 3, 4, 5].map(v => `q${i + 1}_${v}`)), V = {};
+      for (let i = 0; i < keys.length; i += 7) await Promise.all(keys.slice(i, i + 7).map(async k => V[k] = await call('get', k)));
+      const m = QS.map((_, i) => { const c = [2, 3, 4, 5].map(v => V[`q${i + 1}_${v}`]); return avg([Math.max(0, total - sum(c)), ...c]); }), d = +(m[1] - m[0]).toFixed(1), all = sum(m.slice(1)) / 6;
+      out.innerHTML = `<section class="card top"><div><b>${ar(total)}</b><span>عدد الإجابات</span></div><div><b>${d > 0 ? '+' : d < 0 ? '−' : ''}${f(Math.abs(d))}</b><span>فرق الفهم بعد اللقاء</span></div><div><b>${f(all)}</b><span>المتوسط العام من ٥</span></div></section>
+<section class="card"><h2>متوسط كل سؤال</h2>${QS.map((q, i) => bar(q, f(m[i]) + ' من ٥', m[i] * 20)).join('')}<p class="muted">المتوسط العام لا يشمل سؤال الفهم قبل اللقاء.</p></section>`;
     }
   } catch (e) { out.innerHTML = '<section class="card"><h2>تعذر تحميل النتائج</h2>النتائج محفوظة. نأمل التأكد من الإنترنت ثم الضغط على تحديث.</section>'; }
   for (let n = 10; n; n--) { again.textContent = `التحديث متاح بعد ${ar(n)}`; await wait(1000); }

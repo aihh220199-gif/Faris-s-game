@@ -1,8 +1,8 @@
 // كل إجابة لها عداد مستقل، بدون أسماء أو بيانات شخصية
 const TEST = new URLSearchParams(location.search).has('test');
-const NS = 'omahat-sayl-1448-k7p' + (TEST ? '-test' : '');
+const NS = 'omahat-sayl-1448-v2q' + (TEST ? '-test' : '');
 const API = 'https://abacus.jasoncameron.dev/';
-const APPLY = ['نعم، بانتظام', 'أحيانًا', 'ليس بعد'];
+const QS = ['مدى فهمي لصعوبات التعلم <u>قبل</u> اللقاء', 'مدى فهمي لصعوبات التعلم <u>بعد</u> اللقاء', 'مدى معرفتي بحقوق ابنتي في البرنامج بعد اللقاء', 'مدى معرفتي بطريقة متابعة ابنتي في البيت بعد اللقاء', 'مدى وضوح الشرح وسهولته', 'مدى وضوح الصوت', 'مدى استفادتي من اللقاء بشكل عام'];
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).replace('.', '٫');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function call(op, key) {

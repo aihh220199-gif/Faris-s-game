@@ -17,3 +17,4 @@ button[aria-pressed=true]{background:#1f7a6f;border-color:#1f7a6f;color:#fff;fon
 .main{background:#c9573d;border-color:#c9573d;color:#fff;font-weight:700;width:100%;font-size:20px;min-height:58px;margin-top:14px}
 .main:disabled{opacity:.45;cursor:default}
 .muted{color:#55716d;font-size:15px;text-align:center;margin:12px 0 0}#err{color:#a03226;text-align:center;margin:10px 0 0}
+.key{text-align:center;font-weight:700;color:#1f5f57;margin:8px 0 0;font-size:17px}#qs h2{font-size:19px;margin-bottom:10px}#qs .card{padding:14px 14px}
