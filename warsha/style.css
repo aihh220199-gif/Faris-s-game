@@ -133,7 +133,7 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .tabs{position:absolute;top:235px;right:80px;display:flex;gap:16px}
 .tab{font-size:30px;font-weight:700;padding:14px 34px;border-radius:40px;background:#eef1f4;color:var(--ink2);cursor:pointer;transition:all .4s;font-family:T;border:0}
 .tab.sel{color:#fff}
-.chart{position:absolute;top:340px;left:80px;width:820px;height:440px}
+.chart{position:absolute;top:330px;left:80px;width:820px;height:450px}
 .chart .base{position:absolute;bottom:60px;left:0;right:0;height:3px;background:#cfd6df}
 .chart .avgl{position:absolute;left:0;right:0;border-top:3px dashed #9fb0c2;transition:bottom 1s}
 .chart .avgl span{position:absolute;right:0;top:-36px;font-size:22px;color:#7f93a8;font-weight:700}
@@ -253,3 +253,5 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 #nav button{opacity:.9}
 #nav.hid{opacity:0}
 .vzoom{position:absolute;top:16px;left:16px;font-family:T;font-weight:700;font-size:22px;border:0;border-radius:30px;padding:10px 20px;background:rgba(255,255,255,.92);color:#1f3a5f;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:3}
+
+.cnote{position:absolute;top:786px;left:80px;width:820px;font-size:22px;line-height:1.45;font-weight:700;transition:opacity .4s;text-align:center}

@@ -183,17 +183,18 @@ const H_ = {
   }
 };
 const PROF = {
-  1: { col: C.teal, h: [230, 70, 220, 210, 215], g: null, i: ['عادي أو أعلى', 'في مهارة محددة، وتتميز في غيرها', 'اختلاف في طريقة معالجة المعلومات', 'ممتازة شفهياً… وإملاؤها ضعيف جداً'] },
-  2: { col: C.gold, h: [150, 112, 118, 108, 115], g: null, i: ['أقل من المتوسط بقليل', 'عام في أغلب المواد', 'قدرة عقلية حدّية تجعل تعلمها أبطأ', 'تحتاج تكراراً أكثر في كل المواد'] },
-  3: { col: C.coral, h: [225, 105, 110, 100, 108], g: 215, i: ['عادي', 'مرتبط بفترة الظرف أو ما فاتها', 'ظرف خارجي: غياب، انتقال، ظرف أسري', 'كانت جيدة… وتراجعت بعد الغياب'] }
+  1: { col: C.teal, h: [230, 62, 150, 128, 138], g: null, n: 'الضعف أوضح في مهارة محددة (هنا القراءة)… ولأن القراءة والذاكرة العاملة تدخل في كل مادة، تتأثر باقي المواد بدرجات متفاوتة', i: ['عادي أو أعلى', 'أوضح في مهارة محددة، ويمتد أثره لباقي المواد بدرجات متفاوتة', 'اختلاف في طريقة معالجة المعلومات', 'تفهم شفهياً… وقراءتها وإملاؤها أضعف بكثير'] },
+  2: { col: C.gold, h: [150, 110, 116, 106, 112], g: null, n: 'ضعف عام متقارب في كل المواد… والقدرة العقلية نفسها أقل من المتوسط بقليل', i: ['أقل من المتوسط بقليل', 'عام في أغلب المواد', 'قدرة عقلية حدّية تجعل تعلمها أبطأ', 'تحتاج تكراراً أكثر في كل المواد'] },
+  3: { col: C.coral, h: [225, 105, 110, 100, 108], g: 215, n: 'الخط المنقط مستواها قبل الظرف… تراجعت المواد كلها معاً، والقدرة العقلية لم تتغير', i: ['عادي', 'مرتبط بفترة الظرف أو ما فاتها', 'ظرف خارجي: غياب، انتقال، ظرف أسري', 'كانت جيدة… وتراجعت بعد الغياب'] }
 };
 function prof(s, p) {
   const cols = $$(s, '.col:not(.ghost)'), gh = $$(s, '.col.ghost');
   $(s, '.avgl').style.bottom = (60 + 190) + 'px';
   $$(s, '.tab').forEach(t => { const sel = +t.dataset.p === p; t.classList.toggle('sel', sel); t.style.background = sel ? PROF[p].col : '#eef1f4'; });
+  const cn = $(s, '.cnote'); cn.style.opacity = 0; if (p) setTimeout(() => { cn.textContent = PROF[p].n; cn.style.opacity = 1; cn.style.color = PROF[p].col === C.gold ? '#a8720a' : PROF[p].col; }, 300);
   if (!p) { cols.forEach(c => { c.style.height = '8px'; c.style.background = '#cfd6df'; }); gh.forEach(g => g.style.height = 0); ['.i1', '.i2', '.i3', '.i4'].forEach(q => $(s, q).textContent = '—'); return; }
   const P = PROF[p];
-  cols.forEach((c, i) => { c.style.height = P.h[i] + 'px'; c.style.background = i ? (p === 1 && i === 1 ? C.coral : P.col) : C.ink; c.style.opacity = i ? .92 : 1; });
+  cols.forEach((c, i) => { c.style.height = P.h[i] + 'px'; c.style.background = i ? (p === 1 && i === 1 ? C.coral : P.col) : C.ink; c.style.opacity = 1; c.style.opacity = i ? .92 : 1; });
   gh.forEach(g => { g.style.height = P.g ? P.g + 'px' : 0; g.style.opacity = P.g ? 1 : 0; });
   ['.i1', '.i2', '.i3', '.i4'].forEach((q, i) => { const b = $(s, q); b.style.opacity = 0; setTimeout(() => { b.textContent = P.i[i]; b.style.opacity = 1; b.style.color = i === 1 ? P.col : ''; }, 250); });
 }
