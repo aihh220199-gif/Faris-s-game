@@ -259,6 +259,11 @@ if (!(document.documentElement.requestFullscreen || document.documentElement.web
 addEventListener('resize', () => apply(fit(camRect(S[si], st)), 'fast'));
 let start = [0, 0]; try { const p = (sessionStorage.getItem('ws_pos') || '').split(',').map(Number); if (p.length === 2 && S[p[0]]) start = p; } catch (e) {}
 const q = new URLSearchParams(location.search); if (q.has('s')) start = [Math.min(S.length - 1, +q.get('s')), +(q.get('t') || 0)];
-if (start[0] === 0 && start[1] === 0 && !q.has('s')) { si = 0; apply(fit(WORLD), 'fast'); setTimeout(() => render(0, 0, 'f'), 50); setTimeout(() => apply(fit(stageRect(S[0]))), 1400); render(0, 0, 'init'); apply(fit(WORLD), 'fast'); } else render(start[0], start[1], 'init');
+render(start[0], start[1], 'init');
+if (start[0] === 0 && start[1] === 0 && !q.has('s')) {
+  const t = fit(stageRect(S[0]));
+  world.style.transition = 'none'; apply(fit(WORLD)); void world.offsetWidth; world.style.transition = '';
+  setTimeout(() => { world.style.transition = 'transform 2.2s cubic-bezier(.6,0,.2,1)'; apply(t); setTimeout(() => world.style.transition = '', 2300); }, 900);
+}
 window.__ws = { S, render, next, prev, get pos() { return [si, st]; } };
 })();
