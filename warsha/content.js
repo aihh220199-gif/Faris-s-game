@@ -117,7 +117,7 @@ const SCENES = [
     </div>
     <div class="ask" data-s="4"><span class="q">هل جميعهن لديهن صعوبات تعلم؟</span><div class="sm c-mute" style="margin-top:14px">احتفظي بإجابتكِ… سنعود إليهن</div></div>` },
   { sec: 0, map: true, steps: 7, html: '' },
-  { sec: 0, id: 'results', steps: 5, html: `${kick('من إجاباتكن في الاستبيان القبلي… نطلّ على غرفة المعلمات من فوق')}${ttl('وش قالت نتائجكن؟')}
+  { sec: 0, id: 'results', steps: 4, html: `${kick('من إجاباتكن في الاستبيان القبلي… نطلّ على غرفة المعلمات من فوق')}${ttl('وش قالت نتائجكن؟')}
     <div class="room"><div class="floor"></div>${[0, 1].map(t => `<div class="tbl" style="top:${t ? 395 : 115}px"></div>`).join('')}
       ${SEATS.map((q, i) => `<div class="tch" style="left:${q[0]}px;top:${q[1]}px;transform:rotate(${q[2]}deg)"><i class="sh"></i><i class="hd"></i><b>✓</b></div>`).join('')}
       <div class="roof"><img src="m/logo.png" alt=""><span>غرفة المعلمات</span></div></div>
