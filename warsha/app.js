@@ -142,19 +142,24 @@ const H_ = {
     sp.classList.toggle('half', st >= 4);
   },
   gdoc(s, st, enter) {
-    const el = s.el, win = $(s, '.gwin'), pgs = $$(s, '.gpg'), K = 1.25, PH = 855 * K + 14;
+    const el = s.el, win = $(s, '.gwin'), pgs = $$(s, '.gpg'), K = 1.25, PH = 855 * K + 14, WW = 960, WH = 720;
     el.classList.toggle('docmode', st >= 2); win.classList.toggle('on', st >= 2);
-    const tgt = { 2: [3, 450], 3: [7, 233], 4: [11, 586] }[Math.min(st, 4)];
-    const place = off => pgs.forEach((g, i) => { const y = i * PH - off; g.style.top = y + 'px'; g.style.display = (y > -PH && y < 720) ? 'block' : 'none'; });
+    const gi = Math.min(st, 6) - 2, g = GST[gi];
+    const place = off => pgs.forEach((p, i) => { const y = i * PH - off; p.style.top = y + 'px'; p.style.display = (y > -PH && y < WH) ? 'block' : 'none'; });
+    $$(s, '.ghl').forEach(h => h.classList.toggle('on', st >= 2 && +h.dataset.g === gi));
     $$(s, '.ghl').forEach(h => h.classList.remove('on'));
+    const cn = $(s, '.gconn'); cn.classList.remove('on');
     cancelAnimationFrame(s._ga);
-    if (!tgt) { s._off = 0; place(0); return; }
-    const hb = GHL[GPAGES[tgt[0]]][0], lx = Math.min(0, Math.max(960 - 1000 * K, (960 - hb[2] * K) / 2 - hb[0] * K)); pgs.forEach(g => g.style.left = lx + 'px');
-    const to = tgt[0] * PH + tgt[1] * K - 300, from = s._off == null ? 0 : s._off, t0 = performance.now(), ms = Math.min(2200, 700 + Math.abs(to - from) / 4);
-    const f = t => { const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; s._off = from + (to - from) * e; place(s._off); if (p < 1) s._ga = requestAnimationFrame(f); else pgs[tgt[0]].querySelectorAll('.ghl').forEach(h => h.classList.add('on')); };
-    if (enter && st >= 2) { s._off = to; place(to); pgs[tgt[0]].querySelectorAll('.ghl').forEach(h => h.classList.add('on')); return; }
+    if (!g) { s._off = 0; place(0); return; }
+    const pi = GPAGES.indexOf(g.p), bs = g.b, x0 = Math.min(...bs.map(b => b[0])), x1 = Math.max(...bs.map(b => b[0] + b[2])), y0 = Math.min(...bs.map(b => b[1])), y1 = Math.max(...bs.map(b => b[1] + b[3]));
+    const lx = Math.min(0, Math.max(WW - 1000 * K, (WW - (x1 - x0) * K) / 2 - x0 * K)); pgs.forEach(p => p.style.left = lx + 'px');
+    const to = pi * PH + (y0 + y1) / 2 * K - WH / 2, from = s._off == null ? 0 : s._off, t0 = performance.now(), ms = Math.min(1800, 500 + Math.abs(to - from) / 5);
+    const done = () => { $$(s, '.ghl').forEach(h => h.classList.toggle('on', +h.dataset.g === gi)); if (gi === 3) setTimeout(() => cn.classList.add('on'), 700); };
+    if (enter || Math.abs(to - from) < 2) { s._off = to; place(to); setTimeout(done, 300); return; }
+    const f = t => { const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; s._off = from + (to - from) * e; place(s._off); if (p < 1) s._ga = requestAnimationFrame(f); else done(); };
     s._ga = requestAnimationFrame(f);
   },
+
   jitter(s, st, enter) {
     const jt = $(s, '.jt'), ws = $$(s, '.w');
     clearInterval(s._iv);
@@ -220,18 +225,19 @@ function fixWord(rw, on) {
   sp[1].style.transform = on ? `translateX(${d1}px)` : '';
 }
 const PROF = {
-  1: { iq: 104, iql: 'عادي أو أعلى', col: C.teal, h: [230, 62, 150, 128, 138], g: null, n: 'الضعف أوضح في مهارة محددة (هنا القراءة)… ولأن القراءة والذاكرة العاملة تدخل في كل مادة، تتأثر باقي المواد بدرجات متفاوتة', i: ['عادي أو أعلى', 'أوضح في مهارة محددة، ويمتد أثره لباقي المواد بدرجات متفاوتة', 'اختلاف في طريقة معالجة المعلومات', 'تفهم شفهياً… وقراءتها وإملاؤها أضعف بكثير'] },
-  2: { iq: 80, iql: 'حدّي: أقل من المتوسط', col: C.gold, h: [150, 110, 116, 106, 112], g: null, n: 'ضعف عام متقارب في كل المواد… والقدرة العقلية نفسها أقل من المتوسط بقليل', i: ['أقل من المتوسط بقليل', 'عام في أغلب المواد', 'قدرة عقلية حدّية تجعل تعلمها أبطأ', 'تحتاج تكراراً أكثر في كل المواد'] },
-  3: { iq: 100, iql: 'عادي… لم يتغير', col: C.coral, h: [225, 105, 110, 100, 108], g: 215, n: 'الخط المنقط مستواها قبل الظرف… تراجعت المواد كلها معاً، والقدرة العقلية لم تتغير', i: ['عادي', 'مرتبط بفترة الظرف أو ما فاتها', 'ظرف خارجي: غياب، انتقال، ظرف أسري', 'كانت جيدة… وتراجعت بعد الغياب'] }
+  1: { iq: 104, iql: '٩٠ فأعلى: متوسط أو أعلى', col: C.teal, h: [230, 62, 150, 128, 138], g: null, n: 'الضعف أوضح في مهارة محددة (هنا القراءة)… ولأن القراءة والذاكرة العاملة تدخل في كل مادة، تتأثر باقي المواد بدرجات متفاوتة', i: ['عادي أو أعلى', 'أوضح في مهارة محددة، ويمتد أثره لباقي المواد بدرجات متفاوتة', 'اختلاف في طريقة معالجة المعلومات', 'تفهم شفهياً… وقراءتها وإملاؤها أضعف بكثير'] },
+  2: { iq: 80, iql: 'حدّي: من ٧٦ إلى ٨٥', col: C.gold, h: [150, 110, 116, 106, 112], g: null, n: 'ضعف عام متقارب في كل المواد… والقدرة العقلية نفسها أقل من المتوسط بقليل', i: ['أقل من المتوسط بقليل', 'عام في أغلب المواد', 'قدرة عقلية حدّية تجعل تعلمها أبطأ', 'تحتاج تكراراً أكثر في كل المواد'] },
+  3: { iq: 100, iql: 'متوسط… ولم يتغير', col: C.coral, h: [225, 105, 110, 100, 108], g: 215, n: 'الخط المنقط مستواها قبل الظرف… تراجعت المواد كلها معاً، والقدرة العقلية لم تتغير', i: ['عادي', 'مرتبط بفترة الظرف أو ما فاتها', 'ظرف خارجي: غياب، انتقال، ظرف أسري', 'كانت جيدة… وتراجعت بعد الغياب'] }
 };
 function prof(s, p) {
   const cols = $$(s, '.col:not(.ghost)'), gh = $$(s, '.col.ghost');
   $(s, '.avgl').style.bottom = (60 + 190) + 'px';
   $$(s, '.tab').forEach(t => { const sel = +t.dataset.p === p; t.classList.toggle('sel', sel); t.style.background = sel ? PROF[p].col : '#eef1f4'; });
   const cn = $(s, '.cnote'); cn.style.opacity = 0; if (p) setTimeout(() => { cn.textContent = PROF[p].n; cn.style.opacity = 1; cn.style.color = PROF[p].col === C.gold ? '#a8720a' : PROF[p].col; }, 300);
-  if (!p) { $(s, '.iqm').classList.remove('on'); cols.forEach(c => { c.style.height = '8px'; c.style.background = '#cfd6df'; }); gh.forEach(g => g.style.height = 0); ['.i1', '.i2', '.i3', '.i4'].forEach(q => $(s, q).textContent = '—'); return; }
+  if (!p) { $(s, '.iqm').classList.remove('on'); $$(s, '.iqz').forEach(e => e.classList.remove('hit')); cols.forEach(c => { c.style.height = '8px'; c.style.background = '#cfd6df'; }); gh.forEach(g => g.style.height = 0); ['.i1', '.i2', '.i3', '.i4'].forEach(q => $(s, q).textContent = '—'); return; }
   const P = PROF[p];
   const m = $(s, '.iqm'); m.classList.add('on'); m.style.left = IQX(P.iq) + 'px'; m.querySelector('b').textContent = P.iql; m.querySelector('b').style.background = P.col;
+  const zi = IQZONES.findIndex(z => P.iq >= z[0] && P.iq < z[1]); $$(s, '.iqz').forEach(e => { e.classList.remove('hit'); }); setTimeout(() => { const e = $(s, `.iqz[data-z="${zi}"]`); if (e) e.classList.add('hit'); }, 450);
   cols.forEach((c, i) => { c.style.height = P.h[i] + 'px'; c.style.background = i ? (p === 1 && i === 1 ? C.coral : P.col) : C.ink; c.style.opacity = 1; c.style.opacity = i ? .92 : 1; });
   gh.forEach(g => { g.style.height = P.g ? P.g + 'px' : 0; g.style.opacity = P.g ? 1 : 0; });
   ['.i1', '.i2', '.i3', '.i4'].forEach((q, i) => { const b = $(s, q); b.style.opacity = 0; setTimeout(() => { b.textContent = P.i[i]; b.style.opacity = 1; b.style.color = i === 1 ? P.col : ''; }, 250); });
@@ -290,6 +296,7 @@ function render(i, step, dir) {
     if (s.timer) setupTimer(s);
     if (s.id && H_[s.id]) H_[s.id](s, step, enter);
   }
+  mapOv(s, step, prev);
   // map highlighting
   secs.forEach(k => lab[k].style.opacity = s.map ? (step === 0 || k <= step ? 1 : .25) : 1);
   // camera
@@ -309,17 +316,57 @@ function render(i, step, dir) {
 function next() { const s = S[si]; if (st < s.steps) render(si, st + 1, 'f'); else if (si < S.length - 1) render(si + 1, 0, 'f'); }
 function prev() { if (st > 0) render(si, st - 1, 'b'); else if (si > 0) render(si - 1, S[si - 1].steps, 'b'); }
 
+// ---------- journey map overlay
+const MOV = document.getElementById('mapov'), MW = MOV.querySelector('.mw'), RB = MOV.querySelector('.rb'), RF = MOV.querySelector('.rf'), PIN = MOV.querySelector('.mpin');
+const MP = [[1400, 250], [1030, 205], [660, 255], [300, 340], [430, 640], [800, 600], [1160, 665], [1420, 560]];
+const MCOL = [C.ink, C.teal, C.gold, C.sky, C.plum, C.coral, C.teal, C.gold];
+(function () {
+  let d = `M${MP[0][0]} ${MP[0][1]}`;
+  for (let i = 0; i < MP.length - 1; i++) { const p0 = MP[i - 1] || MP[i], p1 = MP[i], p2 = MP[i + 1], p3 = MP[i + 2] || p2; d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`; }
+  RB.setAttribute('d', d); RF.setAttribute('d', d);
+  secs.forEach(k => { const e = document.createElement('div'); e.className = 'mst'; e.style.left = MP[k][0] + 'px'; e.style.top = (MP[k][1] - 56) + 'px'; e.innerHTML = `<div class="c" style="background:${MCOL[k]}">${k ? AR(k) : '★'}</div><div class="t">${SECTIONS[k].t}</div>`; e.onclick = () => { const j = S.findIndex(s => s.sec === k && !s.map); render(j, 0, 'f'); }; MW.appendChild(e); });
+})();
+const MST = [...MW.querySelectorAll('.mst')];
+let mLen = [], mTot = 0, mAt = 0, mRaf, mCur = 0;
+function mMeasure() { mTot = RF.getTotalLength(); mLen = MP.map(p => { let best = 0, bd = 1e9; for (let l = 0; l <= mTot; l += 4) { const q = RF.getPointAtLength(l), dd = (q.x - p[0]) ** 2 + (q.y - p[1]) ** 2; if (dd < bd) { bd = dd; best = l; } } return best; }); RF.style.strokeDasharray = mTot + ' ' + mTot; }
+function mFit() { const vw = innerWidth, vh = innerHeight - 58, sc = Math.min(vw / 1600, vh / 900); MW.style.transform = `scale(${sc})`; MW.style.left = (vw - 1600 * sc) / 2 + 'px'; MW.style.top = (vh - 900 * sc) / 2 + 'px'; }
+addEventListener('resize', mFit);
+function mGo(to, ms) {
+  cancelAnimationFrame(mRaf); const from = mAt, t0 = performance.now();
+  const f = t => { const p = ms ? Math.min(1, (t - t0) / ms) : 1, e = 1 - Math.pow(1 - p, 3); mAt = from + (to - from) * e; RF.style.strokeDashoffset = mTot - mAt; const q = RF.getPointAtLength(Math.max(0, mAt)); PIN.style.left = q.x + 'px'; PIN.style.top = q.y + 'px'; if (p < 1) mRaf = requestAnimationFrame(f); };
+  mRaf = requestAnimationFrame(f);
+}
+function mapOv(s, step, prev) {
+  const on = !!s.map; MOV.classList.toggle('on', on);
+  if (!on) { mCur = s.sec; return; }
+  if (!mTot) mMeasure(); mFit();
+  const fromBtn = prev && !prev.map && prev !== s && step === s.steps && prev.sec > 0;
+  const k = Math.min(step, MST.length - 1);
+  const cur = fromBtn ? mCur : k;
+  MST.forEach((e, i) => { e.style.transitionDelay = (fromBtn || step === s.steps) && !e.classList.contains('in') ? (i * .12) + 's' : '0s'; e.classList.toggle('in', i <= k || fromBtn); e.classList.toggle('cur', i === cur); e.classList.toggle('done', i < cur); });
+  PIN.classList.add('on');
+  mGo(mLen[cur], prev && prev.map ? 900 : (fromBtn ? 1400 : 1000));
+}
+
 // ui wiring
 const dots = document.getElementById('dots'); secs.forEach(k => { const d = document.createElement('i'); d.title = SECTIONS[k].t; dots.appendChild(d); });
 document.getElementById('next').onclick = next; document.getElementById('prev').onclick = prev;
-document.getElementById('mapb').onclick = () => { const m = S.findIndex(s => s.map); render(m, 0, 'f'); };
+document.getElementById('mapb').onclick = () => { const m = S.findIndex(s => s.map); if (si === m) return; render(m, S[m].steps, 'f'); };
 secs.forEach(k => { lab[k].style.pointerEvents = 'auto'; lab[k].style.cursor = 'pointer'; lab[k].onclick = () => { if (!S[si].map) return; const j = S.findIndex(s => s.sec === k && !s.map); render(j, 0, 'f'); }; });
 addEventListener('keydown', e => { if (['ArrowLeft', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); } if (['ArrowRight', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); } });
 let tx0 = null; vp.addEventListener('touchstart', e => { tx0 = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
 vp.addEventListener('touchend', e => { if (!tx0) return; const dx = e.changedTouches[0].clientX - tx0[0], dy = e.changedTouches[0].clientY - tx0[1]; if (Math.abs(dx) > 90 && Math.abs(dx) > 2 * Math.abs(dy)) { dx > 0 ? next() : prev(); } tx0 = null; });
-const fsb = document.getElementById('fs');
-fsb.onclick = () => { const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d); };
-if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) fsb.style.display = 'none';
+const fsb = document.getElementById('fs'), DE = document.documentElement;
+const canFS = !!(DE.requestFullscreen || DE.webkitRequestFullscreen);
+const isFS = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+fsb.onclick = () => {
+  if (!canFS) { document.getElementById('fsh').classList.add('on'); return; }
+  if (isFS()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  else { const r = (DE.requestFullscreen || DE.webkitRequestFullscreen).call(DE); if (r && r.catch) r.catch(() => document.getElementById('fsh').classList.add('on')); }
+};
+const fsl = () => { fsb.textContent = isFS() ? 'خروج من ملء الشاشة' : 'ملء الشاشة'; setTimeout(() => apply(fit(camRect(S[si], st)), 'now'), 300); };
+document.addEventListener('fullscreenchange', fsl); document.addEventListener('webkitfullscreenchange', fsl);
+document.getElementById('fshx').onclick = () => document.getElementById('fsh').classList.remove('on');
 addEventListener('resize', () => apply(fit(camRect(S[si], st)), 'now'));
 let start = [0, 0]; try { const p = (sessionStorage.getItem('ws_pos') || '').split(',').map(Number); if (p.length === 2 && S[p[0]]) start = p; } catch (e) {}
 const q = new URLSearchParams(location.search); if (q.has('s')) start = [Math.min(S.length - 1, +q.get('s')), +(q.get('t') || 0)];

@@ -141,7 +141,7 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .chart .base{position:absolute;bottom:60px;left:0;right:0;height:3px;background:#cfd6df}
 .chart .avgl{position:absolute;left:0;right:0;border-top:3px dashed #9fb0c2;transition:bottom 1s}
 .chart .avgl span{position:absolute;right:0;top:-36px;font-size:22px;color:#7f93a8;font-weight:700}
-.col{position:absolute;bottom:63px;width:120px;border-radius:16px 16px 6px 6px;transition:height 1s cubic-bezier(.3,1.2,.5,1),background .6s}
+.col{position:absolute;bottom:63px;width:120px;border-radius:16px 16px 6px 6px;transition:height .65s cubic-bezier(.3,1.5,.5,1),background .4s}
 .col.ghost{background:transparent!important;border:4px dashed #c3ccd6;transition:height 1s,opacity .6s}
 .clab{position:absolute;bottom:14px;width:150px;text-align:center;font-size:24px;font-weight:700;color:var(--ink2)}
 .cmpinfo{position:absolute;top:340px;right:80px;width:600px}
@@ -295,6 +295,10 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .gpg img{width:1000px;height:855px;display:block}
 .ghl{position:absolute;background:rgba(255,214,0,.5);mix-blend-mode:multiply;transform:scaleX(0);transform-origin:right;transition:transform 1s cubic-bezier(.3,.9,.3,1);border-radius:4px}
 .ghl.on{transform:none}
+.ghl.o{background:rgba(255,150,40,.45)}
+.gconn path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease}
+.gconn .gcl{opacity:0;transition:opacity .4s .8s}
+.gconn.on path{stroke-dashoffset:0}.gconn.on .gcl{opacity:1}
 .gsay{position:absolute;right:50px;top:250px;width:520px;padding:30px 34px}
 .gsay p{font-size:34px;line-height:1.6;margin-top:16px}.gsay p b{color:var(--ink)}
 .gend{position:absolute;right:50px;top:610px;width:520px;background:var(--ink);color:#fff;font-size:28px;line-height:1.55;font-weight:700;padding:24px 30px;border-radius:24px;opacity:0;transition:opacity .5s}
@@ -311,9 +315,64 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 /* IQ curve */
 .iq{position:absolute;left:80px;top:108px;width:700px;height:200px}
 .iq svg{position:absolute;left:0;top:0;width:700px;height:170px}
-.iqz{position:absolute;top:96px;width:100px;text-align:center;font-size:22px;font-weight:700;opacity:.9}
-.iqt{position:absolute;right:0;top:60px;font-size:22px;color:var(--mute);font-weight:700}
-.iqm{position:absolute;top:2px;left:0;width:2px;height:140px;opacity:0;transition:left 1.4s cubic-bezier(.4,0,.2,1),opacity .4s}
+.iqz{position:absolute;top:110px;width:100px;text-align:center;font-size:17px;font-weight:700;line-height:1.1;white-space:nowrap}
+.iqt{position:absolute;right:-10px;top:30px;font-size:22px;color:var(--mute);font-weight:700}
+.iqm{position:absolute;top:2px;left:0;width:2px;height:140px;opacity:0;transition:left .7s cubic-bezier(.3,1.5,.5,1),opacity .3s}
 .iqm i{position:absolute;left:-2px;top:24px;bottom:0;border-left:5px solid var(--ink);border-radius:3px}
 .iqm b{position:absolute;left:50%;top:-10px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-size:22px;padding:4px 14px;border-radius:14px;transition:background .5s}
 .iqm.on{opacity:1}
+
+/* journey map overlay */
+#mapov{position:fixed;left:0;top:0;right:0;bottom:58px;z-index:20;background:var(--paper) radial-gradient(#d9d4c8 1.5px,transparent 1.6px) 0 0/26px 26px;opacity:0;pointer-events:none;transition:opacity .5s}
+#mapov.on{opacity:1;pointer-events:auto}
+#mapov .mw{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0}
+#mapov .road{position:absolute;inset:0;width:1600px;height:900px;overflow:visible}
+#mapov .rb{fill:none;stroke:#e6dfcf;stroke-width:46;stroke-linecap:round}
+#mapov .rf{fill:none;stroke:var(--gold);stroke-width:10;stroke-linecap:round;stroke-dasharray:4 0}
+#mapov .mtitle{position:absolute;right:70px;top:40px;font-size:54px;font-weight:700;color:var(--ink)}
+.mst{position:absolute;width:250px;margin-left:-125px;text-align:center;cursor:pointer;opacity:0;transform:scale(.3) translateY(40px);transition:opacity .4s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+.mst.in{opacity:1;transform:none}
+.mst .c{width:112px;height:112px;margin:0 auto;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:54px;font-weight:700;box-shadow:0 10px 24px rgba(31,58,95,.22),inset 0 -6px 0 rgba(0,0,0,.12);border:6px solid #fff;transition:transform .4s}
+.mst .t{margin-top:12px;background:#fff;border-radius:18px;padding:10px 14px;font-size:30px;font-weight:700;color:var(--ink);box-shadow:0 6px 18px rgba(31,58,95,.1);line-height:1.3}
+.mst.cur .c{animation:mpulse 1.4s ease-in-out infinite}
+.mst.done .c::after{content:'✓';position:absolute;margin:-70px 0 0 70px;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-size:24px;display:grid;place-items:center;border:3px solid #fff}
+@keyframes mpulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(233,166,43,.6),0 10px 24px rgba(31,58,95,.22)}50%{transform:scale(1.1);box-shadow:0 0 0 22px rgba(233,166,43,0),0 10px 24px rgba(31,58,95,.22)}}
+.mpin{position:absolute;left:0;top:0;width:64px;height:64px;margin:-74px 0 0 -32px;opacity:0;transition:opacity .4s}
+.mpin.on{opacity:1}
+.mpin::before{content:'';position:absolute;inset:0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--coral);box-shadow:0 8px 16px rgba(0,0,0,.2)}
+.mpin::after{content:'';position:absolute;left:20px;top:18px;width:24px;height:24px;border-radius:50%;background:#fff}
+/* fullscreen help */
+#fsh{position:fixed;inset:0;z-index:50;background:rgba(20,35,55,.55);display:none;place-items:center}
+#fsh.on{display:grid}
+#fsh .fbox{background:#fff;border-radius:26px;padding:28px 34px;max-width:560px;width:88vw;font-size:18px;line-height:1.7;color:var(--ink)}
+#fsh b{font-size:24px;display:block;margin-bottom:8px}#fsh ol{padding-right:22px;margin:10px 0 18px}#fsh .ic{display:inline-block;background:#eef3f7;border-radius:8px;padding:0 8px}
+#fsh button{background:var(--teal);color:#fff;border:0;border-radius:18px;padding:10px 30px;font:700 18px T,Tahoma}
+/* cover animation */
+.cover .floater{animation:none}
+.cover .fl{position:absolute;font-size:120px;font-weight:700;color:var(--ink);opacity:0;animation:fdrift 14s ease-in-out infinite}
+.cover.act .fl{opacity:.07}
+@keyframes fdrift{0%{transform:translate(0,0) rotate(0) scaleX(1)}25%{transform:translate(40px,-50px) rotate(12deg) scaleX(-1)}50%{transform:translate(-30px,-90px) rotate(-8deg) scaleX(-1)}75%{transform:translate(-50px,-30px) rotate(6deg) scaleX(1)}100%{transform:translate(0,0) rotate(0) scaleX(1)}}
+.cover h1 em{opacity:0;transform:none;transition:none}
+.cover.act h1 em{animation:scram 2.4s cubic-bezier(.2,.8,.2,1) forwards}
+.cover.act h1 em+em{animation-delay:.35s}
+@keyframes scram{0%{opacity:0;transform:scaleX(-1) translateY(60px) rotate(-8deg);filter:blur(10px)}12%{opacity:.9}24%{transform:scaleX(-1) translate(-14px,0) rotate(6deg);filter:blur(5px)}38%{transform:scaleX(-1) translate(16px,-8px) rotate(-5deg);filter:blur(6px)}52%{transform:scaleX(-1) translate(-8px,6px) rotate(3deg);filter:blur(3px)}66%{transform:scaleX(1) scale(1.14);filter:blur(0)}82%{transform:scale(.96)}100%{opacity:1;transform:none;filter:none}}
+.cover .uline{position:absolute;right:104px;top:398px;height:14px;width:0;border-radius:8px;background:linear-gradient(270deg,var(--teal),var(--gold),var(--coral))}
+.cover.act .uline{animation:ugrow 1s 2.5s cubic-bezier(.3,1,.4,1) forwards}
+@keyframes ugrow{to{width:760px}}
+.cover .sub{clip-path:inset(0 0 0 100%)}
+.cover.act .sub{animation:typer 1.4s 2.9s steps(28) forwards}
+@keyframes typer{to{clip-path:inset(0 0 0 0)}}
+.cover .who{opacity:0;transform:translateY(30px)}
+.cover.act .who{animation:rise .8s 3.9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.cover .logo{transition:none}
+.cover.act .logo{animation:lpop 1s 4.4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes lpop{0%{opacity:0;transform:scale(.4) rotate(-10deg)}100%{opacity:1;transform:none}}
+.cover .ring{position:absolute;left:280px;top:640px;width:400px;height:400px;margin:-200px;border-radius:50%;border:3px solid var(--teal);opacity:0}
+.cover.act .ring{animation:ring 2.4s 4.6s ease-out infinite}
+.cover.act .ring+.ring{animation-delay:5.4s}
+@keyframes ring{0%{opacity:.7;transform:scale(.05)}100%{opacity:0;transform:scale(1.4)}}
+.iqz.hit{animation:zhit .9s ease}
+@keyframes zhit{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1.15)}}
+.iqz.hit{transform:scale(1.15)}
+.iq .zp{transition:opacity .4s}

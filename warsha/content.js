@@ -83,11 +83,13 @@ const DEFC = [
   ['ليس بسبب إعاقة', 'سمعها وبصرها وقدرتها العقلية سليمة… فلا توجد إعاقة أخرى تفسّر هذا الضعف.', '#8a6bc9', null, 'إن وُجدت إعاقة… فهي السبب، ولا نقول صعوبات تعلم'],
   ['ولا بسبب ظرف', 'لم يأتِ الضعف من غياب كثير، أو تغيير مدرسة، أو ظرف أسري.', '#ec6a58', null, 'إن كان السبب ظرفاً… فهو تأخر دراسي يزول بزواله']
 ];
-const GPAGES = [22, 23, 24, 25, 54, 55, 56, 57, 58, 59, 60, 61];
-const GHL = {25: [[326, 450, 483, 36]], 57: [[404, 233, 438, 36]], 61: [[114, 586, 728, 36]]};
-const GSAY = [['٢٥', 'من مهام معلمة صعوبات التعلم: <b>إجراء التقييم والتشخيص التربوي</b>… داخل المدرسة', '#1fa39a'], ['٥٧', 'الإحالة لمركز الخدمات المساندة تكون <b>«إن تطلّب الأمر ذلك»</b> فقط… وليست شرطاً', '#e9a62b'], ['٦١', 'والقرار: <b>يوصي فريق العمل</b> بحاجتها للخدمة وفق تقرير التشخيص', '#ec6a58']];
-const IQX = v => 20 + (v - 55) / 90 * 660, IQY = v => 140 - 118 * Math.exp(-Math.pow((v - 100) / 15, 2) / 2);
-const IQP = () => Array.from({ length: 91 }, (_, k) => (k ? 'L' : 'M') + IQX(55 + k).toFixed(1) + ' ' + IQY(55 + k).toFixed(1)).join('');
+const GPAGES = [22, 23, 24, 25, 54, 55, 56, 57, 58, 59, 60, 61, 147];
+const GST = [{"p": 25, "b": [[326, 450, 483, 36]], "c": ""}, {"p": 57, "b": [[404, 233, 438, 36]], "c": ""}, {"p": 61, "b": [[114, 586, 728, 36]], "c": ""}, {"p": 61, "b": [[331, 586, 125, 36], [436, 209, 409, 34]], "c": "o"}, {"p": 147, "b": [[176, 234, 706, 71], [176, 421, 706, 60]], "c": "o"}];
+const GCONN = () => { const a = GST[3].b[0], b = GST[3].b[1], x1 = a[0] + a[2] / 2, y1 = a[1], x2 = b[0] + b[2] * .55, y2 = b[1] + b[3], mx = (x1 + x2) / 2 + 90, my = (y1 + y2) / 2; return `<svg class="gconn" viewBox="0 0 1000 855" style="position:absolute;left:0;top:0;width:1000px;height:855px;overflow:visible"><defs><marker id="gar" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#e07b1a"/></marker></defs><path d="M${x1} ${y1 - 4} C ${x1 + 40} ${y1 - 200}, ${x2 + 60} ${y2 + 200}, ${x2} ${y2 + 8}" fill="none" stroke="#e07b1a" stroke-width="6" stroke-linecap="round" marker-end="url(#gar)" pathLength="1"/><g class="gcl"><rect x="${mx - 115}" y="${my - 28}" width="230" height="56" rx="28" fill="#e07b1a"/><text x="${mx}" y="${my + 9}" text-anchor="middle" font-size="27" font-weight="700" fill="#fff" font-family="T,Tajawal">هذا هو التقرير</text></g></svg>`; };
+const GSAY = [['٢٥', 'من مهام معلمة صعوبات التعلم: <b>إجراء التقييم والتشخيص التربوي</b>… داخل المدرسة', '#1fa39a'], ['٥٧', 'الإحالة لمركز الخدمات المساندة تكون <b>«إن تطلّب الأمر ذلك»</b> فقط… وليست شرطاً', '#e9a62b'], ['٦١', 'والقرار: <b>يوصي فريق العمل</b> بحاجتها للخدمة «وفق تقرير التشخيص»… فأيّ تقرير يقصد؟', '#ec6a58'], ['٦١', 'الصفحة نفسها تجيب: هو <b>التقرير النهائي وفق نموذج رقم (٣) التقييم والتشخيص</b>… من نماذج الدليل نفسه', '#e07b1a'], ['١٤٧', 'وفي آخر نموذج (٣): يوقّعه <b>فريق العمل</b> وتعتمده <b>قائدة المدرسة</b> بالختم… فهو تشخيص من داخل المدرسة', '#8a6bc9']];
+const IQX = v => 20 + (v - 50) / 100 * 660, IQY = v => 140 - 118 * Math.exp(-Math.pow((v - 100) / 15, 2) / 2);
+const IQP = () => Array.from({ length: 101 }, (_, k) => (k ? 'L' : 'M') + IQX(50 + k).toFixed(1) + ' ' + IQY(50 + k).toFixed(1)).join('');
+const IQZONES = [[50, 75, 'إعاقة فكرية', '#fbe1dc', '#c4523f'], [75, 85, 'حدّي', '#fbecd2', '#b07a12'], [85, 90, '', '#eef1f4', ''], [90, 110, 'متوسط', '#dff3f0', '#178a82'], [110, 130, 'فوق المتوسط', '#e4eefa', '#2f74b5'], [130, 150, 'مرتفع جداً', '#ece6f8', '#7255b5']];
 const IQZ = (a, b) => 'M' + IQX(a) + ' 140' + Array.from({ length: b - a + 1 }, (_, k) => 'L' + IQX(a + k).toFixed(1) + ' ' + IQY(a + k).toFixed(1)).join('') + 'L' + IQX(b) + ' 140Z';
 const RES = [[15, 'عرفن أهم محكّ لصعوبات التعلم', 'التباعد بين القدرة العقلية والتحصيل'], [13, 'فرّقن بين طالبة الصعوبات وطالبة يسير', 'الذكاء الطبيعي مقابل الذكاء الحدّي'], [13, 'عرفن الخطوة الأولى قبل الإحالة', 'استراتيجيات داخل الفصل ثم الإحالة'], [9, 'عرفن طالبة الصعوبات في موقف صفي', 'أقل من النصف.. وهذا محور ورشتنا']];
 const TOTAL = 19;
@@ -101,10 +103,10 @@ const SECTIONS = [
 const SCENES = [
   // ===== 0 البداية
   { sec: 0, cls: 'cover', steps: 0, html: `
-    <div class="floater" style="right:140px;top:690px">ب</div><div class="floater" style="right:420px;top:740px;animation-delay:-3s">ت</div><div class="floater" style="left:640px;top:690px;animation-delay:-6s">ث</div><div class="floater" style="left:300px;top:720px;animation-delay:-1.5s">ن</div>
+    <div class="fl" style="left:80px;top:60px;animation-delay:-1s">ب</div><div class="fl" style="left:560px;top:90px;animation-delay:-4s">ت</div><div class="fl" style="left:1480px;top:40px;animation-delay:-7s">ث</div><div class="fl" style="left:860px;top:680px;animation-delay:-2s">ن</div><div class="fl" style="left:300px;top:420px;animation-delay:-9s">ج</div><div class="fl" style="left:1240px;top:700px;animation-delay:-5s">ح</div><div class="fl" style="left:620px;top:330px;animation-delay:-11s">خ</div><div class="fl" style="left:1420px;top:520px;animation-delay:-3s">د</div><div class="fl" style="left:40px;top:760px;animation-delay:-6s">ذ</div><div class="fl" style="left:980px;top:40px;animation-delay:-8s">ر</div><div class="fl" style="left:160px;top:220px;animation-delay:-12s">ع</div><div class="fl" style="left:1100px;top:420px;animation-delay:-10s">غ</div>
     <img class="logo" src="m/logo.png" alt="">
     <div class="k">ورشة عمل لمعلمات التعليم العام</div>
-    <h1><em>صعوبات</em> <em style="transition-delay:.15s;color:${C.teal}">التعلم</em></h1>
+    <h1><em>صعوبات</em> <em style="color:${C.teal}">التعلم</em></h1><i class="uline"></i><i class="ring"></i><i class="ring"></i>
     <div class="sub">نفهمها… لنُحسن دعم طالباتنا</div>
     <div class="who">تقديم: <b>أ. أبرار الحبيشي</b> · معلمة صعوبات التعلم<br>برعاية مديرة المدرسة: أ. غادة الكبيدي<br>الابتدائية التاسعة والمتوسطة الثانية عشرة · ١٤٤٨هـ</div>` },
   { sec: 0, steps: 4, html: `${kick('لنبدأ بموقف')}${ttl('ثلاث طالبات في فصلكِ…')}
@@ -140,23 +142,23 @@ const SCENES = [
     <div class="flips">${[['طالبة صعوبات التعلم ذكاؤها أقل من زميلاتها.', 'خطأ', 'ذكاؤها عادي أو أعلى، والفجوة في التحصيل.', C.coral], ['كل طالبات صعوبات التعلم متشابهات.', 'خطأ', 'مجموعة غير متجانسة، وخصائصها تختلف من طالبة لأخرى.', C.coral], ['يلزم تشخيصها من جهة خارج المدرسة.', 'خطأ', 'يكفي التقييم التربوي داخل المدرسة وقرار فريق العمل.', C.coral], ['معلمة الفصل أول من يكتشف الصعوبة غالباً.', 'صح', 'ملاحظتكِ وإحالتكِ هي البداية.', C.teal]].map((f, i) =>
       `<div class="flip" data-f="${i + 1}"><div class="in"><div class="f"><span class="sm c-mute">${AR(i + 1)}</span>${f[0]}</div><div class="b" style="background:${f[3]}"><b>${f[1]}</b><span>${f[2]}</span></div></div></div>`).join('')}</div>
     ${src(SRC + 'صفحة ١٢ و٢٥ و٥١ و٥٩ و٦١')}` },
-  { sec: 1, id: 'gdoc', steps: 5, html: `${kick('سؤال يتكرر كثيراً… نفتح الدليل ونرى بأنفسنا')}
+  { sec: 1, id: 'gdoc', steps: 7, html: `${kick('سؤال يتكرر كثيراً… نفتح الدليل ونرى بأنفسنا')}
     <div class="bigq">هل يلزم أن تكون طالبة صعوبات التعلم مُشخَّصة من جهة تقييم وتشخيص خارج المدرسة؟</div>
     <div class="slam" data-cls="1">لا</div>
-    <div class="gwin"><div class="gtag">دليل معلم صعوبات التعلم</div>${GPAGES.map(p => `<div class="gpg"><img src="m/g${p}.jpg" alt="">${(GHL[p] || []).map(b => `<i class="ghl" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></i>`).join('')}</div>`).join('')}</div>
+    <div class="gwin"><div class="gtag">دليل معلم صعوبات التعلم</div>${GPAGES.map(p => `<div class="gpg"><img src="m/g${p}.jpg" alt="">${GST.map((g, n) => g.p !== p ? '' : g.b.map(b => `<i class="ghl ${g.c}" data-g="${n}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></i>`).join('')).join('')}${p === 61 ? GCONN() : ''}</div>`).join('')}</div>
     ${GSAY.map((g, i) => `<div class="gsay card" data-only="${i + 2}"><span class="pill" style="background:${g[2]};color:#fff">صفحة ${g[0]}</span><p>${g[1]}</p></div>`).join('')}
-    <div class="gend" data-s="5">إذن: يكفي التقييم والتشخيص التربوي داخل المدرسة… تجريه معلمة صعوبات التعلم ويعتمده فريق العمل</div>` },
+    <div class="gend" data-s="7">إذن: يكفي التقييم والتشخيص التربوي داخل المدرسة… تجريه معلمة صعوبات التعلم ويعتمده فريق العمل</div>` },
 
   // ===== 2 الفرق
   { sec: 2, ...intro('٢', 'صعوبة؟ بطء؟ أم تأخر؟', 'ثلاث حالات تتشابه في الدفتر… وتختلف في كل شيء آخر') },
   { sec: 2, id: 'cmp', steps: 3, html: `${kick('اضغطي على كل حالة… وراقبي الأعمدة')}${ttl('الفرق في لمحة')}
     <div class="tabs"><button class="tab" data-p="1">صعوبات التعلم</button><button class="tab" data-p="2">بطء التعلم</button><button class="tab" data-p="3">التأخر الدراسي</button></div>
-    <div class="iq"><svg viewBox="0 0 700 170"><path class="zb" d="${IQZ(75, 85)}" fill="#fbecd2"/><path d="${IQZ(85, 115)}" fill="#dff3f0"/><path d="${IQZ(115, 145)}" fill="#e4eefa"/><path d="${IQP()}" fill="none" stroke="#9fb0c2" stroke-width="3"/>${[70, 85, 100, 115, 130].map(v => `<text x="${IQX(v)}" y="166" text-anchor="middle" font-size="18" fill="#7f93a8">${AR(v)}</text>`).join('')}</svg>
-      <div class="iqz" style="left:${IQX(80) - 50}px;color:#b07a12">حدّي</div><div class="iqz" style="left:${IQX(100) - 50}px;color:${C.teal}">متوسط</div><div class="iqz" style="left:${IQX(125) - 50}px;color:${C.sky}">أعلى</div>
-      <div class="iqm"><b>الذكاء</b><i></i></div><div class="iqt">مقياس الذكاء</div></div>
+    <div class="iq"><svg viewBox="0 0 700 170">${IQZONES.map(z => `<path d="${IQZ(z[0], z[1])}" fill="${z[3]}"/>`).join('')}<path d="${IQP()}" fill="none" stroke="#9fb0c2" stroke-width="3"/>${[75, 85, 90, 110, 130].map(v => `<line x1="${IQX(v)}" y1="140" x2="${IQX(v)}" y2="148" stroke="#9fb0c2" stroke-width="2"/><text x="${IQX(v)}" y="166" text-anchor="middle" font-size="17" fill="#7f93a8">${AR(v)}</text>`).join('')}</svg>
+      ${IQZONES.map((z, n) => z[2] ? `<div class="iqz" data-z="${n}" style="left:${IQX((z[0] + z[1]) / 2) - 50}px;color:${z[4]}">${z[2]}</div>` : '').join('')}
+      <div class="iqm"><b>الذكاء</b><i></i></div><div class="iqt">درجة الذكاء (وكسلر)</div></div>
     <div class="chart"><div class="avgl"><span>المتوسط</span></div><div class="base"></div></div><div class="cnote"></div>
     <div class="cmpinfo"><div class="row"><span>الذكاء</span><b class="i1">—</b></div><div class="row"><span>أين الضعف؟</span><b class="i2">—</b></div><div class="row"><span>السبب</span><b class="i3">—</b></div><div class="row"><span>مثال من الفصل</span><b class="i4">—</b></div></div>
-    ${src('المصدر: دليل معلم صعوبات التعلم ١٢ و٥٩؛ الدليل التشخيصي الخامس؛ لي وتشون ٢٠٢٤')}` },
+    <div class="src" style="left:auto;width:600px;bottom:24px;line-height:1.4;font-size:18px">المصادر: دليل معلم صعوبات التعلم ص١٢ و٥٩ · آلية العمل في برنامج يسير لذوي الذكاء الحدّي ١٤٣٧هـ (٧٦–٨٥ على وكسلر) · شروط القبول في التربية الفكرية (٥٥–٧٥) · تصنيف وكسلر للذكاء</div>` },
   { sec: 2, steps: 4, html: `${kick('هل تذكرين طالباتنا الثلاث؟')}${ttl('نعود إليهن…')}
     <div class="girls">
       <div class="girl card">${girl('#e5f0fb', C.sky)}<h3>الطالبة (أ)</h3><p>قدرة شفهية جيدة، وضعف في مهارة محددة.</p><div class="stamp" data-cls="1" style="color:${C.sky};border-color:${C.sky}">مؤشرات صعوبات تعلم</div></div>
@@ -252,7 +254,7 @@ const SCENES = [
   { sec: 6, steps: 2, html: `${kick('نشاط تطبيقي للمشاركات')}${ttl('النشاط الأول: طالبة تواجه صعوبة في القراءة')}
     <div class="case">${CASE.replace(/class="h"/g, 'class="x"')}</div>
     <div class="qa"><div class="sm c-mute" style="margin-bottom:12px;font-weight:700">نتناقش:</div>${QA.map((q, i) => `<div class="card fromL" data-s="${i + 1}" style="padding:18px 24px;margin-bottom:16px;font-size:29px;line-height:1.4;display:flex;gap:14px;align-items:center"><span style="width:48px;height:48px;border-radius:50%;background:${C.ink};color:#fff;display:grid;place-items:center;font-weight:700;flex:none">${AR(i + 1)}</span>${q[0]}</div>`).join('')}</div>` },
-  timerScene('النشاط الأول: نتناقش في مجموعات', 'وقت العمل في المجموعات… اضغطي «ابدئي» ليبدأ الشريط', 5, 'اقرئي الحالة مع مجموعتكِ ◂ أجيبي عن السؤالين باختصار ◂ اختاري متحدثة تعرض إجابة المجموعة'),
+  timerScene('النشاط الأول: نتناقش في مجموعات', 'وقت العمل في المجموعات… اضغطي «ابدئي» ليبدأ الشريط', 2, 'اقرئي الحالة مع مجموعتكِ ◂ أجيبي عن السؤالين باختصار ◂ اختاري متحدثة تعرض إجابة المجموعة'),
   { sec: 6, id: 'case', steps: 2, html: `${kick('نقرأ السؤال… نبحث عنه في النص… ثم تظهر الإجابة')}${ttl('النشاط الأول: نفنّد الحالة')}
     <div class="case">${CASE}</div>
     ${QA.map((q, i) => `<div class="qa" data-only="${i + 1}"><div class="qq">${AR(i + 1)}  ${q[0]}</div><ul>${q[1].map(a => `<li>${a}</li>`).join('')}</ul><div class="sm c-mute">${SRC}${q[2]}</div></div>`).join('')}` },
