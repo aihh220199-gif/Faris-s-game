@@ -69,7 +69,7 @@ const sub = (s, x, y, w, h) => R(s.x + x, s.y + y, w, h);
 // ---------- camera
 let cam = { s: .05, tx: 0, ty: 0 };
 function fit(r) {
-  const vw = innerWidth, top = 52, bot = 64, vh = innerHeight - top - bot;
+  const vw = innerWidth, top = 0, bot = 0, vh = innerHeight - top - bot;
   const s = Math.min(vw / r.w, vh / r.h);
   return { s, tx: (vw - r.w * s) / 2 - r.x * s, ty: top + (vh - r.h * s) / 2 - r.y * s };
 }
@@ -102,7 +102,7 @@ function tween(to, ms, done) {
 }
 function apply(c, mode, done) {
   const showLab = S[si] && S[si].map; secs.forEach(k => lab[k].style.visibility = showLab ? 'visible' : 'hidden');
-  tween(c, mode === 'now' ? 0 : mode === 'fast' ? 750 : mode === 'out' ? 800 : mode === 'slow' ? 2200 : 1000, done);
+  tween(c, mode === 'now' ? 0 : mode === 'fast' ? 650 : mode === 'pull' ? 600 : mode === 'in' ? 750 : mode === 'out' ? 850 : mode === 'slow' ? 2200 : 1000, done);
 }
 const union = (a, b) => { const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); return R(x, y, Math.max(a.x + a.w, b.x + b.w) - x, Math.max(a.y + a.h, b.y + b.h) - y); };
 const pad = (r, p) => R(r.x - p * r.w, r.y - p * r.h, r.w * (1 + 2 * p), r.h * (1 + 2 * p));
@@ -214,7 +214,9 @@ function setupTimer(s) {
   s.stopTimer = stop; show(left);
 }
 // videos
-S.forEach(s => { if (!s.el) return; s.el.querySelectorAll('.vbox').forEach(b => { const v = b.querySelector('video'), p = b.querySelector('.play'); p.addEventListener('click', e => { e.stopPropagation(); p.classList.add('gone'); v.play(); }); v.addEventListener('play', () => p.classList.add('gone')); }); });
+S.forEach(s => { if (!s.el) return; s.el.querySelectorAll('.vbox').forEach(b => { const v = b.querySelector('video'), p = b.querySelector('.play');
+  const z = document.createElement('button'); z.className = 'vzoom'; z.textContent = '⤢ تكبير الفيديو'; b.appendChild(z);
+  z.addEventListener('click', e => { e.stopPropagation(); if (v.webkitEnterFullscreen) { v.play(); v.webkitEnterFullscreen(); } else if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen(); }); p.addEventListener('click', e => { e.stopPropagation(); p.classList.add('gone'); v.play(); }); v.addEventListener('play', () => p.classList.add('gone')); }); });
 
 // camera per step
 function camRect(s, st) {
@@ -255,11 +257,9 @@ function render(i, step, dir) {
   const target = fit(camRect(s, step));
   if (enter && dir !== 'init' && dir !== 'init0' && prev) {
     const a = camRect(prev, 0), b = camRect(s, step);
-    const far = prev.sec !== s.sec || prev.map || s.map || prev.wall || s.wall;
-    if (far && !(prev.map || s.map || prev.wall || s.wall)) {
-      const mid = fit(pad(union(a, b), .08));
-      apply(mid, 'out', () => apply(target));
-    } else apply(target, far ? '' : 'fast');
+    const far = prev.sec !== s.sec;
+    if (prev.map || s.map || prev.wall || s.wall) apply(target, '');
+    else { const mid = fit(pad(union(a, b), far ? .08 : .18)); apply(mid, far ? 'out' : 'pull', () => apply(target, far ? '' : 'in')); }
   } else apply(target, dir === 'init0' ? 'slow' : dir === 'init' ? 'now' : 'fast');
   // ui
   document.querySelectorAll('#dots i').forEach((d, k) => { d.classList.toggle('on', k === s.sec); d.classList.toggle('done', k < s.sec); });
@@ -287,5 +287,11 @@ const q = new URLSearchParams(location.search); if (q.has('s')) start = [Math.mi
 cam = fit(pad(stageRect(S[0]), 1.2)); draw(cam);
 if (start[0] === 0 && start[1] === 0 && !q.has('s')) { si = 0; setTimeout(() => { render(0, 0, 'init0'); }, 700); }
 else render(start[0], start[1], 'init');
+const nav = document.getElementById('nav'), hud = document.getElementById('hud'); let hideT;
+function wake() { nav.classList.remove('hid'); hud.classList.remove('hid'); clearTimeout(hideT); hideT = setTimeout(() => { nav.classList.add('hid'); hud.classList.add('hid'); }, 3500); }
+['touchstart', 'mousemove', 'keydown'].forEach(ev => addEventListener(ev, wake, { passive: true })); wake();
+['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+let lastT = 0; document.addEventListener('touchend', e => { const t = Date.now(); if (t - lastT < 350) e.preventDefault(); lastT = t; }, { passive: false });
+if (navigator.standalone || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches) document.getElementById('fs').style.display = 'none';
 window.__ws = { S, render, next, prev, get pos() { return [si, st]; } };
 })();

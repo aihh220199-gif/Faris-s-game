@@ -1,7 +1,7 @@
 @font-face{font-family:T;src:url(tajawal-arabic-500-normal.woff2) format('woff2');font-weight:500}
 @font-face{font-family:T;src:url(tajawal-arabic-700-normal.woff2) format('woff2');font-weight:700}
 :root{--ink:#1f3a5f;--ink2:#3c5878;--mute:#7d8da0;--teal:#1fa39a;--gold:#e9a62b;--coral:#ec6a58;--sky:#3d8bd4;--plum:#8a6bc9;--paper:#f6f4ef;--card:#fff;--line:#e3e0d8;--soft:#eef3f7}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Tahoma,Arial,sans-serif;color:var(--ink);direction:rtl;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #vp{position:fixed;inset:0;overflow:hidden;background-color:var(--paper);background-image:radial-gradient(circle,#d9d4c8 1.2px,transparent 1.3px)}
 #world{position:absolute;left:0;top:0;width:0;height:0}
@@ -246,3 +246,9 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 @keyframes tw{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:.9;transform:scale(1.4)}}
 
 .st.mini>*{visibility:hidden}
+
+#nav,#hud{transition:opacity .5s}
+#nav.hid,#hud.hid{opacity:0}
+
+#nav button{opacity:.94}
+.vzoom{position:absolute;top:16px;left:16px;font-family:T;font-weight:700;font-size:22px;border:0;border-radius:30px;padding:10px 20px;background:rgba(255,255,255,.92);color:#1f3a5f;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:3}
