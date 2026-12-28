@@ -144,7 +144,7 @@ const H_ = {
   gexam(s, st, enter) {
     const el = s.el, win = $(s, '.gwin'), pgs = $$(s, '.gpg'), K = 1.08, PH = 1445 * K + 14, WH = 720;
     el.classList.toggle('docmode', st >= 1); win.classList.toggle('on', st >= 1);
-    const sx = ESTEP[Math.min(st, 7) - 1], gi = sx ? sx.g : -1, g = EST[gi], an = sx ? (sx.a || 0) : 0;
+    const sx = ESTEP[Math.min(st, 2) - 1], gi = sx ? sx.g : -1, g = EST[gi], an = sx ? (sx.a || 0) : 0;
     $$(s, '.gann [data-a]').forEach(e => e.classList.toggle('on', +e.dataset.a === an || (an === 3 && +e.dataset.a === 2)));
     const place = off => pgs.forEach((p, i) => { const y = i * PH - off; p.style.top = y + 'px'; p.style.display = (y > -PH && y < WH) ? 'block' : 'none'; });
     $$(s, '.ghl').forEach(h => h.classList.remove('on'));
