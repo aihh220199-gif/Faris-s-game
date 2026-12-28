@@ -1,7 +1,7 @@
 (() => {
 const W = 1600, H = 900, GX = 240, GY = 240; const ITEMS = [];
 const vp = document.getElementById('vp'), world = document.getElementById('world');
-const S = SCENES; let last = 0;
+const _n = +(new URLSearchParams(location.search).get('n') || 0); const S = _n ? SCENES.slice(0, _n) : SCENES; let last = 0;
 S.forEach(s => { if (s.sec === undefined) s.sec = last; last = s.sec; });
 
 // ---------- layout: regions per section, right-to-left
