@@ -140,7 +140,7 @@ const SCENES = [
       <div class="dq" style="color:#1fa39a">«اضطراب» يعني…</div>
       <div class="zbig">خلل في طريقة عمل الدماغ وهو يستقبل المعلومة ويعالجها ويتذكّرها</div>
       <div class="znot"><span>✕ ليس قصوراً في الذكاء</span><span>✕ ليس مرضاً</span><span>✕ ليس كسلاً ولا إهمالاً</span></div>
-      <div class="zsim">مثل هاتف ممتاز… لكن تطبيقاً واحداً فيه يعمل ببطء</div>
+      <div class="zsim">مثل جوال ممتاز… لكن الإرسال (الشبكة) فيه ضعيف</div>
       <div class="zchips"><b>«العمليات النفسية الأساسية» هي:</b><span>الانتباه</span><span>الإدراك</span><span>الذاكرة</span><span>التفكير</span></div>
     </div>
     ${DEFC.slice(1).map((d, i0) => { const i = i0 + 1; return `<div class="dcard card fromL" data-only="${i + 1}" style="top:250px;border-top:10px solid ${d[2]}"><div class="dq" style="color:${d[2]}">${d[0]}</div><p>${d[1]}</p>${d[3] ? `<div class="chips">${d[3].map(c => `<span style="background:${d[2]}">${c}</span>`).join('')}</div>` : ''}<div class="dx">${d[4]}</div></div>`; }).join('')}
