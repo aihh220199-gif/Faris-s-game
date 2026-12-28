@@ -277,6 +277,34 @@ function camRect(s, st) {
 
 // ---------- state machine
 let si = 0, st = 0;
+// ---------- soft sounds
+let AC = null, SND = true; try { SND = localStorage.getItem('ws_snd') !== '0'; } catch (e) {}
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume(); return AC; }
+addEventListener('pointerdown', () => ac(), { once: true });
+let NB = null;
+function noiseBuf(c) { if (NB) return NB; NB = c.createBuffer(1, c.sampleRate * 1.2, c.sampleRate); const d = NB.getChannelData(0); let b = 0; for (let i = 0; i < d.length; i++) { b = .97 * b + .03 * (Math.random() * 2 - 1); d[i] = b * 3; } return NB; }
+function whoosh(dur, vol) {
+  const c = SND && ac(); if (!c) return; const t = c.currentTime;
+  const n = c.createBufferSource(); n.buffer = noiseBuf(c);
+  const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(1400, t + dur * .55); f.frequency.exponentialRampToValueAtTime(500, t + dur);
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+  const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * .45); g.gain.linearRampToValueAtTime(0, t + dur);
+  n.connect(f); f.connect(lp); lp.connect(g); g.connect(c.destination); n.start(t); n.stop(t + dur + .05);
+}
+function tone(f0, f1, dur, vol, type) {
+  const c = SND && ac(); if (!c) return; const t = c.currentTime;
+  const o = c.createOscillator(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * .6);
+  const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3000;
+  o.connect(lp); lp.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + .05);
+}
+const SFX = {
+  far() { whoosh(.75, .07); setTimeout(() => tone(523, 784, .5, .025), 420); },
+  near() { whoosh(.4, .045); },
+  step() { tone(740, 880, .16, .03); },
+  chime() { tone(880, 880, .7, .025); setTimeout(() => tone(1318, 1318, .8, .018), 90); }
+};
+
 function render(i, step, dir) {
   const prev = S[si], s = S[i];
   if (prev !== s) {
@@ -284,6 +312,7 @@ function render(i, step, dir) {
     timers.forEach(f => f()); timers.clear();
   }
   const enter = prev !== s || dir === 'init' || dir === 'init0';
+  if (dir === 'f' || dir === 'b') { if (s.map) SFX.chime(); else if (enter) (prev && prev.sec !== s.sec ? SFX.far : SFX.near)(); else if (dir === 'f') SFX.step(); }
   si = i; st = step;
   if (s.el) {
     s.el.classList.add('act');
@@ -356,6 +385,8 @@ secs.forEach(k => { lab[k].style.pointerEvents = 'auto'; lab[k].style.cursor = '
 addEventListener('keydown', e => { if (['ArrowLeft', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); } if (['ArrowRight', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); } });
 let tx0 = null; vp.addEventListener('touchstart', e => { tx0 = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
 vp.addEventListener('touchend', e => { if (!tx0) return; const dx = e.changedTouches[0].clientX - tx0[0], dy = e.changedTouches[0].clientY - tx0[1]; if (Math.abs(dx) > 90 && Math.abs(dx) > 2 * Math.abs(dy)) { dx > 0 ? next() : prev(); } tx0 = null; });
+const sb = document.getElementById('snd'); const sbl = () => { sb.textContent = SND ? '🔈 الصوت' : '🔇 بلا صوت'; sb.classList.toggle('off', !SND); }; sbl();
+sb.onclick = () => { SND = !SND; try { localStorage.setItem('ws_snd', SND ? '1' : '0'); } catch (e) {} sbl(); if (SND) SFX.step(); };
 const fsb = document.getElementById('fs'), DE = document.documentElement;
 const canFS = !!(DE.requestFullscreen || DE.webkitRequestFullscreen);
 const isFS = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
