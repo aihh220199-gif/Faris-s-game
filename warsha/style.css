@@ -401,3 +401,9 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .gforms.on .gf{transform:rotate(calc((var(--k) - 1) * 2deg));opacity:1}
 .gf img{width:100%;display:block}
 .gf b{position:absolute;top:10px;right:10px;background:#8a6bc9;color:#fff;font-size:22px;padding:4px 14px;border-radius:14px}
+
+.gex .gpg{height:1445px;transform:scale(1.08)}.gex .gpg img{height:1445px}
+.ghl.g{background:rgba(110,240,70,.5)}
+.gann path.fl{opacity:.6;mix-blend-mode:multiply}
+.gsay p em{display:block;font-style:normal;font-weight:700;color:var(--coral);font-size:38px;margin-bottom:6px}
+.gex .bigq{top:300px}
