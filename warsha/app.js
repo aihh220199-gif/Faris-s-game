@@ -288,7 +288,7 @@ cam = fit(pad(stageRect(S[0]), 1.2)); draw(cam);
 if (start[0] === 0 && start[1] === 0 && !q.has('s')) { si = 0; setTimeout(() => { render(0, 0, 'init0'); }, 700); }
 else render(start[0], start[1], 'init');
 const nav = document.getElementById('nav'), hud = document.getElementById('hud'); let hideT;
-function wake() { nav.classList.remove('hid'); hud.classList.remove('hid'); clearTimeout(hideT); hideT = setTimeout(() => { nav.classList.add('hid'); hud.classList.add('hid'); }, 3500); }
+function wake() { nav.classList.remove('hid'); hud.classList.remove('hid'); clearTimeout(hideT); hideT = setTimeout(() => { nav.classList.add('hid'); hud.classList.add('hid'); }, 2200); }
 ['touchstart', 'mousemove', 'keydown'].forEach(ev => addEventListener(ev, wake, { passive: true })); wake();
 ['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
 let lastT = 0; document.addEventListener('touchend', e => { const t = Date.now(); if (t - lastT < 350) e.preventDefault(); lastT = t; }, { passive: false });
