@@ -76,7 +76,7 @@ const FILES = [
 ];
 const QUIZ = [['ذكاء طالبة صعوبات التعلم…', 'عادي أو أعلى', 'أقل من زميلاتها', 0], ['تراجعت بعد غياب طويل… هي أقرب إلى', 'صعوبات التعلم', 'التأخر الدراسي', 1], ['هل يلزم تشخيص من خارج المدرسة؟', 'لا', 'نعم', 0], ['أول ما أفعله إذا شككتُ في طالبة', 'ألاحظ وأدوّن', 'أحكم عليها', 0], ['الذاكرة العاملة تشبه…', 'خزانة لا تمتلئ', 'سبورة صغيرة تُمسح بسرعة', 1]];
 
-const SEATS = (() => { const a = []; [[115, 10], [395, 9]].forEach(([y, n]) => { const per = Math.ceil(n / 2); for (let k = 0; k < n; k++) { const top = k < per, c = top ? k : k - per, cnt = top ? per : n - per; a.push([60 + (680 / cnt) * (c + .5) + (top ? 0 : 0), top ? y - 62 : y + 118, 0]); } }); return a; })();
+const SEATS = (() => { const a = []; [[115, 13], [395, 13]].forEach(([y, n]) => { const per = Math.ceil(n / 2); for (let k = 0; k < n; k++) { const top = k < per, c = top ? k : k - per, cnt = top ? per : n - per; a.push([60 + (680 / cnt) * (c + .5) + (top ? 0 : 0), top ? y - 62 : y + 118, 0]); } }); return a; })();
 const DEFC = [
   ['ما معنى «اضطراب»؟', 'يعني أن الدماغ يستقبل المعلومة ويعالجها بطريقة مختلفة… فيتأخر أو يتعثر في ربطها وتذكّرها. ليس مرضاً، ولا نقصاً في الذكاء، ولا كسلاً.', '#1fa39a', ['الانتباه', 'الإدراك', 'الذاكرة', 'التفكير'], 'هذه هي «العمليات النفسية الأساسية»'],
   ['أين يظهر أثره؟', 'في المهارات الأساسية: الاستماع والكلام والقراءة والكتابة والرياضيات. يكون الضعف أوضح في مهارة… ويمتد أثره لغيرها بدرجات متفاوتة.', '#3d8bd4', null, 'مثال: تفهم الدرس شفهياً… وتتعثر حين تقرؤه بنفسها'],
@@ -91,8 +91,8 @@ const IQX = v => 20 + (v - 50) / 100 * 660, IQY = v => 140 - 118 * Math.exp(-Mat
 const IQP = () => Array.from({ length: 101 }, (_, k) => (k ? 'L' : 'M') + IQX(50 + k).toFixed(1) + ' ' + IQY(50 + k).toFixed(1)).join('');
 const IQZONES = [[50, 75, 'إعاقة فكرية', '#fbe1dc', '#c4523f'], [75, 85, 'حدّي', '#fbecd2', '#b07a12'], [85, 90, '', '#eef1f4', ''], [90, 110, 'متوسط', '#dff3f0', '#178a82'], [110, 130, 'فوق المتوسط', '#e4eefa', '#2f74b5'], [130, 150, 'مرتفع جداً', '#ece6f8', '#7255b5']];
 const IQZ = (a, b) => 'M' + IQX(a) + ' 140' + Array.from({ length: b - a + 1 }, (_, k) => 'L' + IQX(a + k).toFixed(1) + ' ' + IQY(a + k).toFixed(1)).join('') + 'L' + IQX(b) + ' 140Z';
-const RES = [[15, 'عرفن أهم محكّ لصعوبات التعلم', 'التباعد بين القدرة العقلية والتحصيل'], [13, 'فرّقن بين طالبة الصعوبات وطالبة يسير', 'الذكاء الطبيعي مقابل الذكاء الحدّي'], [13, 'عرفن الخطوة الأولى قبل الإحالة', 'استراتيجيات داخل الفصل ثم الإحالة'], [9, 'عرفن طالبة الصعوبات في موقف صفي', 'أقل من النصف.. وهذا محور ورشتنا']];
-const TOTAL = 19;
+const RES = [[19, 'عرفن أهم محكّ لصعوبات التعلم', 'التباعد بين القدرة العقلية والتحصيل'], [16, 'فرّقن بين طالبة الصعوبات وطالبة يسير', 'الذكاء الطبيعي مقابل الذكاء الحدّي'], [16, 'عرفن الخطوة الأولى قبل الإحالة', 'استراتيجيات داخل الفصل ثم الإحالة'], [13, 'عرفن طالبة الصعوبات في موقف صفي', 'النصف فقط.. وهذا محور ورشتنا']];
+const TOTAL = 26;
 
 const JIT = [['ذهبت', 'ذهتب', 'دهبت'], ['نورة', 'بورة', 'تورة'], ['إلى'], ['المدرسة', 'المدسرة', 'المدرصة'], ['صباحاً،', 'صناحاً،', 'صباحاً،'], ['وقرأت'], ['قصة', 'قضة', 'فصة'], ['جميلة'], ['عن'], ['البحر،', 'النحر،', 'البجر،'], ['ثم'], ['كتبت', 'كتنت', 'كتيت'], ['ما'], ['فهمته'], ['في'], ['دفترها.', 'دفتر ها.', 'دقترها.']];
 
@@ -123,7 +123,7 @@ const SCENES = [
       <div class="roof"><img src="m/logo.png" alt=""><span>غرفة المعلمات</span></div></div>
     <div class="rside">
       <div class="avg"><svg class="g" viewBox="0 0 220 120"><path d="M20 110a90 90 0 0 1 180 0" fill="none" stroke="#e6ebf0" stroke-width="20" stroke-linecap="round"/><path class="garc" d="M20 110a90 90 0 0 1 180 0" fill="none" stroke="${C.gold}" stroke-width="20" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283" style="transition:stroke-dashoffset 1.6s .6s"/></svg><div style="margin-top:-40px;font-size:40px;font-weight:700"><span class="cnt">٠</span> <small style="font-size:22px;color:var(--mute)">من ٧</small></div><div class="sm c-mute">متوسط الدرجات</div></div>
-      <div class="rbig"><div class="n"><span class="rn">١٩</span> <small class="rof">معلمة شاركت</small></div><div class="l rl"></div><div class="d rd"></div></div>
+      <div class="rbig"><div class="n"><span class="rn">٢٦</span> <small class="rof">معلمة شاركت</small></div><div class="l rl"></div><div class="d rd"></div></div>
       <div class="split"><i class="sy"></i><i class="sn"></i><em class="shalf"><span>النصف</span></em></div>
       <div class="slab"><span class="ly"></span><span class="ln"></span></div>
     </div>` },

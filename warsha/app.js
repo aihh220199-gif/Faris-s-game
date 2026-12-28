@@ -122,7 +122,7 @@ const H_ = {
       room.classList.remove('open'); tc.forEach(t => t.classList.remove('in'));
       setTimeout(() => room.classList.add('open'), 500);
       tc.forEach((t, i) => setTimeout(() => t.classList.add('in'), 900 + i * 60));
-      countTo($(s, '.cnt'), 4.6, 1, 1800); $(s, '.garc').style.strokeDashoffset = 283 * (1 - 4.6 / 7);
+      countTo($(s, '.cnt'), 4.3, 1, 1800); $(s, '.garc').style.strokeDashoffset = 283 * (1 - 4.3 / 7);
     }
     const k = Math.min(st, 4), r = RES[k - 1];
     clearTimeout(s._rt);
@@ -134,12 +134,12 @@ const H_ = {
     }
     const rn = $(s, '.rn'), sp = $(s, '.split');
     if (!k) { rn.textContent = AR(TOTAL); $(s, '.rof').textContent = 'معلمة شاركت'; $(s, '.rl').textContent = ''; $(s, '.rd').textContent = ''; rn.style.color = C.ink; }
-    else { countTo(rn, r[0], 0, 1300); $(s, '.rof').textContent = 'من ' + AR(TOTAL); $(s, '.rl').textContent = r[1]; $(s, '.rd').textContent = r[2]; rn.style.color = r[0] >= 13 ? C.teal : C.coral; }
+    else { countTo(rn, r[0], 0, 1300); $(s, '.rof').textContent = 'من ' + AR(TOTAL); $(s, '.rl').textContent = r[1]; $(s, '.rd').textContent = r[2]; rn.style.color = r[0] / TOTAL > .55 ? C.teal : C.coral; }
     $(s, '.sy').style.width = k ? (r[0] / TOTAL * 100) + '%' : 0;
     $(s, '.sn').style.width = k ? ((TOTAL - r[0]) / TOTAL * 100) + '%' : 0;
     $(s, '.ly').textContent = k ? AR(r[0]) + ' أجبن إجابة صحيحة' : '';
     $(s, '.ln').textContent = k ? AR(TOTAL - r[0]) + ' لم يُجبن' : '';
-    sp.classList.toggle('half', st >= 4);
+    sp.classList.toggle('hf', st >= 4);
   },
   gdoc(s, st, enter) {
     const el = s.el, win = $(s, '.gwin'), pgs = $$(s, '.gpg'), K = 1.25, PH = 855 * K + 14, WW = 960, WH = 720;
