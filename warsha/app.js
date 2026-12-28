@@ -117,18 +117,43 @@ function countTo(el, to, dec = 0, ms = 1100) {
 }
 const H_ = {
   results(s, st, enter) {
-    const pp = $$(s, '.pp');
-    if (enter) pp.forEach((p, i) => { p.classList.remove('in'); setTimeout(() => p.classList.add('in'), 200 + i * 55); });
-    if (enter) { countTo($(s, '.cnt'), 4.6, 1, 1800); $(s, '.garc').style.strokeDashoffset = 283 * (1 - 4.6 / 7); }
+    const tc = $$(s, '.tch'), room = $(s, '.room');
+    if (enter) {
+      room.classList.remove('open'); tc.forEach(t => t.classList.remove('in'));
+      setTimeout(() => room.classList.add('open'), 500);
+      tc.forEach((t, i) => setTimeout(() => t.classList.add('in'), 900 + i * 60));
+      countTo($(s, '.cnt'), 4.6, 1, 1800); $(s, '.garc').style.strokeDashoffset = 283 * (1 - 4.6 / 7);
+    }
     const k = Math.min(st, 4), r = RES[k - 1];
-    pp.forEach((p, i) => { p.classList.remove('y', 'n', 'w'); if (k) p.classList.add(i < r[0] ? (st === 5 ? 'w' : 'y') : 'n'); });
-    const rn = $(s, '.rn');
+    clearTimeout(s._rt);
+    tc.forEach(t => t.classList.remove('y', 'n'));
+    if (k) {
+      // light correct answers one by one, then the rest
+      const order = tc.map((t, i) => i);
+      order.forEach((i, n) => setTimeout(() => tc[i].classList.add(n < r[0] ? 'y' : 'n'), (enter ? 1900 : 150) + n * 70));
+    }
+    const rn = $(s, '.rn'), sp = $(s, '.split');
     if (!k) { rn.textContent = AR(TOTAL); $(s, '.rof').textContent = 'معلمة شاركت'; $(s, '.rl').textContent = ''; $(s, '.rd').textContent = ''; rn.style.color = C.ink; }
-    else { countTo(rn, r[0], 0, 900); $(s, '.rof').textContent = 'من ' + AR(TOTAL); $(s, '.rl').textContent = r[1]; $(s, '.rd').textContent = r[2]; rn.style.color = r[0] >= 13 ? C.teal : C.coral; }
-    $$(s, '.ri').forEach(c => { const on = +c.dataset.r <= k; c.classList.toggle('on', on); c.querySelector('i').style.width = on ? c.querySelector('i').dataset.w + '%' : 0; });
-    const half = $(s, '.half'), row = $(s, '.people');
-    half.style.right = '798px';
-    half.classList.toggle('on', st === 5);
+    else { countTo(rn, r[0], 0, 1300); $(s, '.rof').textContent = 'من ' + AR(TOTAL); $(s, '.rl').textContent = r[1]; $(s, '.rd').textContent = r[2]; rn.style.color = r[0] >= 13 ? C.teal : C.coral; }
+    $(s, '.sy').style.width = k ? (r[0] / TOTAL * 100) + '%' : 0;
+    $(s, '.sn').style.width = k ? ((TOTAL - r[0]) / TOTAL * 100) + '%' : 0;
+    $(s, '.ly').textContent = k ? AR(r[0]) + ' أجبن إجابة صحيحة' : '';
+    $(s, '.ln').textContent = k ? AR(TOTAL - r[0]) + ' لم يُجبن' : '';
+    sp.classList.toggle('half', st >= 4);
+  },
+  gdoc(s, st, enter) {
+    const el = s.el, win = $(s, '.gwin'), pgs = $$(s, '.gpg'), K = 1.25, PH = 855 * K + 14;
+    el.classList.toggle('docmode', st >= 2); win.classList.toggle('on', st >= 2);
+    const tgt = { 2: [3, 450], 3: [7, 233], 4: [11, 586] }[Math.min(st, 4)];
+    const place = off => pgs.forEach((g, i) => { const y = i * PH - off; g.style.top = y + 'px'; g.style.display = (y > -PH && y < 720) ? 'block' : 'none'; });
+    $$(s, '.ghl').forEach(h => h.classList.remove('on'));
+    cancelAnimationFrame(s._ga);
+    if (!tgt) { s._off = 0; place(0); return; }
+    const hb = GHL[GPAGES[tgt[0]]][0], lx = Math.min(0, Math.max(960 - 1000 * K, (960 - hb[2] * K) / 2 - hb[0] * K)); pgs.forEach(g => g.style.left = lx + 'px');
+    const to = tgt[0] * PH + tgt[1] * K - 300, from = s._off == null ? 0 : s._off, t0 = performance.now(), ms = Math.min(2200, 700 + Math.abs(to - from) / 4);
+    const f = t => { const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; s._off = from + (to - from) * e; place(s._off); if (p < 1) s._ga = requestAnimationFrame(f); else pgs[tgt[0]].querySelectorAll('.ghl').forEach(h => h.classList.add('on')); };
+    if (enter && st >= 2) { s._off = to; place(to); pgs[tgt[0]].querySelectorAll('.ghl').forEach(h => h.classList.add('on')); return; }
+    s._ga = requestAnimationFrame(f);
   },
   jitter(s, st, enter) {
     const jt = $(s, '.jt'), ws = $$(s, '.w');
@@ -160,7 +185,11 @@ const H_ = {
     }
     prof(s, st);
   },
-  ice() {}, nbs(s, st) { $$(s, '.nb').forEach(n => n.classList.toggle('on', +n.dataset.n <= st)); },
+  ice() {}, nbs(s, st) {
+    const k = st >= 2 ? st - 1 : st; $$(s, '.nb').forEach(n => n.classList.toggle('on', +n.dataset.n <= k));
+    const rw = $(s, '.rw'); if (!rw._b) { rw._b = 1; rw.addEventListener('click', e => { e.stopPropagation(); fixWord(rw, !rw.classList.contains('fix')); }); }
+    fixWord(rw, st >= 2);
+  },
   digits(s, st, enter) {
     const dg = $(s, '.digits'), is = $$(s, '.digits i'), cd = $(s, '.cd i');
     dg.classList.toggle('hide', st === 1); dg.classList.toggle('sorted', st >= 2);
@@ -182,18 +211,27 @@ const H_ = {
     if (!st) $$(s, '.qz')[0].style.opacity = .0;
   }
 };
+function fixWord(rw, on) {
+  const sp = [...rw.querySelectorAll('span')], x = sp.map(e => e.offsetLeft), w = sp.map(e => e.offsetWidth), g = x[1] - x[0] - w[0];
+  rw.classList.toggle('fix', on);
+  const d0 = x[2] + w[2] - w[0] - x[0], d2 = x[0] - x[2], d1 = x[0] + w[2] + g - x[1];
+  sp[0].style.transform = on ? `translateX(${d0}px) rotate(360deg)` : '';
+  sp[2].style.transform = on ? `translateX(${d2}px) rotate(-360deg)` : '';
+  sp[1].style.transform = on ? `translateX(${d1}px)` : '';
+}
 const PROF = {
-  1: { col: C.teal, h: [230, 62, 150, 128, 138], g: null, n: 'الضعف أوضح في مهارة محددة (هنا القراءة)… ولأن القراءة والذاكرة العاملة تدخل في كل مادة، تتأثر باقي المواد بدرجات متفاوتة', i: ['عادي أو أعلى', 'أوضح في مهارة محددة، ويمتد أثره لباقي المواد بدرجات متفاوتة', 'اختلاف في طريقة معالجة المعلومات', 'تفهم شفهياً… وقراءتها وإملاؤها أضعف بكثير'] },
-  2: { col: C.gold, h: [150, 110, 116, 106, 112], g: null, n: 'ضعف عام متقارب في كل المواد… والقدرة العقلية نفسها أقل من المتوسط بقليل', i: ['أقل من المتوسط بقليل', 'عام في أغلب المواد', 'قدرة عقلية حدّية تجعل تعلمها أبطأ', 'تحتاج تكراراً أكثر في كل المواد'] },
-  3: { col: C.coral, h: [225, 105, 110, 100, 108], g: 215, n: 'الخط المنقط مستواها قبل الظرف… تراجعت المواد كلها معاً، والقدرة العقلية لم تتغير', i: ['عادي', 'مرتبط بفترة الظرف أو ما فاتها', 'ظرف خارجي: غياب، انتقال، ظرف أسري', 'كانت جيدة… وتراجعت بعد الغياب'] }
+  1: { iq: 104, iql: 'عادي أو أعلى', col: C.teal, h: [230, 62, 150, 128, 138], g: null, n: 'الضعف أوضح في مهارة محددة (هنا القراءة)… ولأن القراءة والذاكرة العاملة تدخل في كل مادة، تتأثر باقي المواد بدرجات متفاوتة', i: ['عادي أو أعلى', 'أوضح في مهارة محددة، ويمتد أثره لباقي المواد بدرجات متفاوتة', 'اختلاف في طريقة معالجة المعلومات', 'تفهم شفهياً… وقراءتها وإملاؤها أضعف بكثير'] },
+  2: { iq: 80, iql: 'حدّي: أقل من المتوسط', col: C.gold, h: [150, 110, 116, 106, 112], g: null, n: 'ضعف عام متقارب في كل المواد… والقدرة العقلية نفسها أقل من المتوسط بقليل', i: ['أقل من المتوسط بقليل', 'عام في أغلب المواد', 'قدرة عقلية حدّية تجعل تعلمها أبطأ', 'تحتاج تكراراً أكثر في كل المواد'] },
+  3: { iq: 100, iql: 'عادي… لم يتغير', col: C.coral, h: [225, 105, 110, 100, 108], g: 215, n: 'الخط المنقط مستواها قبل الظرف… تراجعت المواد كلها معاً، والقدرة العقلية لم تتغير', i: ['عادي', 'مرتبط بفترة الظرف أو ما فاتها', 'ظرف خارجي: غياب، انتقال، ظرف أسري', 'كانت جيدة… وتراجعت بعد الغياب'] }
 };
 function prof(s, p) {
   const cols = $$(s, '.col:not(.ghost)'), gh = $$(s, '.col.ghost');
   $(s, '.avgl').style.bottom = (60 + 190) + 'px';
   $$(s, '.tab').forEach(t => { const sel = +t.dataset.p === p; t.classList.toggle('sel', sel); t.style.background = sel ? PROF[p].col : '#eef1f4'; });
   const cn = $(s, '.cnote'); cn.style.opacity = 0; if (p) setTimeout(() => { cn.textContent = PROF[p].n; cn.style.opacity = 1; cn.style.color = PROF[p].col === C.gold ? '#a8720a' : PROF[p].col; }, 300);
-  if (!p) { cols.forEach(c => { c.style.height = '8px'; c.style.background = '#cfd6df'; }); gh.forEach(g => g.style.height = 0); ['.i1', '.i2', '.i3', '.i4'].forEach(q => $(s, q).textContent = '—'); return; }
+  if (!p) { $(s, '.iqm').classList.remove('on'); cols.forEach(c => { c.style.height = '8px'; c.style.background = '#cfd6df'; }); gh.forEach(g => g.style.height = 0); ['.i1', '.i2', '.i3', '.i4'].forEach(q => $(s, q).textContent = '—'); return; }
   const P = PROF[p];
+  const m = $(s, '.iqm'); m.classList.add('on'); m.style.left = IQX(P.iq) + 'px'; m.querySelector('b').textContent = P.iql; m.querySelector('b').style.background = P.col;
   cols.forEach((c, i) => { c.style.height = P.h[i] + 'px'; c.style.background = i ? (p === 1 && i === 1 ? C.coral : P.col) : C.ink; c.style.opacity = 1; c.style.opacity = i ? .92 : 1; });
   gh.forEach(g => { g.style.height = P.g ? P.g + 'px' : 0; g.style.opacity = P.g ? 1 : 0; });
   ['.i1', '.i2', '.i3', '.i4'].forEach((q, i) => { const b = $(s, q); b.style.opacity = 0; setTimeout(() => { b.textContent = P.i[i]; b.style.opacity = 1; b.style.color = i === 1 ? P.col : ''; }, 250); });
@@ -224,7 +262,7 @@ function camRect(s, st) {
   if (s.map) return WORLD;
   if (s.wall) return s.rect;
   if (s.id === 'ice' && st === 2) return sub(s, 0, 380, W, 520);
-  if (s.id === 'nbs' && st >= 1) { const n = $$(s, '.nb')[st - 1]; return pad(R(s.x + 80 + n.offsetLeft, s.y + 230 + n.offsetTop - 50, n.offsetWidth, n.offsetHeight + 120), .14); }
+  if (s.id === 'nbs' && st >= 1 && st <= 2) return sub(s, 700, 150, 880, 700);
   if (s.id === 'form' && st === 1) return sub(s, 360, 220, 880, 330);
   if (s.id === 'form' && st === 2) return sub(s, 360, 390, 880, 420);
   if (s.id === 'def' && st >= 1) return sub(s, 40, 190, 1520, 660);
