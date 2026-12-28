@@ -4,15 +4,13 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Tahoma,Arial,sans-serif;color:var(--ink);direction:rtl;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #vp{position:fixed;inset:0;overflow:hidden;background-color:var(--paper);background-image:radial-gradient(circle,#d9d4c8 1.2px,transparent 1.3px)}
-#world{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1s cubic-bezier(.65,0,.25,1)}
-#world.fast{transition-duration:.75s}
-#world.out{transition:transform .8s cubic-bezier(.5,0,.6,1)}
-.st{position:absolute;width:1600px;height:900px;background:var(--card);border-radius:34px;box-shadow:0 30px 80px rgba(31,58,95,.10),0 2px 0 rgba(31,58,95,.04);overflow:hidden}
+#world{position:absolute;left:0;top:0;width:0;height:0}
+.st{position:absolute;left:0;top:0;transform-origin:0 0;width:1600px;height:900px;background:var(--card);border-radius:34px;box-shadow:0 12px 30px rgba(31,58,95,.10);overflow:hidden}
 .st.bare{background:transparent;box-shadow:none;overflow:visible}
-.sec-label{position:absolute;font-weight:700;color:var(--ink);white-space:nowrap;line-height:1;pointer-events:none}
+.sec-label{position:absolute;left:0;top:0;transform-origin:0 0;font-weight:700;color:var(--ink);white-space:nowrap;line-height:1;pointer-events:none}
 .sec-label b{display:inline-block;font-size:700px;color:#fff;background:var(--ink);border-radius:400px;padding:0 260px;line-height:1.25}
 .sec-label span{display:block;font-size:460px;color:var(--ink);margin-top:30px}
-#paths{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#paths{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 /* generic */
 .kick{position:absolute;top:58px;right:80px;font-size:28px;color:var(--teal);font-weight:700;letter-spacing:0}
 .ttl{position:absolute;top:100px;right:80px;left:80px;font-size:66px;font-weight:700;line-height:1.25}
@@ -246,3 +244,5 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .closing .t4{position:absolute;bottom:90px;right:0;left:0;text-align:center;font-size:30px;color:#d6f3e7}
 .spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff3c4;animation:tw 3s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:.9;transform:scale(1.4)}}
+
+.st.mini>*{visibility:hidden}

@@ -1,5 +1,5 @@
 (() => {
-const W = 1600, H = 900, GX = 240, GY = 240;
+const W = 1600, H = 900, GX = 240, GY = 240; const ITEMS = [];
 const vp = document.getElementById('vp'), world = document.getElementById('world');
 const S = SCENES; let last = 0;
 S.forEach(s => { if (s.sec === undefined) s.sec = last; last = s.sec; });
@@ -30,32 +30,34 @@ secs.forEach(k => {
     maxX = Math.max(maxX, s.x + W); maxY = Math.max(maxY, s.y + H);
   });
 });
-world.style.width = maxX + 'px'; world.style.height = maxY + 'px';
+
 const WORLD = { x: -600, y: -400, w: maxX + 1200, h: maxY + 800 };
 
 // section labels + path
 const lab = {};
 secs.forEach(k => {
   const g = regions[k], el = document.createElement('div');
-  el.className = 'sec-label'; el.style.right = (maxX - g.x - g.w) + 'px'; el.style.top = (g.y - LABEL + 20) + 'px';
-  el.innerHTML = `<b>${k === 0 ? '★' : AR(k)}</b><span>${SECTIONS[k].t}</span>`;
+  el.className = 'sec-label'; el.innerHTML = `<b>${k === 0 ? '★' : AR(k)}</b><span>${SECTIONS[k].t}</span>`;
   el.style.transition = 'opacity .6s'; world.appendChild(el); lab[k] = el;
+  el._w = el.offsetWidth; el._h = el.offsetHeight; el._x = g.x + g.w - el._w; el._y = g.y - LABEL + 20;
 });
 const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-svg.id = 'paths'; svg.setAttribute('width', maxX); svg.setAttribute('height', maxY);
+svg.id = 'paths';
 let d = '';
 secs.forEach((k, i) => { const g = regions[k]; const cx = g.x + g.w / 2, cy = g.y + g.h / 2; d += (i ? ' L' : 'M') + cx + ' ' + cy; });
-svg.innerHTML = `<path d="${d}" fill="none" stroke="#e9a62b" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60 90" opacity=".35"/>`;
-world.prepend(svg);
+ svg.innerHTML = `<g id="pg"><path d="${d}" fill="none" stroke="#e9a62b" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60 90" opacity=".35"/></g>`;
+vp.prepend(svg); const pg = svg.querySelector('#pg');
 
 // stages
 S.forEach((s, i) => {
   s.i = i;
   if (s.map || s.wall) return;
   const el = document.createElement('section');
-  el.className = 'st ' + (s.cls || ''); el.style.left = s.x + 'px'; el.style.top = s.y + 'px';
+  el.className = 'st ' + (s.cls || ''); el.style.display = 'none';
   el.innerHTML = s.html; world.appendChild(el); s.el = el;
 });
+S.forEach(s => { if (s.el) ITEMS.push({ el: s.el, x: () => s.x, y: () => s.y, w: W, h: H, on: () => true }); });
+secs.forEach(k => { const el = lab[k]; ITEMS.push({ el, x: () => el._x, y: () => el._y, w: el._w, h: el._h, on: () => S[si] && S[si].map }); });
 // map & wall rects
 const R = (x, y, w, h) => ({ x, y, w, h });
 const stageRect = s => R(s.x, s.y, W, H);
@@ -65,18 +67,42 @@ S.forEach(s => {
 const sub = (s, x, y, w, h) => R(s.x + x, s.y + y, w, h);
 
 // ---------- camera
-let cam = { s: 1, tx: 0, ty: 0 };
+let cam = { s: .05, tx: 0, ty: 0 };
 function fit(r) {
   const vw = innerWidth, top = 52, bot = 64, vh = innerHeight - top - bot;
   const s = Math.min(vw / r.w, vh / r.h);
   return { s, tx: (vw - r.w * s) / 2 - r.x * s, ty: top + (vh - r.h * s) / 2 - r.y * s };
 }
-function apply(c, mode) {
-  world.classList.remove('out', 'fast'); if (mode) world.classList.add(mode);
-  world.style.transform = `translate(${c.tx}px,${c.ty}px) scale(${c.s})`;
-  const g = 36 * c.s * Math.max(1, Math.round(.6 / c.s / 36 * 30)); vp.style.backgroundImage = c.s < .2 ? 'none' : ''; vp.style.backgroundSize = `${g}px ${g}px`; vp.style.backgroundPosition = `${c.tx}px ${c.ty}px`;
-  cam = c;
+
+function draw(c) {
+  const vw = innerWidth, vh = innerHeight, m = 60;
+  for (const it of ITEMS) {
+    const x = it.x() * c.s + c.tx, y = it.y() * c.s + c.ty, w = it.w * c.s, h = it.h * c.s;
+    const vis = it.on() && x < vw + m && y < vh + m && x + w > -m && y + h > -m && w > 3;
+    if (vis) { if (it.el.style.display === 'none') it.el.style.display = ''; const mini = c.s < .07; if (it.mini !== mini) { it.mini = mini; it.el.classList.toggle('mini', mini); } it.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${c.s.toFixed(5)})`; }
+    else if (it.el.style.display !== 'none') it.el.style.display = 'none';
+  }
+  pg.setAttribute('transform', `matrix(${c.s} 0 0 ${c.s} ${c.tx} ${c.ty})`);
+  const g = 36 * c.s; vp.style.backgroundImage = c.s < .2 ? 'none' : ''; vp.style.backgroundSize = `${g}px ${g}px`; vp.style.backgroundPosition = `${c.tx}px ${c.ty}px`;
+}
+let raf = 0, queue = null;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function tween(to, ms, done) {
+  cancelAnimationFrame(raf);
+  const vw = innerWidth / 2, vh = innerHeight / 2;
+  const a = { s: cam.s, cx: (vw - cam.tx) / cam.s, cy: (vh - cam.ty) / cam.s }, b = { s: to.s, cx: (vw - to.tx) / to.s, cy: (vh - to.ty) / to.s };
+  const t0 = performance.now();
+  const f = t => {
+    const p = Math.min(1, (t - t0) / ms), e = ease(p);
+    const s = Math.exp(Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * e), cx = a.cx + (b.cx - a.cx) * e, cy = a.cy + (b.cy - a.cy) * e;
+    cam = { s, tx: vw - cx * s, ty: vh - cy * s }; draw(cam);
+    if (p < 1) raf = requestAnimationFrame(f); else { cam = to; draw(cam); done && done(); }
+  };
+  if (ms <= 0) { cam = to; draw(cam); done && done(); } else raf = requestAnimationFrame(f);
+}
+function apply(c, mode, done) {
   const showLab = S[si] && S[si].map; secs.forEach(k => lab[k].style.visibility = showLab ? 'visible' : 'hidden');
+  tween(c, mode === 'now' ? 0 : mode === 'fast' ? 750 : mode === 'out' ? 800 : mode === 'slow' ? 2200 : 1000, done);
 }
 const union = (a, b) => { const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); return R(x, y, Math.max(a.x + a.w, b.x + b.w) - x, Math.max(a.y + a.h, b.y + b.h) - y); };
 const pad = (r, p) => R(r.x - p * r.w, r.y - p * r.h, r.w * (1 + 2 * p), r.h * (1 + 2 * p));
@@ -210,7 +236,7 @@ function render(i, step, dir) {
     if (prev.el) { prev.el.classList.remove('act'); prev.el.querySelectorAll('video').forEach(v => v.pause()); if (prev.stopTimer) prev.stopTimer(); }
     timers.forEach(f => f()); timers.clear();
   }
-  const enter = prev !== s || dir === 'init';
+  const enter = prev !== s || dir === 'init' || dir === 'init0';
   si = i; st = step;
   if (s.el) {
     s.el.classList.add('act');
@@ -227,15 +253,14 @@ function render(i, step, dir) {
   secs.forEach(k => lab[k].style.opacity = s.map ? (step === 0 || k <= step ? 1 : .25) : 1);
   // camera
   const target = fit(camRect(s, step));
-  if (enter && dir !== 'init' && prev) {
+  if (enter && dir !== 'init' && dir !== 'init0' && prev) {
     const a = camRect(prev, 0), b = camRect(s, step);
     const far = prev.sec !== s.sec || prev.map || s.map || prev.wall || s.wall;
     if (far && !(prev.map || s.map || prev.wall || s.wall)) {
       const mid = fit(pad(union(a, b), .08));
-      apply(mid, 'out'); clearTimeout(render._t);
-      render._t = setTimeout(() => apply(target), 820);
+      apply(mid, 'out', () => apply(target));
     } else apply(target, far ? '' : 'fast');
-  } else apply(target, dir === 'init' ? 'fast' : 'fast');
+  } else apply(target, dir === 'init0' ? 'slow' : dir === 'init' ? 'now' : 'fast');
   // ui
   document.querySelectorAll('#dots i').forEach((d, k) => { d.classList.toggle('on', k === s.sec); d.classList.toggle('done', k < s.sec); });
   document.getElementById('prev').style.visibility = (i === 0 && step === 0) ? 'hidden' : 'visible';
@@ -256,14 +281,11 @@ vp.addEventListener('touchend', e => { if (!tx0) return; const dx = e.changedTou
 const fsb = document.getElementById('fs');
 fsb.onclick = () => { const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d); };
 if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) fsb.style.display = 'none';
-addEventListener('resize', () => apply(fit(camRect(S[si], st)), 'fast'));
+addEventListener('resize', () => apply(fit(camRect(S[si], st)), 'now'));
 let start = [0, 0]; try { const p = (sessionStorage.getItem('ws_pos') || '').split(',').map(Number); if (p.length === 2 && S[p[0]]) start = p; } catch (e) {}
 const q = new URLSearchParams(location.search); if (q.has('s')) start = [Math.min(S.length - 1, +q.get('s')), +(q.get('t') || 0)];
-render(start[0], start[1], 'init');
-if (start[0] === 0 && start[1] === 0 && !q.has('s')) {
-  const t = fit(stageRect(S[0]));
-  world.style.transition = 'none'; apply(fit(WORLD)); void world.offsetWidth; world.style.transition = '';
-  setTimeout(() => { world.style.transition = 'transform 2.2s cubic-bezier(.6,0,.2,1)'; apply(t); setTimeout(() => world.style.transition = '', 2300); }, 900);
-}
+cam = fit(WORLD); draw(cam);
+if (start[0] === 0 && start[1] === 0 && !q.has('s')) { si = 0; setTimeout(() => { render(0, 0, 'init0'); }, 700); }
+else render(start[0], start[1], 'init');
 window.__ws = { S, render, next, prev, get pos() { return [si, st]; } };
 })();
