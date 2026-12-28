@@ -112,8 +112,8 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 /* definition */
 .def{position:absolute;top:240px;right:80px;width:900px;font-size:40px;line-height:1.9;color:var(--ink2)}
 .def{background:#fbfaf6;border-radius:28px;padding:26px 34px;top:225px;width:920px;right:70px;font-size:38px}
-.def .h{--hc:#e9a62b;background-image:linear-gradient(color-mix(in srgb,var(--hc) 26%,#fff),color-mix(in srgb,var(--hc) 26%,#fff));border-radius:8px;padding:0 4px;background-repeat:no-repeat;background-size:0 100%;background-position:right;transition:background-size 1s cubic-bezier(.2,.8,.2,1),color .4s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.def .h.on{background-size:100% 100%;color:color-mix(in srgb,var(--hc) 70%,#1f3a5f);font-weight:700}
+.def .h{--hc:#e9a62b;background-image:linear-gradient(color-mix(in srgb,var(--hc) 26%,#fff),color-mix(in srgb,var(--hc) 26%,#fff));border-radius:6px;padding:0;background-repeat:no-repeat;background-size:0 100%;background-position:right;transition:background-size 1s cubic-bezier(.2,.8,.2,1),color .4s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.def .h.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--hc) 26%,#fff);background-size:100% 100%;color:color-mix(in srgb,var(--hc) 70%,#1f3a5f);font-weight:700}
 .dcard{position:absolute;left:60px;width:520px;padding:28px 32px}
 .dcard .dq{font-size:40px;font-weight:700;margin-bottom:12px}
 .dcard .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.dcard .chips span{color:#fff;font-size:26px;font-weight:700;padding:6px 16px;border-radius:20px}
@@ -377,3 +377,13 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .iqz.hit{transform:scale(1.15)}
 .iq .zp{transition:opacity .4s}
 #snd{background:#fff;color:var(--ink)}#snd.off{color:var(--mute)}
+
+.dz{width:560px;left:40px;padding:24px 28px}
+.dz .dq{font-size:38px;margin-bottom:10px}
+.dz .zbig{background:#e3f5f2;color:#13706a;border-radius:18px;padding:14px 18px;font-size:31px;font-weight:700;line-height:1.45}
+.dz .znot{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.dz .znot span{font-size:27px;font-weight:700;color:#c4523f;background:#fdeeea;border-radius:14px;padding:6px 16px;width:max-content}
+.dz .zsim{margin-top:14px;font-size:25px;line-height:1.45;color:var(--ink2);border-right:5px solid var(--gold);padding:4px 14px 4px 0;background:#fff8ec;border-radius:0 10px 10px 0}
+.dz .zchips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:22px}
+.dz .zchips b{width:100%;color:var(--mute);font-size:21px}
+.dz .zchips span{background:#1fa39a;color:#fff;font-weight:700;padding:4px 14px;border-radius:16px}
