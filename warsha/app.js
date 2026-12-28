@@ -39,7 +39,7 @@ secs.forEach(k => {
   const g = regions[k], el = document.createElement('div');
   el.className = 'sec-label'; el.innerHTML = `<b>${k === 0 ? '★' : AR(k)}</b><span>${SECTIONS[k].t}</span>`;
   el.style.transition = 'opacity .6s'; world.appendChild(el); lab[k] = el;
-  el._w = el.offsetWidth; el._h = el.offsetHeight; el._x = g.x + g.w - el._w; el._y = g.y - LABEL + 20;
+  el._w = el.offsetWidth; el._h = el.offsetHeight; el._x = g.x + g.w - el._w; el._y = g.y - LABEL + 20; el.style.display = 'none';
 });
 const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 svg.id = 'paths';
@@ -79,7 +79,7 @@ function draw(c) {
   for (const it of ITEMS) {
     const x = it.x() * c.s + c.tx, y = it.y() * c.s + c.ty, w = it.w * c.s, h = it.h * c.s;
     const vis = it.on() && x < vw + m && y < vh + m && x + w > -m && y + h > -m && w > 3;
-    if (vis) { if (it.el.style.display === 'none') it.el.style.display = ''; const mini = c.s < .07; if (it.mini !== mini) { it.mini = mini; it.el.classList.toggle('mini', mini); } it.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${c.s.toFixed(5)})`; }
+    if (vis) { if (it.el.style.display === 'none') it.el.style.display = ''; const mini = c.s < .07; if (it.mini !== mini) { it.mini = mini; it.el.classList.toggle('mini', mini); } it.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${c.s.toFixed(5)})`; }
     else if (it.el.style.display !== 'none') it.el.style.display = 'none';
   }
   pg.setAttribute('transform', `matrix(${c.s} 0 0 ${c.s} ${c.tx} ${c.ty})`);
@@ -284,7 +284,7 @@ if (!(document.documentElement.requestFullscreen || document.documentElement.web
 addEventListener('resize', () => apply(fit(camRect(S[si], st)), 'now'));
 let start = [0, 0]; try { const p = (sessionStorage.getItem('ws_pos') || '').split(',').map(Number); if (p.length === 2 && S[p[0]]) start = p; } catch (e) {}
 const q = new URLSearchParams(location.search); if (q.has('s')) start = [Math.min(S.length - 1, +q.get('s')), +(q.get('t') || 0)];
-cam = fit(WORLD); draw(cam);
+cam = fit(pad(stageRect(S[0]), 1.2)); draw(cam);
 if (start[0] === 0 && start[1] === 0 && !q.has('s')) { si = 0; setTimeout(() => { render(0, 0, 'init0'); }, 700); }
 else render(start[0], start[1], 'init');
 window.__ws = { S, render, next, prev, get pos() { return [si, st]; } };
