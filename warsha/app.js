@@ -386,17 +386,38 @@ function gzoom(s) {
   const t0 = `translate(${wx + px}px,${wy + py}px) scale(${zb.k})`;
   const r = s.el.getBoundingClientRect(), sc = r.width / 1600, vw = innerWidth, vh = innerHeight - 70;
   const vx0 = Math.max(0, -r.left / sc), vx1 = Math.min(1600, (vw - r.left) / sc), vy0 = Math.max(0, -r.top / sc), vy1 = Math.min(900, (vh - r.top) / sc);
-  const pad = 30, bw = zb.x1 - zb.x0 + 2 * pad, bh = zb.y1 - zb.y0 + 2 * pad, z = Math.min((vx1 - vx0 - 60) / bw, (vy1 - vy0 - 60) / bh, 3.4);
+  const pad = 30, bw = zb.x1 - zb.x0 + 2 * pad, bh = zb.y1 - zb.y0 + 2 * pad, z = Math.min((vx1 - vx0 - 60) / bw * 1.35, (vy1 - vy0 - 60) / bh, 3.4);
   const cx = (zb.x0 + zb.x1) / 2, cy = (zb.y0 + zb.y1) / 2;
-  const t1 = `translate(${(vx0 + vx1) / 2 - cx * z}px,${(vy0 + vy1) / 2 - cy * z}px) scale(${z})`;
+  let tx = (vx0 + vx1) / 2 - cx * z; if (bw * z > vx1 - vx0 - 60) tx = vx1 - 30 - (zb.x1 + pad) * z;
+  const t1 = `translate(${tx}px,${(vy0 + vy1) / 2 - cy * z}px) scale(${z})`;
   c.style.transform = t0; o._t0 = t0;
   requestAnimationFrame(() => requestAnimationFrame(() => { o.classList.add('on'); c.style.transform = t1; }));
   ['touchstart', 'touchend', 'mousedown'].forEach(ev => o.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
-  o.addEventListener('click', e => { e.stopPropagation(); gunzoom(s, o); });
+  // drag to move along the sentence, pinch to zoom, tap to close
+  let T = { x: tx, y: (vy0 + vy1) / 2 - cy * z, z }, pts = new Map(), moved = 0, st0 = null;
+  const apply = () => { c.style.transform = `translate(${T.x}px,${T.y}px) scale(${T.z})`; };
+  o.style.touchAction = 'none';
+  o.addEventListener('pointerdown', e => { e.stopPropagation(); o.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; c.style.transition = 'none'; st0 = { T: { ...T }, p: [...pts.values()].map(v => v.slice()) }; });
+  o.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    const P = [...pts.values()];
+    if (P.length === 1 && st0.p.length === 1) { const dx = (P[0][0] - st0.p[0][0]) / sc, dy = (P[0][1] - st0.p[0][1]) / sc; if (Math.abs(dx) + Math.abs(dy) > 6) moved = 1; T.x = st0.T.x + dx; T.y = st0.T.y + dy; }
+    else if (P.length >= 2 && st0.p.length >= 2) {
+      moved = 1; const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const f = d(P[0], P[1]) / Math.max(1, d(st0.p[0], st0.p[1])), nz = Math.max(.8, Math.min(5, st0.T.z * f));
+      const mx = ((st0.p[0][0] + st0.p[1][0]) / 2 - r.left) / sc, my = ((st0.p[0][1] + st0.p[1][1]) / 2 - r.top) / sc;
+      T.z = nz; T.x = mx - (mx - st0.T.x) * nz / st0.T.z; T.y = my - (my - st0.T.y) * nz / st0.T.z;
+    }
+    apply();
+  });
+  const up = e => { e.stopPropagation(); pts.delete(e.pointerId); if (pts.size) { st0 = { T: { ...T }, p: [...pts.values()].map(v => v.slice()) }; return; } if (!moved) gunzoom(s, o); };
+  o.addEventListener('pointerup', up); o.addEventListener('pointercancel', up);
+  o.addEventListener('wheel', e => { e.preventDefault(); const f = Math.exp(-e.deltaY / 400), nz = Math.max(.8, Math.min(5, T.z * f)), mx = (e.clientX - r.left) / sc, my = (e.clientY - r.top) / sc; c.style.transition = 'none'; T.x = mx - (mx - T.x) * nz / T.z; T.y = my - (my - T.y) * nz / T.z; T.z = nz; apply(); }, { passive: false });
+  const hint = document.createElement('div'); hint.className = 'gzh'; hint.textContent = 'اسحبي لتتنقلي على الجملة… وبإصبعين كبّري أو صغّري… ونقرة للرجوع'; o.appendChild(hint);
   $(s, '.gzb').innerHTML = '✕ رجوع';
 }
 function gunzoom(s, o) {
-  const c = o.firstChild; o.classList.remove('on'); c.style.transform = o._t0; $(s, '.gzb').innerHTML = '🔍 تكبير';
+  const c = o.firstChild; c.style.transition = 'transform .7s cubic-bezier(.6,0,.2,1)'; o.classList.remove('on'); c.style.transform = o._t0; $(s, '.gzb').innerHTML = '🔍 تكبير';
   setTimeout(() => o.remove(), 820);
 }
 function next() { const s = S[si]; if (st < s.steps) render(si, st + 1, 'f'); else if (si < S.length - 1) render(si + 1, 0, 'f'); }

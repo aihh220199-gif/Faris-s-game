@@ -412,3 +412,4 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .gzo{position:absolute;left:0;top:0;width:1600px;height:900px;z-index:50;overflow:hidden;background:rgba(255,255,255,0);transition:background .6s;cursor:zoom-out;border-radius:28px}
 .gzo.on{background:rgba(255,255,255,.97)}
 .gzo .gpg{position:absolute;transform-origin:0 0;box-shadow:0 20px 60px rgba(31,58,95,.25)}
+.gzo{cursor:grab}.gzh{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(31,58,95,.85);color:#fff;font:500 24px T,Tajawal,sans-serif;padding:10px 26px;border-radius:30px;opacity:0;transition:opacity .5s .9s;pointer-events:none;white-space:nowrap}.gzo.on .gzh{animation:gzh 4s .9s both}@keyframes gzh{0%,100%{opacity:0}12%,80%{opacity:1}}
