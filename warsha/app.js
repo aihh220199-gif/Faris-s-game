@@ -233,6 +233,11 @@ const H_ = {
     $$(s, '.clue').forEach((c, i) => { if (i < st) { const y = c.offsetTop + c.offsetHeight / 2; o += `<line x1="${110 + 520}" y1="${y}" x2="850" y2="${330 + i * 120}" stroke="#d64535" stroke-width="3"/><circle cx="850" cy="${330 + i * 120}" r="9" fill="#d64535"/><circle cx="630" cy="${y}" r="9" fill="#d64535"/>`; } });
     sv.innerHTML = o;
   },
+  lic(s, st) {
+    const q = Math.max(1, Math.ceil(st / 2)), rev = st > 0 && st % 2 === 0;
+    $$(s, '.lq').forEach(z => { const on = +z.dataset.q === q && st > 0; z.classList.toggle('on', on); z.classList.toggle('rev', on && rev); z.classList.toggle('past', +z.dataset.q < q); });
+    $$(s, '.ldots i').forEach(d => { d.classList.toggle('on', +d.dataset.d === q && st > 0); d.classList.toggle('done', +d.dataset.d < q || (+d.dataset.d === q && rev)); });
+  },
   quiz(s, st) {
     const q = Math.max(1, Math.ceil(st / 2));
     $$(s, '.qz').forEach(z => { const on = +z.dataset.q === q && st > 0; z.style.opacity = on ? 1 : 0; const rev = on && st % 2 === 0; z.querySelectorAll('.op').forEach(o => { o.classList.toggle('ok', rev && o.dataset.ok === '1'); o.classList.toggle('no', rev && o.dataset.ok !== '1'); }); });
