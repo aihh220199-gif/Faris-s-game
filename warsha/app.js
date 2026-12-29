@@ -142,6 +142,7 @@ const H_ = {
     sp.classList.toggle('hf', st >= 4);
   },
   gexam(s, st, enter) {
+    gzoomSetup(s); s._zb = null;
     const el = s.el, win = $(s, '.gwin'), pgs = $$(s, '.gpg'), K = 1.08, PH = 1445 * K + 14, WH = 720;
     el.classList.toggle('docmode', st >= 1); win.classList.toggle('on', st >= 1);
     const sx = ESTEP[Math.min(st, 2) - 1], gi = sx ? sx.g : -1, g = EST[gi], an = sx ? (sx.a || 0) : 0;
@@ -152,6 +153,7 @@ const H_ = {
     if (!g) { s._off = 0; place(0); return; }
     const pi = EPAGES.indexOf(g.p), bs = g.b, y0 = Math.min(...bs.map(b => b[1])), y1 = Math.max(...bs.map(b => b[1] + b[3]));
     pgs.forEach(p => p.style.left = '-72px');
+    s._zb = { pg: pgs[pi], k: K, x0: Math.min(...bs.map(b => b[0])), x1: Math.max(...bs.map(b => b[0] + b[2])), y0, y1 };
     const to = pi * PH + (y0 + y1) / 2 * K - WH / 2, from = s._off == null ? 0 : s._off, t0 = performance.now(), ms = Math.min(1800, 500 + Math.abs(to - from) / 5);
     const done = () => $$(s, '.ghl').forEach(h => h.classList.toggle('on', +h.dataset.g === gi));
     if (enter || Math.abs(to - from) < 2) { s._off = to; place(to); setTimeout(done, 300); return; }
@@ -159,6 +161,7 @@ const H_ = {
     s._ga = requestAnimationFrame(f);
   },
   gdoc(s, st, enter) {
+    gzoomSetup(s); s._zb = null;
     const el = s.el, win = $(s, '.gwin'), pgs = $$(s, '.gpg'), K = 1.25, PH = 855 * K + 14, WW = 960, WH = 720;
     el.classList.toggle('docmode', st >= 2); win.classList.toggle('on', st >= 2);
     const sx = GSTEP[Math.min(st, 12) - 2], gi = sx ? sx.g : -1, g = GST[gi];
@@ -172,6 +175,7 @@ const H_ = {
     $(s, '.gtag').textContent = String(g.p)[0] === 'z' ? 'الدليل التنظيمي لبرامج ذوي الإعاقة ١٤٤٨هـ' : 'دليل معلم صعوبات التعلم';
     const pi = GPAGES.indexOf(g.p), bs = g.b, x0 = Math.min(...bs.map(b => b[0])), x1 = Math.max(...bs.map(b => b[0] + b[2])), y0 = Math.min(...bs.map(b => b[1])), y1 = Math.max(...bs.map(b => b[1] + b[3]));
     const lx = g.lx || -145; pgs.forEach(p => p.style.left = lx + 'px');
+    s._zb = { pg: pgs[pi], k: K, x0, x1, y0, y1 };
     const to = pi * PH + (y0 + y1) / 2 * K - WH / 2, from = s._off == null ? 0 : s._off, t0 = performance.now(), ms = Math.min(1800, 500 + Math.abs(to - from) / 5);
     const done = () => { $$(s, '.ghl').forEach(h => h.classList.toggle('on', +h.dataset.g === gi)); if (gi === 7) setTimeout(() => cn.classList.add('on'), 700); };
     if (enter || Math.abs(to - from) < 2) { s._off = to; place(to); setTimeout(done, 300); return; }
@@ -360,6 +364,40 @@ function render(i, step, dir) {
   document.getElementById('prev').style.visibility = (i === 0 && step === 0) ? 'hidden' : 'visible';
   document.getElementById('next').textContent = (i === S.length - 1 && step === S[i].steps) ? 'النهاية' : 'التالي ◀';
   try { sessionStorage.setItem('ws_pos', i + ',' + step); } catch (e) {}
+}
+
+function gzoomSetup(s) {
+  const win = $(s, '.gwin'); let b = $(s, '.gzb');
+  const old = $(s, '.gzo'); if (old) old.remove();
+  if (!b) {
+    b = document.createElement('button'); b.className = 'gzb'; b.innerHTML = '🔍 تكبير'; win.appendChild(b);
+    ['touchstart', 'touchend', 'mousedown'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+    b.addEventListener('click', e => { e.stopPropagation(); gzoom(s); });
+  }
+}
+function gzoom(s) {
+  const zb = s._zb, win = $(s, '.gwin'); if (!zb) return;
+  const cur = $(s, '.gzo'); if (cur) { gunzoom(s, cur); return; }
+  const o = document.createElement('div'); o.className = 'gzo';
+  const c = zb.pg.cloneNode(true); c.style.display = 'block'; c.style.transition = 'transform .8s cubic-bezier(.6,0,.2,1)';
+  o.appendChild(c); s.el.appendChild(o);
+  const wx = win.offsetLeft, wy = win.offsetTop, px = parseFloat(zb.pg.style.left) || 0, py = parseFloat(zb.pg.style.top) || 0;
+  c.style.left = '0px'; c.style.top = '0px';
+  const t0 = `translate(${wx + px}px,${wy + py}px) scale(${zb.k})`;
+  const r = s.el.getBoundingClientRect(), sc = r.width / 1600, vw = innerWidth, vh = innerHeight - 70;
+  const vx0 = Math.max(0, -r.left / sc), vx1 = Math.min(1600, (vw - r.left) / sc), vy0 = Math.max(0, -r.top / sc), vy1 = Math.min(900, (vh - r.top) / sc);
+  const pad = 30, bw = zb.x1 - zb.x0 + 2 * pad, bh = zb.y1 - zb.y0 + 2 * pad, z = Math.min((vx1 - vx0 - 60) / bw, (vy1 - vy0 - 60) / bh, 3.4);
+  const cx = (zb.x0 + zb.x1) / 2, cy = (zb.y0 + zb.y1) / 2;
+  const t1 = `translate(${(vx0 + vx1) / 2 - cx * z}px,${(vy0 + vy1) / 2 - cy * z}px) scale(${z})`;
+  c.style.transform = t0; o._t0 = t0;
+  requestAnimationFrame(() => requestAnimationFrame(() => { o.classList.add('on'); c.style.transform = t1; }));
+  ['touchstart', 'touchend', 'mousedown'].forEach(ev => o.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+  o.addEventListener('click', e => { e.stopPropagation(); gunzoom(s, o); });
+  $(s, '.gzb').innerHTML = '✕ رجوع';
+}
+function gunzoom(s, o) {
+  const c = o.firstChild; o.classList.remove('on'); c.style.transform = o._t0; $(s, '.gzb').innerHTML = '🔍 تكبير';
+  setTimeout(() => o.remove(), 820);
 }
 function next() { const s = S[si]; if (st < s.steps) render(si, st + 1, 'f'); else if (si < S.length - 1) render(si + 1, 0, 'f'); }
 function prev() { if (st > 0) render(si, st - 1, 'b'); else if (si > 0) render(si - 1, S[si - 1].steps, 'b'); }
