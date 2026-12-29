@@ -493,5 +493,5 @@ function wake() { nav.classList.remove('hid'); hud.classList.remove('hid'); clea
 ['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
 let lastT = 0; document.addEventListener('touchend', e => { const t = Date.now(); if (t - lastT < 350) e.preventDefault(); lastT = t; }, { passive: false });
 if (navigator.standalone || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches) document.getElementById('fs').style.display = 'none';
-window.__ws = { S, render, next, prev, get pos() { return [si, st]; } };
+window.__ws = { S, render, next, prev, get pos() { return [si, st]; }, get cam() { return cam; } };
 })();
