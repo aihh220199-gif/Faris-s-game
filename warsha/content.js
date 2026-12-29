@@ -83,9 +83,9 @@ const DEFC = [
   ['ليس بسبب إعاقة', 'سمعها وبصرها وقدرتها العقلية سليمة… فلا توجد إعاقة أخرى تفسّر هذا الضعف.', '#8a6bc9', null, 'إن وُجدت إعاقة… فهي السبب، ولا نقول صعوبات تعلم'],
   ['ولا بسبب ظرف', 'لم يأتِ الضعف من غياب كثير، أو تغيير مدرسة، أو ظرف أسري.', '#ec6a58', null, 'إن كان السبب ظرفاً… فهو تأخر دراسي يزول بزواله']
 ];
-const GPAGES = [22, 23, 24, 25, 54, 55, 56, 57, 148, 149, 150, 58, 59, 60, 61, 147];
-const GST = [{"p": 25, "b": [[326, 450, 483, 36]], "c": ""}, {"p": 57, "b": [[404, 233, 438, 36]], "c": ""}, {"p": 148, "b": [[645, 131, 232, 24], [410, 611, 467, 24]], "c": ""}, {"p": 149, "b": [[538, 131, 357, 24], [430, 541, 465, 24]], "c": "", "lx": -158}, {"p": 150, "b": [[612, 129, 265, 24], [470, 513, 408, 26]], "c": ""}, {"p": 61, "b": [[114, 586, 728, 36]], "c": ""}, {"p": 61, "b": [[331, 586, 125, 36], [436, 209, 409, 34]], "c": "o"}, {"p": 147, "b": [[176, 234, 706, 71], [176, 421, 706, 60]], "c": "o"}];
-const GCONN = () => { const a = GST[6].b[0], b = GST[6].b[1], x1 = a[0] + a[2] / 2, y1 = a[1], x2 = b[0] + b[2] * .55, y2 = b[1] + b[3], mx = (x1 + x2) / 2 + 90, my = (y1 + y2) / 2; return `<svg class="gconn" viewBox="0 0 1000 855" style="position:absolute;left:0;top:0;width:1000px;height:855px;overflow:visible"><defs><marker id="gar" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#e07b1a"/></marker></defs><path d="M${x1} ${y1 - 4} C ${x1 + 40} ${y1 - 200}, ${x2 + 60} ${y2 + 200}, ${x2} ${y2 + 8}" fill="none" stroke="#e07b1a" stroke-width="6" stroke-linecap="round" marker-end="url(#gar)" pathLength="1"/><g class="gcl"><rect x="${mx - 115}" y="${my - 28}" width="230" height="56" rx="28" fill="#e07b1a"/><text x="${mx}" y="${my + 9}" text-anchor="middle" font-size="27" font-weight="700" fill="#fff" font-family="T,Tajawal">هذا هو التقرير</text></g></svg>`; };
+const GPAGES = [22, 23, 24, 25, 54, 55, 56, 57, 148, 149, 150, 'z144', 58, 59, 60, 61, 147];
+const GST = [{"p": 25, "b": [[326, 450, 483, 36]], "c": ""}, {"p": 57, "b": [[404, 233, 438, 36]], "c": ""}, {"p": 148, "b": [[645, 131, 232, 24], [410, 611, 467, 24]], "c": ""}, {"p": 149, "b": [[538, 131, 357, 24], [430, 541, 465, 24]], "c": "", "lx": -158}, {"p": 150, "b": [[612, 129, 265, 24], [470, 513, 408, 26]], "c": ""}, {"p": "z144", "b": [[505, 62, 372, 30], [417, 96, 443, 30], [488, 463, 418, 32]], "c": "", "lx": -200}, {"p": 61, "b": [[114, 586, 728, 36]], "c": ""}, {"p": 61, "b": [[331, 586, 125, 36], [436, 209, 409, 34]], "c": "o"}, {"p": 147, "b": [[176, 234, 706, 71], [176, 421, 706, 60]], "c": "o"}];
+const GCONN = () => { const a = GST[7].b[0], b = GST[7].b[1], x1 = a[0] + a[2] / 2, y1 = a[1], x2 = b[0] + b[2] * .55, y2 = b[1] + b[3], mx = (x1 + x2) / 2 + 90, my = (y1 + y2) / 2; return `<svg class="gconn" viewBox="0 0 1000 855" style="position:absolute;left:0;top:0;width:1000px;height:855px;overflow:visible"><defs><marker id="gar" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#e07b1a"/></marker></defs><path d="M${x1} ${y1 - 4} C ${x1 + 40} ${y1 - 200}, ${x2 + 60} ${y2 + 200}, ${x2} ${y2 + 8}" fill="none" stroke="#e07b1a" stroke-width="6" stroke-linecap="round" marker-end="url(#gar)" pathLength="1"/><g class="gcl"><rect x="${mx - 115}" y="${my - 28}" width="230" height="56" rx="28" fill="#e07b1a"/><text x="${mx}" y="${my + 9}" text-anchor="middle" font-size="27" font-weight="700" fill="#fff" font-family="T,Tajawal">هذا هو التقرير</text></g></svg>`; };
 const GSAY = [['٢٥', 'من مهام معلمة صعوبات التعلم: <b>إجراء التقييم والتشخيص التربوي</b>… داخل المدرسة', '#1fa39a'],
   ['٥٧', 'وبعد التقييم: <b>الإحالة لمركز الخدمات المساندة</b>… متى تكون؟', '#e9a62b'],
   ['٥٧', 'انتبهي للعبارة: <b>«إن تطلّب الأمر ذلك»</b>… يعني ليست خطوة لكل طالبة، بل عند الحاجة فقط… وليست شرطاً', '#d64535'],
@@ -93,10 +93,11 @@ const GSAY = [['٢٥', 'من مهام معلمة صعوبات التعلم: <b>�
   ['١٤٨', '<b>نموذج (٤): تقرير فني عن حالة الطالبة</b><br>يكتبه فريق العمل، ويوصي فيه <b>بتحويلها للقياس والتشخيص</b>', '#8a6bc9'],
   ['١٤٩', '<b>نموذج (٥): موافقة ولي الأمر</b><br>على التحويل للقياس والتشخيص… فلا تحويل دون موافقتها', '#8a6bc9'],
   ['١٥٠', '<b>نموذج (٦): خطاب تحويل</b> من قائدة المدرسة: <b>«نأمل منكم إجراء عمليات القياس والتشخيص»</b><br>إذن المركز يجري القياس والتشخيص… عند الحاجة فقط', '#8a6bc9'],
+  ['١٤٤ من الدليل التنظيمي للتربية الخاصة', 'ومن أهداف مراكز الخدمات المساندة: <b>«الاكتشاف والتشخيص…»</b> للخدمات <b>«التي يتعذر تقديمها من خلال مدارس التعليم العام»</b>… ومن خدماتها: <b>التشخيص</b>', '#d64535'],
   ['٦١', 'والقرار: <b>يوصي فريق العمل</b> بحاجتها للخدمة «وفق تقرير التشخيص»… فأيّ تقرير يقصد؟', '#ec6a58'],
   ['٦١', 'الصفحة نفسها تجيب: هو <b>التقرير النهائي وفق نموذج رقم (٣) التقييم والتشخيص</b>… من نماذج الدليل نفسه', '#e07b1a'],
   ['١٤٧', 'وفي آخر نموذج (٣): يوقّعه <b>فريق العمل</b> وتعتمده <b>قائدة المدرسة</b> بالختم… فهو تشخيص من داخل المدرسة', '#8a6bc9']];
-const GSTEP = [{ g: 0 }, { g: 1 }, { g: 1, a: 1 }, { g: 1, a: 2 }, { g: 2 }, { g: 3 }, { g: 4 }, { g: 5 }, { g: 6 }, { g: 7 }];
+const GSTEP = [{ g: 0 }, { g: 1 }, { g: 1, a: 1 }, { g: 1, a: 2 }, { g: 2 }, { g: 3 }, { g: 4 }, { g: 5, a: 3 }, { g: 6 }, { g: 7 }, { g: 8 }];
 const GANN = `<svg class="gann" viewBox="0 0 1000 855" style="position:absolute;left:0;top:0;width:1000px;height:855px;overflow:visible">
   <path data-a="1" d="M548 246 C 546 224, 470 220, 420 228 C 384 234, 386 268, 424 274 C 476 282, 552 274, 548 244 C 546 232, 530 226, 512 224" fill="none" stroke="#d64535" stroke-width="4" stroke-linecap="round" pathLength="1"/>
   <path data-a="2" d="M846 278 C 848 262, 800 256, 770 260 C 748 264, 750 294, 774 297 C 806 300, 850 296, 846 276" fill="none" stroke="#d64535" stroke-width="4" stroke-linecap="round" pathLength="1"/>
@@ -113,6 +114,7 @@ const EANN = p => p === 29 ? `<svg class="gann" viewBox="0 0 1000 1445" style="p
   <path data-a="3" d="M302 428 C 302 396.8, 68.3 399.2, 74 430 C 79.7 459.2, 311.12 456.8, 298 424 C 294 408.8, 267.8 401.6, 245.0 400.4" fill="none" stroke="#d64535" stroke-width="5" stroke-linecap="round" pathLength="1"/>
   <path data-a="3" d="M942 465 C 942 435.1, 782.1 437.4, 786 467 C 789.9 494.9, 948.24 492.6, 938 461 C 934 446.6, 918.6 439.7, 903.0 438.55" fill="none" stroke="#d64535" stroke-width="5" stroke-linecap="round" pathLength="1"/>
 </svg>`;
+const ZANN = `<svg class="gann" viewBox="0 0 1000 855" style="position:absolute;left:0;top:0;width:1000px;height:855px;overflow:visible"><path data-a="3" d="M908 479 C 908 455, 860 452, 834 456 C 808 460, 806 500, 834 504 C 866 508, 912 502, 906 476 C 904 466, 892 460, 880 458" fill="none" stroke="#d64535" stroke-width="5" stroke-linecap="round" pathLength="1"/></svg>`;
 const IQX = v => 20 + (v - 50) / 100 * 660, IQY = v => 140 - 118 * Math.exp(-Math.pow((v - 100) / 15, 2) / 2);
 const IQP = () => Array.from({ length: 101 }, (_, k) => (k ? 'L' : 'M') + IQX(50 + k).toFixed(1) + ' ' + IQY(50 + k).toFixed(1)).join('');
 const IQZONES = [[50, 75, 'إعاقة فكرية', '#fbe1dc', '#c4523f'], [75, 85, 'حدّي', '#fbecd2', '#b07a12'], [85, 90, '', '#eef1f4', ''], [90, 110, 'متوسط', '#dff3f0', '#178a82'], [110, 130, 'فوق المتوسط', '#e4eefa', '#2f74b5'], [130, 150, 'مرتفع جداً', '#ece6f8', '#7255b5']];
@@ -175,12 +177,12 @@ const SCENES = [
     <div class="flips">${[['طالبة صعوبات التعلم ذكاؤها أقل من زميلاتها.', 'خطأ', 'ذكاؤها عادي أو أعلى، والفجوة في التحصيل.', C.coral], ['كل طالبات صعوبات التعلم متشابهات.', 'خطأ', 'مجموعة غير متجانسة، وخصائصها تختلف من طالبة لأخرى.', C.coral], ['يلزم تشخيصها من جهة خارج المدرسة.', 'خطأ', 'يكفي التقييم التربوي داخل المدرسة وقرار فريق العمل.', C.coral], ['معلمة الفصل أول من يكتشف الصعوبة غالباً.', 'صح', 'ملاحظتكِ وإحالتكِ هي البداية.', C.teal]].map((f, i) =>
       `<div class="flip" data-f="${i + 1}"><div class="in"><div class="f"><span class="sm c-mute">${AR(i + 1)}</span>${f[0]}</div><div class="b" style="background:${f[3]}"><b>${f[1]}</b><span>${f[2]}</span></div></div></div>`).join('')}</div>
     ${src(SRC + 'صفحة ١٢ و٢٥ و٥١ و٥٩ و٦١')}` },
-  { sec: 1, id: 'gdoc', steps: 12, html: `${kick('سؤال يتكرر كثيراً… نفتح الدليل ونرى بأنفسنا')}
+  { sec: 1, id: 'gdoc', steps: 13, html: `${kick('سؤال يتكرر كثيراً… نفتح الدليل ونرى بأنفسنا')}
     <div class="bigq">هل يلزم أن تكون طالبة صعوبات التعلم مُشخَّصة من جهة تقييم وتشخيص خارج المدرسة؟</div>
     <div class="slam" data-cls="1">لا</div>
-    <div class="gwin"><div class="gtag">دليل معلم صعوبات التعلم</div>${GPAGES.map(p => `<div class="gpg"><img src="m/g${p}.jpg" alt="">${GST.map((g, n) => g.p !== p ? '' : g.b.map(b => `<i class="ghl ${g.c}" data-g="${n}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></i>`).join('')).join('')}${p === 61 ? GCONN() : ''}${p === 57 ? GANN : ''}</div>`).join('')}</div>
+    <div class="gwin"><div class="gtag">دليل معلم صعوبات التعلم</div>${GPAGES.map(p => `<div class="gpg"><img src="m/g${p}.jpg" alt="">${GST.map((g, n) => g.p !== p ? '' : g.b.map(b => `<i class="ghl ${g.c}" data-g="${n}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></i>`).join('')).join('')}${p === 61 ? GCONN() : ''}${p === 57 ? GANN : ''}${p === 'z144' ? ZANN : ''}</div>`).join('')}</div>
     ${GSAY.map((g, i) => `<div class="gsay card" data-only="${i + 2}"><span class="pill" style="background:${g[2]};color:#fff">صفحة ${g[0]}</span><p>${g[1]}</p></div>`).join('')}
-    <div class="gend" data-s="12">إذن: يكفي التقييم والتشخيص التربوي داخل المدرسة… تجريه معلمة صعوبات التعلم ويعتمده فريق العمل</div>` },
+    <div class="gend" data-s="13">إذن: يكفي التقييم والتشخيص التربوي داخل المدرسة… تجريه معلمة صعوبات التعلم ويعتمده فريق العمل</div>` },
 
   // ===== 2 الفرق
   { sec: 2, ...intro('٢', 'صعوبة؟ بطء؟ أم تأخر؟', 'ثلاث حالات تتشابه في الدفتر… وتختلف في كل شيء آخر') },

@@ -161,7 +161,7 @@ const H_ = {
   gdoc(s, st, enter) {
     const el = s.el, win = $(s, '.gwin'), pgs = $$(s, '.gpg'), K = 1.25, PH = 855 * K + 14, WW = 960, WH = 720;
     el.classList.toggle('docmode', st >= 2); win.classList.toggle('on', st >= 2);
-    const sx = GSTEP[Math.min(st, 11) - 2], gi = sx ? sx.g : -1, g = GST[gi];
+    const sx = GSTEP[Math.min(st, 12) - 2], gi = sx ? sx.g : -1, g = GST[gi];
     $$(s, '.gann [data-a]').forEach(e => e.classList.toggle('on', !!sx && (sx.a || 0) >= +e.dataset.a));
     const place = off => pgs.forEach((p, i) => { const y = i * PH - off; p.style.top = y + 'px'; p.style.display = (y > -PH && y < WH) ? 'block' : 'none'; });
     $$(s, '.ghl').forEach(h => h.classList.toggle('on', st >= 2 && +h.dataset.g === gi));
@@ -169,10 +169,11 @@ const H_ = {
     const cn = $(s, '.gconn'); cn.classList.remove('on');
     cancelAnimationFrame(s._ga);
     if (!g) { s._off = 0; place(0); return; }
+    $(s, '.gtag').textContent = g.p === 'z144' ? 'الدليل التنظيمي للتربية الخاصة' : 'دليل معلم صعوبات التعلم';
     const pi = GPAGES.indexOf(g.p), bs = g.b, x0 = Math.min(...bs.map(b => b[0])), x1 = Math.max(...bs.map(b => b[0] + b[2])), y0 = Math.min(...bs.map(b => b[1])), y1 = Math.max(...bs.map(b => b[1] + b[3]));
     const lx = g.lx || -145; pgs.forEach(p => p.style.left = lx + 'px');
     const to = pi * PH + (y0 + y1) / 2 * K - WH / 2, from = s._off == null ? 0 : s._off, t0 = performance.now(), ms = Math.min(1800, 500 + Math.abs(to - from) / 5);
-    const done = () => { $$(s, '.ghl').forEach(h => h.classList.toggle('on', +h.dataset.g === gi)); if (gi === 6) setTimeout(() => cn.classList.add('on'), 700); };
+    const done = () => { $$(s, '.ghl').forEach(h => h.classList.toggle('on', +h.dataset.g === gi)); if (gi === 7) setTimeout(() => cn.classList.add('on'), 700); };
     if (enter || Math.abs(to - from) < 2) { s._off = to; place(to); setTimeout(done, 300); return; }
     const f = t => { const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; s._off = from + (to - from) * e; place(s._off); if (p < 1) s._ga = requestAnimationFrame(f); else done(); };
     s._ga = requestAnimationFrame(f);
