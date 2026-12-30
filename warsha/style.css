@@ -504,8 +504,6 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .cleg{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;color:#b8740f;margin-top:6px}.cleg i{width:60px;height:8px;border-radius:4px;background:#f0b44a;box-shadow:0 0 12px #f0b44a}
 
 .girl{height:520px}.girls+.ask,.girls~.ask{margin-top:40px}
-.girl .gk{border-radius:6px;padding:0 3px;transition:background-color .5s,color .5s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.girl.on .gk{background-color:rgba(255,214,70,.55);color:var(--ink)}
 .girl.on .gk:nth-of-type(1){transition-delay:.4s}.girl.on .gk:nth-of-type(2){transition-delay:.8s}.girl.on .gk:nth-of-type(3){transition-delay:1.2s}.girl.on .gk:nth-of-type(4){transition-delay:1.6s}
 .gsk{position:absolute;left:30px;right:30px;bottom:18px;width:calc(100% - 60px);height:110px}
 .gsk .sk{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
@@ -551,3 +549,17 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .built .tb .ok{width:30px;height:30px;top:-38px;font-size:16px}
 .goals{gap:12px}.gcard{padding:12px 20px}.gt{font-size:28px}.gw{font-size:21px}
 .gfin{bottom:22px;font-size:30px;padding:10px}
+
+/* highlighter + line sketches */
+.gk{background:linear-gradient(transparent 50%,rgba(255,204,64,.6) 50%,rgba(255,204,64,.6) 94%,transparent 94%) no-repeat right center/0% 100%;transition:background-size .6s ease var(--d,.4s);-webkit-box-decoration-break:clone;box-decoration-break:clone;color:inherit}
+.gk.w{background-image:linear-gradient(transparent 82%,rgba(255,255,255,.85) 82%,rgba(255,255,255,.85) 94%,transparent 94%)}
+.on .gk,.act .gk.a,.act .a .gk{background-size:100% 100%}
+.note .gk{transition-delay:var(--d)}
+.skx{position:absolute;overflow:visible}
+.skx .sk{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.on .skx .sk,.act .skx.a .sk{animation:skd .6s ease-out var(--d) forwards}
+.tlink .sk{stroke-width:3.5;transform:none!important}.tlink .sk.on{animation:skd .7s ease-out .1s forwards}
+
+.colc,.tile{position:relative}
+.tile{padding-bottom:86px}
+.gsk.g2{bottom:120px;height:90px}.on .gsk.g2 .sk{animation:skd .6s ease-out calc(var(--d) - .4s) forwards}

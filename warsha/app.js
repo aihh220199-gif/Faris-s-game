@@ -372,6 +372,7 @@ function render(i, step, dir) {
     s.el.querySelectorAll('[data-f]').forEach(e => e.classList.toggle('on', step >= +e.dataset.f));
     s.el.querySelectorAll('[data-t]').forEach(e => e.classList.toggle('on', step >= +e.dataset.t));
     s.el.querySelectorAll('[data-c]').forEach(e => e.classList.toggle('on', step >= +e.dataset.c));
+    s.el.querySelectorAll('[data-h]').forEach(e => e.classList.toggle('on', step >= +e.dataset.h));
     if (s.timer) setupTimer(s);
     if (s.id && H_[s.id]) H_[s.id](s, step, enter);
   }
