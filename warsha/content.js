@@ -331,7 +331,7 @@ const SCENES = [
     <div class="ttl" style="top:250px;font-size:84px">٨ أسئلة… هل تحلّها مجموعتكِ؟</div>
     <div class="lfan">${LQ.map((q, i) => `<i style="--r:${(i - 3.5) * 7}deg;--d:${i * .08}s;background:${LQC[i]}"><b>${AR(i + 1)}</b></i>`).join('')}</div>
     <div class="lsteps"><span>اقرئي السؤال</span><em>◂</em><span>ظلّلي الكلمات المفتاحية</span><em>◂</em><span>اختاري الإجابة</span></div>` },
-  timerScene('نحلّ في مجموعات', 'خمس دقائق… اضغطي «ابدئي» ليبدأ الشريط', 5, 'اقرئي السؤال مع مجموعتكِ ◂ ظلّلي الكلمات المفتاحية ◂ اختاري الإجابة الصحيحة'),
+  timerScene('نحلّ في مجموعات', 'دقيقتان… اضغطي «ابدئي» ليبدأ الشريط', 2, 'اقرئي السؤال مع مجموعتكِ ◂ ظلّلي الكلمات المفتاحية ◂ اختاري الإجابة الصحيحة'),
   { sec: 6, id: 'lic', steps: 16, html: `${kick('نعرض السؤال… الكلمات المفتاحية تتظلل… ثم الإجابة')}
     <div class="ldots">${LQ.map((q, i) => `<i data-d="${i + 1}"></i>`).join('')}</div>
     ${LQ.map((q, i) => `<div class="lq${q[0].length > 160 ? ' long' : ''}" data-q="${i + 1}" style="--c:${LQC[i]}"><div class="lhd"><span class="lno">السؤال ${AR(i + 1)}</span><span class="lsrc">${q[4]}</span></div>
