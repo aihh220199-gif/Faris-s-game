@@ -131,6 +131,8 @@ const IQX = v => 20 + (v - 50) / 100 * 660, IQY = v => 140 - 118 * Math.exp(-Mat
 const IQP = () => Array.from({ length: 101 }, (_, k) => (k ? 'L' : 'M') + IQX(50 + k).toFixed(1) + ' ' + IQY(50 + k).toFixed(1)).join('');
 const IQZONES = [[50, 75, 'إعاقة فكرية', '#fbe1dc', '#c4523f'], [75, 85, 'حدّي', '#fbecd2', '#b07a12'], [85, 90, '', '#eef1f4', ''], [90, 110, 'متوسط', '#dff3f0', '#178a82'], [110, 130, 'فوق المتوسط', '#e4eefa', '#2f74b5'], [130, 150, 'مرتفع جداً', '#ece6f8', '#7255b5']];
 const IQZ = (a, b) => 'M' + IQX(a) + ' 140' + Array.from({ length: b - a + 1 }, (_, k) => 'L' + IQX(a + k).toFixed(1) + ' ' + IQY(a + k).toFixed(1)).join('') + 'L' + IQX(b) + ' 140Z';
+const SV = [['يسير:<br>من هي الطالبة؟', 46, 0, 0, 4], ['صعوبات أم<br>بطء تعلم؟', 50, 0, 0, 1], ['فئة<br>برنامج يسير', 58, 0, 0, 4], ['إجراءات<br>الإحالة', 62, 0, 0, 3], ['الفرق بين<br>يسير والصعوبات', 62, 0, 0, 2], ['محكّات<br>التحديد', 73], ['التكييف<br>للإعاقة الجسدية', 81]];
+const SVG = [['التمييز بين صعوبات التعلم وبطء التعلم والتأخر الدراسي', '٨ معلمات ظنّتها «ضعفاً بسبب قلة المتابعة»', '#1fa39a'], ['الفرق بين طالبة الصعوبات وطالبة يسير', '٨ معلمات عكسن التعريف بين الفئتين', '#3d8bd4'], ['استراتيجيات داخل الفصل… قبل الإحالة', '٥ معلمات اخترن الإحالة المباشرة', '#ef7a6c'], ['برنامج يسير: لمن؟ وماذا يقدّم؟', '٧ معلمات ظنّته «خطة علاجية داخل الفصل فقط»', '#8a6bc9']];
 const RES = [[19, 'عرفن أهم محكّ لصعوبات التعلم', 'التباعد بين القدرة العقلية والتحصيل'], [16, 'فرّقن بين طالبة الصعوبات وطالبة يسير', 'الذكاء الطبيعي مقابل الذكاء الحدّي'], [16, 'عرفن الخطوة الأولى قبل الإحالة', 'استراتيجيات داخل الفصل ثم الإحالة'], [13, 'عرفن طالبة الصعوبات في موقف صفي', 'النصف فقط.. وهذا محور ورشتنا']];
 const TOTAL = 26;
 
@@ -149,23 +151,21 @@ const SCENES = [
     <h1><em>صعوبات</em> <em style="color:${C.teal}">التعلم</em></h1><i class="uline"></i><i class="ring"></i><i class="ring"></i>
     <div class="sub">نفهمها… لنُحسن دعم طالباتنا</div>
     <div class="who">تقديم: <b>أ. أبرار الحبيشي</b> · معلمة صعوبات التعلم<br>برعاية مديرة المدرسة: أ. غادة الكبيدي<br>الابتدائية التاسعة والمتوسطة الثانية عشرة · ١٤٤٨هـ</div>` },
-  { sec: 0, steps: 4, html: `${kick('لنبدأ بموقف')}${ttl('ثلاث طالبات في فصلكِ…')}
+  { sec: 0, id: 'girls', steps: 4, html: `${kick('لنبدأ بموقف')}${ttl('ثلاث طالبات في فصلكِ…')}
     <div class="girls">
-      <div class="girl card" data-s="1"><div class="ic" style="background:${C.sky}">${I.book}</div>${girl('#e5f0fb', C.sky)}<h3>الطالبة (أ)</h3><p>ذكية في النقاش وتجيب شفهياً بتميّز، لكن دفتر الإملاء مليء بالأخطاء، وقراءتها متقطعة.</p></div>
-      <div class="girl card" data-s="2"><div class="ic" style="background:${C.gold}">${I.loop}</div>${girl('#fbf1de', C.gold)}<h3>الطالبة (ب)</h3><p>تحتاج تكراراً كثيراً في كل شيء، ومستواها ضعيف ومتقارب في جميع المواد.</p></div>
-      <div class="girl card" data-s="3"><div class="ic" style="background:${C.coral}">${I.cal}</div>${girl('#fde8e4', C.coral)}<h3>الطالبة (ج)</h3><p>كانت متفوقة، ثم تراجع مستواها بعد غياب طويل وظروف أسرية مرّت بها هذا العام.</p></div>
+      <div class="girl card" data-s="1"><div class="ic" style="background:${C.sky}">${I.book}</div>${girl('#e5f0fb', C.sky)}<h3>الطالبة (أ)</h3><p><span class="gk">ذكية في النقاش</span> وتجيب <span class="gk">شفهياً بتميّز</span>، لكن <span class="gk">دفتر الإملاء مليء بالأخطاء</span>، و<span class="gk">قراءتها متقطعة</span>.</p><svg class="gsk" viewBox="0 0 300 110"><path class="sk" pathLength="1" style="--d:1.2s;stroke:#3d8bd4" d="M40 20 h80 a14 14 0 0 1 14 14 v26 a14 14 0 0 1 -14 14 h-50 l-18 16 v-16 h-12 a14 14 0 0 1 -14 -14 v-26 a14 14 0 0 1 14 -14 z"/><path class="sk" pathLength="1" style="--d:1.6s;stroke:#f0b44a" d="M80 30 a12 12 0 1 1 0.1 0 M74 54 h12 M76 60 h8"/><path class="sk" pathLength="1" style="--d:2.0s;stroke:#8a96a8" d="M175 18 h90 v80 h-90 z M190 38 h60 M190 56 h60 M190 74 h60"/><path class="sk" pathLength="1" style="--d:2.6s;stroke:#d64535" d="M200 30 l14 14 M214 30 l-14 14 M232 50 l14 14 M246 50 l-14 14 M206 68 l14 14 M220 68 l-14 14"/></svg></div>
+      <div class="girl card" data-s="2"><div class="ic" style="background:${C.gold}">${I.loop}</div>${girl('#fbf1de', C.gold)}<h3>الطالبة (ب)</h3><p>تحتاج <span class="gk">تكراراً كثيراً في كل شيء</span>، ومستواها <span class="gk">ضعيف ومتقارب في جميع المواد</span>.</p><svg class="gsk" viewBox="0 0 300 110"><path class="sk" pathLength="1" style="--d:1.0s;stroke:#e0a21e" d="M70 55 a32 32 0 1 1 -10 -24 M60 18 l2 14 l-14 0"/><path class="sk" pathLength="1" style="--d:1.6s;stroke:#8a96a8" d="M150 96 h130"/><path class="sk" pathLength="1" style="--d:1.9s;stroke:#e0a21e" d="M165 96 v-34 h22 v34 M205 96 v-36 h22 v36 M245 96 v-33 h22 v33"/><path class="sk" pathLength="1" style="--d:2.5s;stroke:#d64535" d="M155 56 h125"/></svg></div>
+      <div class="girl card" data-s="3"><div class="ic" style="background:${C.coral}">${I.cal}</div>${girl('#fde8e4', C.coral)}<h3>الطالبة (ج)</h3><p><span class="gk">كانت متفوقة</span>، ثم <span class="gk">تراجع مستواها</span> بعد <span class="gk">غياب طويل وظروف أسرية</span> مرّت بها هذا العام.</p><svg class="gsk" viewBox="0 0 300 110"><path class="sk" pathLength="1" style="--d:1.0s;stroke:#1fa39a" d="M20 95 C 60 80, 80 30, 130 22"/><path class="sk" pathLength="1" style="--d:1.6s;stroke:#ef7a6c" d="M130 22 C 160 26, 175 70, 215 88"/><path class="sk" pathLength="1" style="--d:2.2s;stroke:#ef7a6c" d="M235 40 h46 v46 h-46 z M235 54 h46 M246 34 v12 M270 34 v12 M246 64 l22 16 M268 64 l-22 16"/></svg></div>
     </div>
     <div class="ask" data-s="4"><span class="q">هل جميعهن لديهن صعوبات تعلم؟</span><div class="sm c-mute" style="margin-top:14px">احتفظي بإجابتكِ… سنعود إليهن</div></div>` },
   { sec: 0, map: true, steps: 7, html: '' },
-  { sec: 0, id: 'results', steps: 4, html: `${kick('من إجاباتكن في الاستبيان القبلي… نطلّ على غرفة المعلمات من فوق')}${ttl('وش قالت نتائجكن؟')}
-    <div class="room"><div class="floor"></div>${[0, 1].map(t => `<div class="tbl" style="top:${t ? 395 : 115}px"></div>`).join('')}
-      ${SEATS.map((q, i) => `<div class="tch" style="left:${q[0]}px;top:${q[1]}px;transform:rotate(${q[2]}deg)"><i class="sh"></i><i class="hd"></i><b>✓</b></div>`).join('')}
-      <div class="roof"><img src="m/logo.png" alt=""><span>غرفة المعلمات</span></div></div>
-    <div class="rside">
-      <div class="avg"><svg class="g" viewBox="0 0 220 120"><path d="M20 110a90 90 0 0 1 180 0" fill="none" stroke="#e6ebf0" stroke-width="20" stroke-linecap="round"/><path class="garc" d="M20 110a90 90 0 0 1 180 0" fill="none" stroke="${C.gold}" stroke-width="20" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283" style="transition:stroke-dashoffset 1.6s .6s"/></svg><div style="margin-top:-40px;font-size:40px;font-weight:700"><span class="cnt">٠</span> <small style="font-size:22px;color:var(--mute)">من ٧</small></div><div class="sm c-mute">متوسط الدرجات</div></div>
-      <div class="rbig"><div class="n"><span class="rn">٢٦</span> <small class="rof">معلمة شاركت</small></div><div class="l rl"></div><div class="d rd"></div></div>
-      <div class="split"><i class="sy"></i><i class="sn"></i><em class="shalf"><span>النصف</span></em></div>
-      <div class="slab"><span class="ly"></span><span class="ln"></span></div>
+  { sec: 0, id: 'survey', steps: 4, html: `${kick('من إجاباتكن في الاستبيان القبلي… ٢٦ معلمة · متوسط ٤٫٣ من ٧')}${ttl('وش قالت نتائجكن؟')}
+    <div class="sv">
+      <div class="tubes">${SV.map((q, i) => `<div class="tb${q[1] < 70 ? ' weak' : ' strong'}" style="--p:${q[1]};--i:${i}">${q[1] < 70 ? `<em class="gtag" style="--gc:${SVG[q[4]-1][2]}">هدف ${AR(q[4])}</em>` : '<em class="ok">✓</em>'}<div class="tube"><i></i><span class="tv"><b data-to="${q[1]}">٠</b>٪</span></div><label>${q[0]}</label></div>`).join('')}
+        <div class="mline"><span>خط الإتقان ٧٠٪</span></div></div>
+      <div class="svnote" data-only="2">٥ محاور تحت الخط… <b>هنا كان القصور</b></div>
+      <div class="goals" data-s="3"><div class="gh">فبنينا أهداف ورشتنا منها:</div>${SVG.map((g, i) => `<div class="gcard" style="--i:${i};border-color:${g[2]}"><b style="background:${g[2]}">${AR(i + 1)}</b><div><div class="gt">${g[0]}</div><div class="gw">${g[1]}</div></div></div>`).join('')}</div>
+      <div class="gfin" data-s="4">أهدافنا… بنيناها من إجاباتكن</div>
     </div>` },
   { sec: 0, id: 'jitter', steps: 3, html: `${kick('الهدف: أن تعيشي جهد الطالبة وتوترها')}${ttl('تجربة: اقرئي بصوت مرتفع… بسرعة!')}
     <div class="jt">${JIT.map(w => `<span class="w" data-v="${w.join('|')}">${w[1] || w[0]}</span>`).join(' ')}</div>

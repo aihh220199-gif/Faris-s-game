@@ -116,6 +116,12 @@ function countTo(el, to, dec = 0, ms = 1100) {
   requestAnimationFrame(f);
 }
 const H_ = {
+  survey(s, st) {
+    s.el.classList.toggle('fill', st >= 1); s.el.classList.toggle('mark', st >= 2); s.el.classList.toggle('built', st >= 3);
+    if (st >= 1 && !s._fl) { s._fl = 1; const AN = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+      s.el.querySelectorAll('.tv b').forEach(e => { const to = +e.dataset.to, t0 = performance.now() + 200; const f = t => { const p = Math.min(1, Math.max(0, (t - t0) / 1400)); e.textContent = AN(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }); }
+    if (st < 1) { s._fl = 0; s.el.querySelectorAll('.tv b').forEach(e => e.textContent = '٠'); }
+  },
   causes(s, st) {
     const tab = st >= 6 ? 0 : st <= 0 ? 0 : st <= 3 ? 1 : st === 4 ? 2 : 3;
     $$(s, '.ctabs span').forEach(t => t.classList.toggle('on', st >= 6 || +t.dataset.t === tab));
