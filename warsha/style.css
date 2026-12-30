@@ -500,3 +500,5 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .cnum{display:flex;align-items:center;justify-content:center;gap:4px}
 .cx4{top:-80px;right:-40px;width:100px;height:100px;font-size:40px}
 .cbars{margin-top:60px}
+.cx4{line-height:1;flex-direction:column;display:flex;align-items:center;justify-content:center}.cx4 small{font-size:22px}.ckohl text{font:700 30px T,Tajawal,sans-serif}
+.cleg{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;color:#b8740f;margin-top:6px}.cleg i{width:60px;height:8px;border-radius:4px;background:#f0b44a;box-shadow:0 0 12px #f0b44a}
