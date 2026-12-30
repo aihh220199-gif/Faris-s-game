@@ -49,7 +49,7 @@ function clipScene(c, i, total, idx) {
   if (portrait) { const vh = 780, vw = Math.round(vh * w / h); vb = `left:${Math.round(380 - vw / 2) + 40}px;top:60px;width:${vw}px;height:${vh}px`; panel = 'right:90px;width:760px'; }
   else { const vw = 900, vh = Math.round(vw * h / w); vb = `left:70px;top:${Math.round((900 - vh) / 2)}px;width:${vw}px;height:${vh}px`; panel = 'right:80px;width:520px'; }
   return { cls: 'clip', steps: 1, clip: id, html:
-    `<div class="vbox" style="${vb}"><video src="m/${id}.mp4?v=2" poster="m/${id}.jpg" preload="none" playsinline webkit-playsinline controls></video><div class="play"><i>${I.play}</i></div></div>
+    `<div class="vbox" style="${vb}"><video src="m/${id}.mp4?v=3" poster="m/${id}.jpg" preload="none" playsinline webkit-playsinline controls></video><div class="play"><i>${I.play}</i></div></div>
      <div class="panel" style="${panel}"><div class="k2" style="color:${col}">من فصولنا: ${gname} (${AR(idx)} من ${AR(total)})</div><h2>${title}</h2><p>${desc}</p>
      <div class="gd" data-s="1" style="border-color:${col}"><span>في الدليل</span><b><span class="gk" style="--d:.7s">${guide}</span></b></div></div>
      <div class="perm" style="${portrait ? 'right:90px' : 'right:80px'}">مقاطع حقيقية من غرفة المصادر بإذن أولياء الأمور.. والخصائص من دليل معلم صعوبات التعلم، صفحة ٤٣ إلى ٤٩</div>` };
@@ -274,7 +274,7 @@ const SCENES = [
     <div class="note" data-s="4" style="top:760px;background:${C.ink};color:#fff;text-align:center;font-weight:700;padding:18px 30px">فهم الذاكرة العاملة… يغيّر نظرتكِ للطالبة، ويغيّر طريقتكِ معها</div>
     ${src(SRC + 'صفحة ٤٧؛ بنغ وفوكس (٢٠١٦)؛ غاذركول وألواي (٢٠٠٧)')}` },
   { sec: 4, cls: 'clip', steps: 0, html: `${kick('اضغطي على الفيديو لتشغيله')}<div class="ttl" style="font-size:52px">الذاكرة العاملة في الدماغ</div>
-    <div class="vbox" style="left:280px;top:200px;width:1040px;height:585px"><video src="m/brain.mp4?v=2" poster="m/brain.jpg" preload="none" playsinline webkit-playsinline controls></video><div class="play"><i>${I.play}</i></div></div>
+    <div class="vbox" style="left:280px;top:200px;width:1040px;height:585px"><video src="m/brain.mp4?v=3" poster="m/brain.jpg" preload="none" playsinline webkit-playsinline controls></video><div class="play"><i>${I.play}</i></div></div>
     ${src('المصدر: Baddeley & Hitch (1974)؛ Baddeley (2000)؛ Cowan (2001)؛ Azevedo et al. (2009)؛ Peng & Fuchs (2016)')}` },
   { sec: 4, id: 'digits', steps: 3, html: `${kick('شاركينا')}${ttl('تجربة سريعة… احفظي هذه الأرقام')}
     <div class="digits">${[7, 2, 9, 4, 1, 6].map(d => `<i>${AR(d)}</i>`).join('')}</div>
@@ -282,7 +282,7 @@ const SCENES = [
     <div class="note" data-s="1" style="top:600px;text-align:center;font-weight:700;font-size:44px;color:${C.ink}">الآن… رتّبيها من الأصغر إلى الأكبر<div class="sm c-mute">في ذهنكِ فقط، دون أن تكتبي!</div></div>
     <div class="note" data-s="3" style="top:600px;background:${C.ink};color:#fff;text-align:center;font-weight:700">احتفظتِ بالأرقام وعملتِ عليها في الوقت نفسه… هذه هي الذاكرة العاملة.<div class="sm" style="color:#bcd0e6;font-weight:500">وما شعرتِ به الآن… قد تعيشه الطالبة في كل حصة.</div></div>` },
   { sec: 4, cls: 'clip', steps: 0, html: `${kick('مثال توضيحي من الفصل… اضغطي على الفيديو لتشغيله')}<div class="ttl" style="font-size:52px">سبّورة لمى الصغيرة</div>
-    <div class="vbox" style="left:280px;top:200px;width:1040px;height:585px"><video src="m/lama.mp4?v=2" poster="m/lama.jpg" preload="none" playsinline webkit-playsinline controls></video><div class="play"><i>${I.play}</i></div></div>
+    <div class="vbox" style="left:280px;top:200px;width:1040px;height:585px"><video src="m/lama.mp4?v=3" poster="m/lama.jpg" preload="none" playsinline webkit-playsinline controls></video><div class="play"><i>${I.play}</i></div></div>
     ${src('المصدر: غاذركول وألواي (٢٠٠٧)؛ دليل معلم صعوبات التعلم، صفحة ٤٥ و٤٧')}` },
   { sec: 4, steps: 3, html: `${kick('أمثلة توضيحية من الصف')}${ttl('الذاكرة العاملة في حصتكِ')}
     <div class="note a" style="top:235px;background:var(--soft);font-size:31px;padding:18px 34px 18px 260px">هي: «القدرة على <span class="gk" style="--d:0.3s">الاحتفاظ</span> بالمعلومات في الذهن <span class="gk" style="--d:0.7s">ومعالجتها</span> لفترات قصيرة»… مثل <span class="gk" style="--d:1.1s">سبورة صغيرة تُمسح بسرعة</span><svg class="skx a" viewBox="0 0 200 100" style="left:30px;top:50%;margin-top:-50px;width:200px;height:100px"><path class="sk" pathLength="1" style="--d:1.4s;stroke:#1f3a5f" d="M10 10 h150 v72 h-150 z"/><path class="sk" pathLength="1" style="--d:1.8s;stroke:#1fa39a" d="M28 30 h60 M28 50 h90 M28 66 h40"/><path class="sk" pathLength="1" style="--d:2.4s;stroke:#d64535" d="M100 22 q14 20 0 40 q14 20 0 26"/><path class="sk" pathLength="1" style="--d:2.6s;stroke:#e0a21e" d="M150 70 h34 v20 h-34 z"/></svg></div>
@@ -343,7 +343,7 @@ const SCENES = [
   { sec: 7, id: 'quiz', steps: 10, html: `${kick('أسرع مجموعة ترفع يدها بالإجابة الصحيحة')}${ttl('تحدي الدقيقتين')}
     ${QUIZ.map((q, i) => `<div class="qz" data-q="${i + 1}" style="opacity:0;transition:opacity .4s"><div class="qn">السؤال ${AR(i + 1)} من ${AR(QUIZ.length)}</div><div class="qq">${q[0]}</div><div class="ops"><div class="op" data-ok="${q[3] === 0 ? 1 : 0}">${q[1]}</div><div class="op" data-ok="${q[3] === 1 ? 1 : 0}">${q[2]}</div></div></div>`).join('')}` },
   { sec: 7, cls: 'clip', steps: 0, html: `${kick('اضغطي على الفيديو لتشغيله')}<div class="ttl" style="font-size:52px">ملخص الورشة… مع وقفات للتفكير</div>
-    <div class="vbox" style="left:280px;top:200px;width:1040px;height:585px"><video src="m/summary.mp4?v=2" poster="m/summary.jpg" preload="none" playsinline webkit-playsinline controls></video><div class="play"><i>${I.play}</i></div></div>` },
+    <div class="vbox" style="left:280px;top:200px;width:1040px;height:585px"><video src="m/summary.mp4?v=3" poster="m/summary.jpg" preload="none" playsinline webkit-playsinline controls></video><div class="play"><i>${I.play}</i></div></div>` },
   { sec: 7, cls: 'intro', steps: 0, html: `<div class="num" style="font-size:520px">؟</div><div class="t">أسئلتكن… ومشاركاتكن</div><div class="ln"></div><div class="s">كل سؤال اليوم… خطوة لطالبة في فصلكِ غداً</div>` },
   { sec: 7, steps: 0, html: `${kick('قياس أثر الورشة')}${ttl('رأيكِ يهمّنا')}
     <div class="card" style="position:absolute;top:260px;right:80px;width:760px;padding:44px 50px"><div class="pill" style="background:${C.teal};color:#fff;font-size:30px;margin-bottom:24px">الاستبيان البعدي</div><p class="mid">نأمل مسح الرمز والإجابة عن الأسئلة نفسها.. لنقيس أثر الورشة معاً.</p><p class="sm c-mute" style="margin-top:12px">لا نطلب الاسم… ودقيقتان تكفيان.</p></div>
