@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>نتائج رضا أولياء الأمور</title><meta property="og:title" content="نتائج رضا أولياء الأمور"><meta property="og:description" content="نتائج الاستبيان"><link rel="stylesheet" href="../style.css?v=1">
+<style>.top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.top b{display:block;font-size:32px;line-height:1.3;color:#1f7a6f}.top span{font-size:15px}
+.b{margin:12px 0}.b p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px}.b p span:last-child{white-space:nowrap}.t{background:#e3f0ed;border-radius:9px;height:15px;overflow:hidden}.t i{display:block;height:100%;background:#1f7a6f}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#copy{width:100%;margin-top:14px}</style>
+</head><body><main>
+<div class="org"><div>الإدارة العامة للتعليم بمحافظة الطائف<br>ابتدائية السيل الصغير</div><img src="../logo.png" alt="وزارة التعليم"></div>
+<header class="head"><h1>نتائج رضا أولياء الأمور</h1><p>برنامج صعوبات التعلم</p><p>المعلمة شيماء عوض الجعيد</p></header>
+<div class="tabs"><button data-r="1" aria-pressed="true">التطبيق الأول</button><button data-r="2" aria-pressed="false">التطبيق الثاني</button></div>
+<div id="out"></div><button id="copy" hidden>نسخ ملخص النتائج</button><button class="main" id="again">تحديث النتائج</button></main>
+<script src="../common.js?v=1"></script><script>
+const out = document.getElementById('out'), again = document.getElementById('again'), copy = document.getElementById('copy'), tabs = [...document.querySelectorAll('[data-r]')];
+const sum = a => a.reduce((x, y) => x + y, 0), avg = a => sum(a) ? sum(a.map((c, i) => c * (i + 1))) / sum(a) : 0, f = x => ar(+x.toFixed(1)), pc = (a, b) => b ? Math.round(a / b * 100) : 0;
+const bar = (n, v, w) => `<div class="b"><p><span>${n}</span><span>${v}</span></p><div class="t"><i style="width:${w}%"></i></div></div>`;
+let R = 1, text = '';
+async function load() {
+  again.disabled = true; tabs.forEach(b => b.disabled = true); again.textContent = 'جاري التحديث...'; copy.hidden = true;
+  out.innerHTML = '<section class="card">جاري تحميل النتائج...</section>';
+  try {
+    const total = await call('get', 'total', R), name = R === 1 ? 'التطبيق الأول' : 'التطبيق الثاني';
+    if (!total) out.innerHTML = '<section class="card"><h2>لا توجد إجابات بعد</h2>عند وصول أول إجابة تظهر النتائج هنا.</section>';
+    else {
+      const N = QS.length + 1, keys = Array.from({ length: N }, (_, i) => [2, 3, 4, 5].map(v => `q${i + 1}_${v}`)).flat(), V = {};
+      for (let i = 0; i < keys.length; i += 7) await Promise.all(keys.slice(i, i + 7).map(async k => V[k] = await call('get', k, R)));
+      // نقرأ الخيارات من ٢ إلى ٥، ونحسب الخيار ١ من العدد الكلي
+      const C = Array.from({ length: N }, (_, i) => { const c = [2, 3, 4, 5].map(v => V[`q${i + 1}_${v}`]); return [Math.max(0, total - sum(c)), ...c]; });
+      const imp = C.pop(), m = C.map(avg), all = sum(m) / m.length, sat = pc(sum(C.map(c => c[3] + c[4])), sum(C.map(sum)));
+      out.innerHTML = `<section class="card top"><div><b>${ar(total)}</b><span>عدد الإجابات</span></div><div><b>${ar(sat)}٪</b><span>نسبة الرضا</span></div><div><b>${f(all)}</b><span>المتوسط من ٥</span></div></section>
+<section class="card"><h2>متوسط الرضا عن كل جانب</h2>${QS.map((q, i) => bar(q, f(m[i]) + ' من ٥', m[i] * 20)).join('')}</section>
+<section class="card"><h2>أكثر شيء تود الأمهات تطويره</h2>${IMP.map((q, i) => bar(q, ar(imp[i]), pc(imp[i], total))).join('')}</section>
+<p class="muted">نسبة الرضا: إجابات «راضية» و«راضية جدًا» من كل الإجابات.</p>`;
+      text = [`نتائج رضا أولياء الأمور عن برنامج صعوبات التعلم (${name})`, `عدد الإجابات: ${ar(total)}`, `نسبة الرضا: ${ar(sat)}٪`, `المتوسط العام: ${f(all)} من ٥`, '', ...QS.map((q, i) => `${q}: ${f(m[i])} من ٥`), '', 'ما تود الأمهات تطويره:', ...IMP.map((q, i) => `${q}: ${ar(imp[i])}`)].join('\n');
+      copy.hidden = false; copy.textContent = 'نسخ ملخص النتائج';
+    }
+  } catch (e) { out.innerHTML = '<section class="card"><h2>تعذر تحميل النتائج</h2>النتائج محفوظة. نأمل التأكد من الإنترنت ثم الضغط على تحديث.</section>'; }
+  for (let n = 10; n; n--) { again.textContent = `التحديث متاح بعد ${ar(n)}`; await wait(1000); }
+  again.disabled = false; tabs.forEach(b => b.disabled = false); again.textContent = 'تحديث النتائج';
+}
+tabs.forEach(b => b.onclick = () => { R = +b.dataset.r; tabs.forEach(x => x.setAttribute('aria-pressed', x === b)); load(); });
+copy.onclick = async () => { try { await navigator.clipboard.writeText(text); copy.textContent = 'تم النسخ'; } catch (e) { copy.textContent = 'تعذر النسخ'; } };
+again.onclick = load; load();
+</script></body></html>
