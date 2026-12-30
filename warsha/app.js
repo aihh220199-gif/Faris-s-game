@@ -116,6 +116,22 @@ function countTo(el, to, dec = 0, ms = 1100) {
   requestAnimationFrame(f);
 }
 const H_ = {
+  causes(s, st) {
+    const tab = st >= 6 ? 0 : st <= 0 ? 0 : st <= 3 ? 1 : st === 4 ? 2 : 3;
+    $$(s, '.ctabs span').forEach(t => t.classList.toggle('on', st >= 6 || +t.dataset.t === tab));
+    s.el.classList.toggle('loci', st === 3);
+    const card = $$(s, '.cev').find(c => +c.dataset.only === st);
+    if (card && s._cnt !== st) {
+      s._cnt = st;
+      const AN = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+      card.querySelectorAll('[data-to]').forEach(e => {
+        const to = +e.dataset.to, sep = e.dataset.sep, t0 = performance.now() + 350, ms = to > 1000 ? 1800 : 1200;
+        const f = t => { const p = Math.max(0, Math.min(1, (t - t0) / ms)), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          e.textContent = AN(sep ? v.toLocaleString('en-US').replace(/,/g, '٬') : v); if (p < 1) requestAnimationFrame(f); };
+        requestAnimationFrame(f);
+      });
+    }
+  },
   results(s, st, enter) {
     const tc = $$(s, '.tch'), room = $(s, '.room');
     if (enter) {
