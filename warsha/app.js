@@ -211,7 +211,7 @@ const H_ = {
   },
 
   jitter(s, st, enter) {
-    const jt = $(s, '.jt'), ws = $$(s, '.w'); s.el.querySelector('.feel').dataset.st = st;
+    const jt = $(s, '.jt'), ws = $$(s, '.w');
     clearInterval(s._iv);
     if (st >= 2) { jt.classList.add('calm'); ws.forEach(w => w.textContent = w.dataset.v.split('|')[0]); return; }
     jt.classList.remove('calm');
