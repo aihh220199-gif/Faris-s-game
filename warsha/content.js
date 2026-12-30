@@ -224,7 +224,7 @@ const SCENES = [
   { sec: 1, id: 'gdoc', steps: 13, html: `${kick('سؤال يتكرر كثيراً… نفتح الدليل ونرى بأنفسنا')}
     <div class="bigq">هل يلزم أن تكون طالبة صعوبات التعلم مُشخَّصة من جهة تقييم وتشخيص خارج المدرسة؟</div>
     <div class="slam" data-cls="1">لا</div>
-    <div class="gwin"><div class="gtag">دليل معلم صعوبات التعلم</div>${GPAGES.map(p => `<div class="gpg"><img src="m/g${p}.jpg" alt="">${GST.map((g, n) => g.p !== p ? '' : g.b.map(b => `<i class="ghl ${g.c}" data-g="${n}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></i>`).join('')).join('')}${p === 61 ? GCONN() : ''}${p === 57 ? GANN : ''}${p === 'z27' ? ZANN : ''}</div>`).join('')}</div>
+    <div class="gwin"><div class="gtag">دليل معلم صعوبات التعلم</div>${GPAGES.map(p => `<div class="gpg"><img data-src="m/g${p}.jpg?v=2" alt="">${GST.map((g, n) => g.p !== p ? '' : g.b.map(b => `<i class="ghl ${g.c}" data-g="${n}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></i>`).join('')).join('')}${p === 61 ? GCONN() : ''}${p === 57 ? GANN : ''}${p === 'z27' ? ZANN : ''}</div>`).join('')}</div>
     ${GSAY.map((g, i) => `<div class="gsay card" data-only="${i + 2}"><span class="pill" style="background:${g[2]};color:#fff">صفحة ${g[0]}</span><p>${g[1]}</p></div>`).join('')}
     <div class="gend" data-s="13">إذن: يكفي التقييم والتشخيص التربوي داخل المدرسة… تجريه معلمة صعوبات التعلم ويعتمده فريق العمل</div>` },
 
@@ -312,7 +312,7 @@ const SCENES = [
     ${src(SRC + 'صفحة ٩٦')}` },
   { sec: 5, id: 'gexam', cls: 'gex', steps: 3, html: `${kick('من الإجراءات التنفيذية للائحة تقويم الطالب… نقرأ معاً')}
     <div class="bigq">أسئلة اختبار طالبة صعوبات التعلم… هل هي نفس أسئلة زميلاتها؟</div>
-    <div class="gwin"><div class="gtag">الإجراءات التنفيذية للائحة تقويم الطالب</div>${EPAGES.map(p => `<div class="gpg"><img src="m/e${p}.jpg" alt="">${EST.map((g, n) => g.p !== p ? '' : g.b.map(b => `<i class="ghl ${g.c}" data-g="${n}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></i>`).join('')).join('')}${EANN(p)}</div>`).join('')}</div>
+    <div class="gwin"><div class="gtag">الإجراءات التنفيذية للائحة تقويم الطالب</div>${EPAGES.map(p => `<div class="gpg"><img data-src="m/e${p}.jpg?v=2" alt="">${EST.map((g, n) => g.p !== p ? '' : g.b.map(b => `<i class="ghl ${g.c}" data-g="${n}" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></i>`).join('')).join('')}${EANN(p)}</div>`).join('')}</div>
     ${ESAY.map((g, i) => `<div class="gsay card" data-only="${i + 1}"><span class="pill" style="background:${g[2]};color:#fff">صفحة ${g[0]}</span><p>${g[1]}</p></div>`).join('')}
     <div class="gend" data-s="3">الخلاصة: أسئلتها تناسب قدراتها في كل المواد… وفي مادة غرفة المصادر تُبنى على خطتها الفردية بالتنسيق بيننا</div>` },
   { sec: 5, id: 'road1', steps: 5, html: `${kick('ملخص بأهم المعلومات من الكتاب نفسه')}${ttl('فكرة عملية: «منهجها المختصر»')}

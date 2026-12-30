@@ -56,8 +56,8 @@ S.forEach((s, i) => {
   el.className = 'st ' + (s.cls || ''); el.style.display = 'none';
   el.innerHTML = s.html; world.appendChild(el); s.el = el;
 });
-S.forEach(s => { if (s.el) ITEMS.push({ el: s.el, x: () => s.x, y: () => s.y, w: W, h: H, on: () => true }); });
-secs.forEach(k => { const el = lab[k]; ITEMS.push({ el, x: () => el._x, y: () => el._y, w: el._w, h: el._h, on: () => S[si] && S[si].map }); });
+S.forEach(s => { if (s.el) ITEMS.push({ el: s.el, x: () => s.x, y: () => s.y, w: W, h: H, on: () => !(S[si] && S[si].map), s }); });
+secs.forEach(k => { const el = lab[k]; ITEMS.push({ el, x: () => el._x, y: () => el._y, w: el._w, h: el._h, on: () => false }); });
 // map & wall rects
 const R = (x, y, w, h) => ({ x, y, w, h });
 const stageRect = s => R(s.x, s.y, W, H);
@@ -79,13 +79,13 @@ function draw(c) {
   for (const it of ITEMS) {
     const x = it.x() * c.s + c.tx, y = it.y() * c.s + c.ty, w = it.w * c.s, h = it.h * c.s;
     const vis = it.on() && x < vw + m && y < vh + m && x + w > -m && y + h > -m && w > 3;
-    if (vis) { if (it.el.style.display === 'none') it.el.style.display = ''; const mini = c.s < .07; if (it.mini !== mini) { it.mini = mini; it.el.classList.toggle('mini', mini); } it.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${c.s.toFixed(5)})`; }
+    if (vis) { if (it.el.style.display === 'none') it.el.style.display = ''; const cur = S[si], mini = c.s < .07 || !(cur && (cur.wall ? it.s && it.s.sec === cur.sec : it.s === cur || it.s === was)); if (it.mini !== mini) { it.mini = mini; it.el.classList.toggle('mini', mini); } it.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${c.s.toFixed(5)})`; }
     else if (it.el.style.display !== 'none') it.el.style.display = 'none';
   }
   pg.setAttribute('transform', `matrix(${c.s} 0 0 ${c.s} ${c.tx} ${c.ty})`);
   const g = 36 * c.s; vp.style.backgroundImage = c.s < .2 ? 'none' : ''; vp.style.backgroundSize = `${g}px ${g}px`; vp.style.backgroundPosition = `${c.tx}px ${c.ty}px`;
 }
-let raf = 0, queue = null;
+let raf = 0, queue = null, was = null;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function tween(to, ms, done) {
   cancelAnimationFrame(raf);
@@ -96,7 +96,7 @@ function tween(to, ms, done) {
     const p = Math.min(1, (t - t0) / ms), e = ease(p);
     const s = Math.exp(Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * e), cx = a.cx + (b.cx - a.cx) * e, cy = a.cy + (b.cy - a.cy) * e;
     cam = { s, tx: vw - cx * s, ty: vh - cy * s }; draw(cam);
-    if (p < 1) raf = requestAnimationFrame(f); else { cam = to; draw(cam); done && done(); }
+    if (p < 1) raf = requestAnimationFrame(f); else { cam = to; if (!done) was = null; draw(cam); done && done(); }
   };
   if (ms <= 0) { cam = to; draw(cam); done && done(); } else raf = requestAnimationFrame(f);
 }
@@ -115,6 +115,11 @@ function countTo(el, to, dec = 0, ms = 1100) {
   const f = t => { const p = Math.min(1, (t - t0) / ms), v = from + (to - from) * (1 - Math.pow(1 - p, 3)); el.textContent = AR(v.toFixed(dec)).replace('.', '٫'); if (p < 1) requestAnimationFrame(f); };
   requestAnimationFrame(f);
 }
+const BL = {};
+const loadPg = p => { const m = p.querySelector('img'), u = m.dataset.src; if (!m.getAttribute('src')) m.src = BL[u] || u; };
+const freePg = p => { const m = p.querySelector('img'); if (m.getAttribute('src')) m.removeAttribute('src'); };
+// keep the small compressed files ready, so pages open at once even on weak wifi
+setTimeout(async () => { for (const m of document.querySelectorAll('.gpg img')) { const u = m.dataset.src; if (BL[u]) continue; try { const q = await fetch(u); if (q.ok) BL[u] = URL.createObjectURL(await q.blob()); } catch (e) {} } }, 4000);
 const H_ = {
   survey(s, st) {
     s.el.classList.toggle('fill', st >= 1); s.el.classList.toggle('mark', st >= 2); s.el.classList.toggle('built', st >= 3);
@@ -164,31 +169,31 @@ const H_ = {
     sp.classList.toggle('hf', st >= 4);
   },
   gexam(s, st, enter) {
-    gzoomSetup(s); s._zb = null;
+    gzoomSetup(s); s._zb = null; s._pg = $$(s, '.gpg');
     const el = s.el, win = $(s, '.gwin'), pgs = $$(s, '.gpg'), K = 1.08, PH = 1445 * K + 14, WH = 720;
     el.classList.toggle('docmode', st >= 1); win.classList.toggle('on', st >= 1);
     const sx = ESTEP[Math.min(st, 2) - 1], gi = sx ? sx.g : -1, g = EST[gi], an = sx ? (sx.a || 0) : 0;
     $$(s, '.gann [data-a]').forEach(e => e.classList.toggle('on', +e.dataset.a === an || (an === 3 && +e.dataset.a === 2)));
-    const place = off => pgs.forEach((p, i) => { const y = i * PH - off; p.style.top = y + 'px'; p.style.display = (y > -PH && y < WH) ? 'block' : 'none'; });
+    const place = off => pgs.forEach((p, i) => { const y = i * PH - off; p.style.top = y + 'px'; const v = y > -PH && y < WH; p.style.display = v ? 'block' : 'none'; if (v && st >= 1) loadPg(p); else freePg(p); });
     $$(s, '.ghl').forEach(h => h.classList.remove('on'));
     cancelAnimationFrame(s._ga);
     if (!g) { s._off = 0; place(0); return; }
     const pi = EPAGES.indexOf(g.p), bs = g.b, y0 = Math.min(...bs.map(b => b[1])), y1 = Math.max(...bs.map(b => b[1] + b[3]));
     pgs.forEach(p => p.style.left = '-72px');
     s._zb = { pg: pgs[pi], k: K, x0: Math.min(...bs.map(b => b[0])), x1: Math.max(...bs.map(b => b[0] + b[2])), y0, y1 };
-    const to = pi * PH + (y0 + y1) / 2 * K - WH / 2, from = s._off == null ? 0 : s._off, t0 = performance.now(), ms = Math.min(1800, 500 + Math.abs(to - from) / 5);
+    const to = pi * PH + (y0 + y1) / 2 * K - WH / 2, from = Math.max(to - PH, Math.min(to + PH, s._off == null ? 0 : s._off)), t0 = performance.now(), ms = Math.min(1800, 500 + Math.abs(to - from) / 5);
     const done = () => $$(s, '.ghl').forEach(h => h.classList.toggle('on', +h.dataset.g === gi));
     if (enter || Math.abs(to - from) < 2) { s._off = to; place(to); setTimeout(done, 300); return; }
     const f = t => { const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; s._off = from + (to - from) * e; place(s._off); if (p < 1) s._ga = requestAnimationFrame(f); else done(); };
     s._ga = requestAnimationFrame(f);
   },
   gdoc(s, st, enter) {
-    gzoomSetup(s); s._zb = null;
+    gzoomSetup(s); s._zb = null; s._pg = $$(s, '.gpg');
     const el = s.el, win = $(s, '.gwin'), pgs = $$(s, '.gpg'), K = 1.25, PH = 855 * K + 14, WW = 960, WH = 720;
     el.classList.toggle('docmode', st >= 2); win.classList.toggle('on', st >= 2);
     const sx = GSTEP[Math.min(st, 12) - 2], gi = sx ? sx.g : -1, g = GST[gi];
     $$(s, '.gann [data-a]').forEach(e => e.classList.toggle('on', !!sx && (sx.a || 0) >= +e.dataset.a));
-    const place = off => pgs.forEach((p, i) => { const y = i * PH - off; p.style.top = y + 'px'; p.style.display = (y > -PH && y < WH) ? 'block' : 'none'; });
+    const place = off => pgs.forEach((p, i) => { const y = i * PH - off; p.style.top = y + 'px'; const v = y > -PH && y < WH; p.style.display = v ? 'block' : 'none'; if (v && st >= 2) loadPg(p); else freePg(p); });
     $$(s, '.ghl').forEach(h => h.classList.toggle('on', st >= 2 && +h.dataset.g === gi));
     $$(s, '.ghl').forEach(h => h.classList.remove('on'));
     const cn = $(s, '.gconn'); cn.classList.remove('on');
@@ -198,7 +203,7 @@ const H_ = {
     const pi = GPAGES.indexOf(g.p), bs = g.b, x0 = Math.min(...bs.map(b => b[0])), x1 = Math.max(...bs.map(b => b[0] + b[2])), y0 = Math.min(...bs.map(b => b[1])), y1 = Math.max(...bs.map(b => b[1] + b[3]));
     const lx = g.lx || -145; pgs.forEach(p => p.style.left = lx + 'px');
     s._zb = { pg: pgs[pi], k: K, x0, x1, y0, y1 };
-    const to = pi * PH + (y0 + y1) / 2 * K - WH / 2, from = s._off == null ? 0 : s._off, t0 = performance.now(), ms = Math.min(1800, 500 + Math.abs(to - from) / 5);
+    const to = pi * PH + (y0 + y1) / 2 * K - WH / 2, from = Math.max(to - PH, Math.min(to + PH, s._off == null ? 0 : s._off)), t0 = performance.now(), ms = Math.min(1800, 500 + Math.abs(to - from) / 5);
     const done = () => { $$(s, '.ghl').forEach(h => h.classList.toggle('on', +h.dataset.g === gi)); if (gi === 7) setTimeout(() => cn.classList.add('on'), 700); };
     if (enter || Math.abs(to - from) < 2) { s._off = to; place(to); setTimeout(done, 300); return; }
     const f = t => { const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; s._off = from + (to - from) * e; place(s._off); if (p < 1) s._ga = requestAnimationFrame(f); else done(); };
@@ -309,7 +314,9 @@ function setupTimer(s) {
   s.stopTimer = stop; show(left);
 }
 // videos
-S.forEach(s => { if (!s.el) return; s.el.querySelectorAll('.vbox').forEach(b => { const v = b.querySelector('video'), p = b.querySelector('.play');
+S.forEach(s => { if (!s.el) return; s.el.querySelectorAll('.vbox').forEach(b => { const v = b.querySelector('video'), p = b.querySelector('.play'), src = v.getAttribute('src');
+  b.style.background = `#000 url(${v.getAttribute('poster')}) center/contain no-repeat`; v.removeAttribute('src'); v.style.display = 'none';
+  (s._v = s._v || []).push({ on() { if (!v.getAttribute('src')) { v.setAttribute('src', src); v.style.display = ''; } }, off() { v.pause(); if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); } v.style.display = 'none'; p.classList.remove('gone'); } });
   const z = document.createElement('button'); z.className = 'vzoom'; z.textContent = '⤢ تكبير الفيديو'; b.appendChild(z);
   z.addEventListener('click', e => { e.stopPropagation(); if (v.webkitEnterFullscreen) { v.play(); v.webkitEnterFullscreen(); } else if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen(); }); p.addEventListener('click', e => { e.stopPropagation(); p.classList.add('gone'); v.play(); }); v.addEventListener('play', () => p.classList.add('gone')); }); });
 
@@ -358,14 +365,15 @@ const SFX = {
 function render(i, step, dir) {
   const prev = S[si], s = S[i];
   if (prev !== s) {
-    if (prev.el) { prev.el.classList.remove('act'); prev.el.querySelectorAll('video').forEach(v => v.pause()); if (prev.stopTimer) prev.stopTimer(); }
+    if (prev.el) { prev.el.classList.remove('act'); (prev._v || []).forEach(v => v.off()); if (prev._pg) prev._pg.forEach(freePg); if (prev.stopTimer) prev.stopTimer(); }
     timers.forEach(f => f()); timers.clear();
   }
   const enter = prev !== s || dir === 'init' || dir === 'init0';
   if (dir === 'f' || dir === 'b') { if (s.map) SFX.chime(); else if (enter) (prev && prev.sec !== s.sec ? SFX.far : SFX.near)(); else if (dir === 'f') SFX.step(); }
+  if (prev !== s) was = prev;
   si = i; st = step;
   if (s.el) {
-    s.el.classList.add('act');
+    s.el.classList.add('act'); if (enter) (s._v || []).forEach(v => v.on());
     s.el.querySelectorAll('[data-s]').forEach(e => e.classList.toggle('on', step >= +e.dataset.s));
     s.el.querySelectorAll('[data-only]').forEach(e => { const on = step === +e.dataset.only; e.classList.toggle('on', on); e.style.pointerEvents = on ? '' : 'none'; });
     s.el.querySelectorAll('[data-cls]').forEach(e => e.classList.toggle('on', step >= +e.dataset.cls));

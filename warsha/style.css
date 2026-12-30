@@ -61,7 +61,7 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .cover .sub{position:absolute;right:110px;top:440px;font-size:46px;color:var(--ink2)}
 .cover .who{position:absolute;right:110px;top:560px;font-size:30px;line-height:1.75;color:var(--ink2)}
 .cover .who b{color:var(--ink);font-size:38px}
-.floater{position:absolute;font-size:120px;font-weight:700;color:rgba(31,58,95,.06);animation:fl 9s ease-in-out infinite}
+.floater{position:absolute;font-size:120px;font-weight:700;color:rgba(31,58,95,.06);animation:fl 9s ease-in-out 1}
 @keyframes fl{0%,100%{transform:translateY(0) scaleX(1)}45%{transform:translateY(-30px) scaleX(1)}50%{transform:translateY(-30px) scaleX(-1)}95%{transform:translateY(0) scaleX(-1)}}
 /* girls */
 .girls{position:absolute;top:235px;right:80px;left:80px;display:flex;gap:40px}
@@ -151,7 +151,7 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 /* iceberg */
 .ice{position:absolute;inset:0;background:url(m/iceberg.jpg) center top/cover}
 .itag{position:absolute;padding:14px 30px;border-radius:40px;font-size:34px;font-weight:700;color:#fff;white-space:nowrap}
-.bubble{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:bub 6s linear infinite}
+.bubble{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:bub 6s linear 3 both}
 @keyframes bub{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-500px);opacity:0}}
 /* clip stage */
 .clip .vbox{position:absolute;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.25)}
@@ -349,7 +349,7 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 #fsh button{background:var(--teal);color:#fff;border:0;border-radius:18px;padding:10px 30px;font:700 18px T,Tahoma}
 /* cover animation */
 .cover .floater{animation:none}
-.cover .fl{position:absolute;font-size:120px;font-weight:700;color:var(--ink);opacity:0;animation:fdrift 14s ease-in-out infinite}
+.cover .fl{position:absolute;font-size:120px;font-weight:700;color:var(--ink);opacity:0;animation:fdrift 14s ease-in-out 2}
 .cover.act .fl{opacity:.07}
 @keyframes fdrift{0%{transform:translate(0,0) rotate(0) scaleX(1)}25%{transform:translate(40px,-50px) rotate(12deg) scaleX(-1)}50%{transform:translate(-30px,-90px) rotate(-8deg) scaleX(-1)}75%{transform:translate(-50px,-30px) rotate(6deg) scaleX(1)}100%{transform:translate(0,0) rotate(0) scaleX(1)}}
 .cover h1 em{opacity:0;transform:none;transition:none}
@@ -451,7 +451,7 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 
 /* causes */
 .helix{position:absolute;left:70px;top:250px;width:300px;height:600px;display:flex;flex-direction:column;justify-content:space-between}
-.helix i{position:relative;height:14px;margin:0 30px;animation:hx 3.4s linear infinite;animation-delay:var(--d);background:linear-gradient(90deg,transparent 12px,#c9d6e3 12px,#c9d6e3 calc(100% - 12px),transparent calc(100% - 12px));background-size:100% 4px;background-repeat:no-repeat;background-position:center}
+.helix i{position:relative;height:14px;margin:0 30px;animation:hx 3.4s linear 3;animation-delay:var(--d);background:linear-gradient(90deg,transparent 12px,#c9d6e3 12px,#c9d6e3 calc(100% - 12px),transparent calc(100% - 12px));background-size:100% 4px;background-repeat:no-repeat;background-position:center}
 .helix i:before,.helix i:after{content:'';position:absolute;top:0;width:24px;height:24px;margin-top:-5px;border-radius:50%}
 .helix i:before{left:0;background:#1fa39a}.helix i:after{right:0;background:#ef7a6c}
 @keyframes hx{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
@@ -464,7 +464,7 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .ctabs span[data-t="1"].on b{background:#1fa39a}.ctabs span[data-t="2"].on b{background:#3d8bd4}.ctabs span[data-t="3"].on b{background:#ef7a6c}
 .cintro{position:absolute;top:360px;right:90px;left:440px;height:420px;display:grid;place-items:center}
 .cq{font-size:62px;font-weight:700;text-align:center;line-height:1.5;color:var(--ink)}
-.cmag{position:absolute;width:150px;height:150px;border:12px solid #1f3a5f;border-radius:50%;top:40px;left:60px;animation:mag 4s ease-in-out infinite}
+.cmag{position:absolute;width:150px;height:150px;border:12px solid #1f3a5f;border-radius:50%;top:40px;left:60px;animation:mag 4s ease-in-out 2}
 .cmag:after{content:'';position:absolute;width:16px;height:80px;background:#1f3a5f;border-radius:8px;right:-34px;bottom:-62px;transform:rotate(-45deg)}
 @keyframes mag{0%,100%{transform:translate(0,0)}25%{transform:translate(520px,40px)}50%{transform:translate(300px,220px)}75%{transform:translate(700px,200px)}}
 .cev{position:absolute;top:350px;right:90px;left:440px;height:450px;display:flex;align-items:center;gap:50px;background:#fff;border-radius:34px;padding:30px 50px;box-shadow:0 18px 44px rgba(31,58,95,.1)}
@@ -488,7 +488,7 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .cev.show .cbabies svg.on,.cev.on .cbabies svg.on{transform:scale(1.2) translateY(-8px)}
 .cbl{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:42px;font-weight:700;color:#3d8bd4}
 .ckohl{flex:none;width:260px;display:grid;place-items:center}.ckohl svg{width:200px;fill:#2e3a4f}.ckohl svg rect{fill:#c08a3e}.ckohl text{fill:#f0b44a;font:700 40px Arial;letter-spacing:1px}
-.ckohl svg{animation:kz 2.4s ease-in-out infinite}@keyframes kz{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.ckohl svg{animation:kz 2.4s ease-in-out 3}@keyframes kz{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 .cmini{display:flex;align-items:center;gap:16px;margin-top:16px;font-size:28px;font-weight:700;color:var(--ink2)}.cmini i{display:block;width:260px;height:22px;border-radius:11px;background:#eef1f5;position:relative;overflow:hidden}
 .cmini i:after{content:'';position:absolute;inset:0 auto 0 0;width:0;background:#ef7a6c;transition:width 1s .6s}.cev.show .cmini i:after,.cev.on .cmini i:after{width:calc(var(--w) * 2.5%)}
 .cend{position:absolute;top:350px;right:90px;left:440px;height:450px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}
@@ -567,14 +567,14 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 /* feelings sketch on reading slide */
 .jt{left:700px;font-size:54px;line-height:1.85;padding:34px 46px}
 .feel{position:absolute;left:80px;top:250px;width:560px;height:660px}
-.feel .eye{position:absolute;width:62px;height:34px;border:4px solid #1f3a5f;border-radius:50%/50%;background:#fff;opacity:0;transform:scale(.3);transition:opacity .4s calc(1.6s + var(--k)*.12s),transform .5s cubic-bezier(.3,1.6,.5,1) calc(1.6s + var(--k)*.12s);animation:blink 3.2s calc(var(--k)*.37s) infinite}
+.feel .eye{position:absolute;width:62px;height:34px;border:4px solid #1f3a5f;border-radius:50%/50%;background:#fff;opacity:0;transform:scale(.3);transition:opacity .4s calc(1.6s + var(--k)*.12s),transform .5s cubic-bezier(.3,1.6,.5,1) calc(1.6s + var(--k)*.12s);animation:blink 3.2s calc(var(--k)*.37s) 3}
 .feel .eye i{position:absolute;top:7px;width:13px;height:13px;border-radius:50%;background:#1f3a5f}
 .feel .eye:nth-of-type(-n+4) i{right:9px}.feel .eye i{left:auto}
 .feel .eye:nth-of-type(n+5) i{left:9px}
 .act .feel[data-st="0"] .eye,.act .feel[data-st="1"] .eye{opacity:1;transform:none}
 @keyframes blink{0%,92%,100%{scale:1 1}96%{scale:1 .1}}
 .feel .lets b{position:absolute;top:470px;font-size:34px;color:#8a6bc9;opacity:0}
-.act .feel[data-st="0"] .lets b,.act .feel[data-st="1"] .lets b{animation:flo 3s ease-in calc(2s + var(--k)*.33s) infinite}
+.act .feel[data-st="0"] .lets b,.act .feel[data-st="1"] .lets b{animation:flo 3s ease-in calc(2s + var(--k)*.33s) 2 both}
 @keyframes flo{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--k) - 4)*22px),-260px) rotate(calc((var(--k) - 4)*25deg))}}
 .feel .tg{transition:opacity .6s}.feel[data-st="2"] .tg,.feel[data-st="3"] .tg{opacity:.15}
 .feel .fb{position:absolute;font-size:30px;font-weight:700;white-space:nowrap}
@@ -586,3 +586,5 @@ html,body{height:100%;overflow:hidden;background:var(--paper);font-family:T,Taho
 .feel[data-st="2"] .fk,.feel[data-st="3"] .fk{opacity:.25}
 .feel .hurt{left:190px;top:656px}
 .feel .hurt{left:350px;top:448px;font-size:27px}
+
+.st:not(.act) :is(.floater,.bubble,.spark,.fl,.ring,.eye,.cmag,.helix i,.ckohl svg){animation:none!important}
