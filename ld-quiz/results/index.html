@@ -17,14 +17,16 @@
 <button id="again" style="margin-top:10px;width:100%">تحديث النتائج</button></main>
 <script src="../common.js?v=3"></script><script>
 const out = document.getElementById('out'), again = document.getElementById('again');
-let ph = 'pre', txt = '';
+let ph = 'pre', txt = '', tok = 0;
 const sum = a => a.reduce((x, y) => x + y, 0), pc = (n, d) => d ? Math.round(n / d * 100) : 0;
 const sec = (t, h) => `<section class="card"><h2>${t}</h2>${h}</section>`;
 const col = p => p >= 70 ? '#2e8b57' : p >= 40 ? '#d08a1a' : '#c0392b';
 async function load() {
+  const my = ++tok; out.innerHTML = '<section class="card">جاري تحميل النتائج...</section>';
   again.disabled = true; again.textContent = 'جاري التحديث...';
   try {
     const total = await call('get', ph + '_total');
+    if (my !== tok) return;
     if (!total) { out.innerHTML = sec('لا توجد إجابات بعد', '<p>أول ما تجاوب معلمة تظهر النتائج هنا.</p>'); txt = ''; }
     else {
       const groups = [...Q.map((q, i) => q.o.map((_, v) => `${ph}_q${i}_${v}`)), STAGES.map((_, i) => `${ph}_stage${i}`), Array.from({ length: Q.length + 1 }, (_, n) => `${ph}_score${n}`)];
@@ -35,6 +37,7 @@ async function load() {
       const avg = sum(sc.map((c, n) => c * n)) / total;
       const right = Q.map((q, i) => pc(V[`${ph}_q${i}_${q.c}`], total));
       const weak = Q.map((q, i) => [right[i], q.m]).sort((a, b) => a[0] - b[0]).filter(x => x[0] < 70);
+      if (my !== tok) return;
       out.innerHTML = `<section class="card"><div class="top"><div><b>${ar(total)}</b><span>عدد المعلمات</span></div><div><b>${ar(avg.toFixed(1)).replace('.', '٫')}</b><span>متوسط الدرجة من ${ar(Q.length)}</span></div><div><b>${ar(pc(avg, Q.length))}٪</b><span>نسبة الإتقان</span></div></div><p class="muted" style="margin:12px 0 0">ابتدائي: ${ar(V[ph + '_stage0'])}، متوسط: ${ar(V[ph + '_stage1'])}</p></section>`
         + sec('محاور تحتاج تركيز في الورشة', weak.length ? `<ol class="focus">${weak.map(w => `<li>${w[1]} <span class="muted">(أجاب صح ${ar(w[0])}٪)</span></li>`).join('')}</ol>` : '<p>كل المحاور أجاب عنها أغلب المعلمات صح.</p>')
         + Q.map((q, i) => sec(`السؤال ${ar(i + 1)}`, `<p class="q">${q.t}</p><p class="m">المحور: ${q.m}</p><span class="pc" style="background:${col(right[i])}">أجاب صح ${ar(right[i])}٪</span>` + q.o.map((o, v) => { const n = V[`${ph}_q${i}_${v}`], p = pc(n, total); return `<div class="b"><p><span>${v === q.c ? '✓ ' : ''}${o}</span><span>${ar(n)} (${ar(p)}٪)</span></p><div class="t"><i class="${v === q.c ? 'ok' : ''}" style="width:${p}%"></i></div></div>`; }).join(''))).join('')
@@ -44,10 +47,11 @@ async function load() {
       txt = `نتائج الاستبيان ${ph === 'pre' ? 'القبلي' : 'البعدي'}\nعدد المعلمات ${total}\nمتوسط الدرجة ${avg.toFixed(1)} من ${Q.length} (${pc(avg, Q.length)}٪)\n` + Q.map((q, i) => `س${i + 1} ${q.m}: ${right[i]}٪ صح`).join('\n');
     }
   } catch (e) { out.innerHTML = sec('تعذر تحميل النتائج', '<p>النتائج محفوظة. تأكدي من الإنترنت واضغطي تحديث.</p>'); }
-  for (let n = 10; n; n--) { again.textContent = `التحديث متاح بعد ${ar(n)}`; await wait(1000); }
+  if (my !== tok) return;
+  for (let n = 10; n; n--) { if (my !== tok) return; again.textContent = `التحديث متاح بعد ${ar(n)}`; await wait(1000); }
   again.disabled = false; again.textContent = 'تحديث النتائج';
 }
 document.getElementById('copy').onclick = async e => { const b = e.target; try { await navigator.clipboard.writeText(txt || 'لا توجد نتائج بعد'); b.textContent = 'تم النسخ ✓'; } catch (x) { b.textContent = 'تعذر النسخ'; } setTimeout(() => b.textContent = 'نسخ ملخص النتائج', 2000); };
-for (const p of ['pre', 'post']) document.getElementById('t-' + p).onclick = () => { if (again.disabled) return; ph = p; ['pre', 'post'].forEach(x => document.getElementById('t-' + x).setAttribute('aria-pressed', x === p)); load(); };
+for (const p of ['pre', 'post']) document.getElementById('t-' + p).onclick = () => { if (ph === p) return; ph = p; ['pre', 'post'].forEach(x => document.getElementById('t-' + x).setAttribute('aria-pressed', x === p)); load(); };
 again.onclick = load; load();
 </script></body></html>
