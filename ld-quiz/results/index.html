@@ -15,7 +15,7 @@
 <div id="out"><section class="card">جاري تحميل النتائج...</section></div>
 <button class="main" id="copy" style="margin-top:14px">نسخ ملخص النتائج</button>
 <button id="again" style="margin-top:10px;width:100%">تحديث النتائج</button></main>
-<script src="../common.js?v=2"></script><script>
+<script src="../common.js?v=3"></script><script>
 const out = document.getElementById('out'), again = document.getElementById('again');
 let ph = 'pre', txt = '';
 const sum = a => a.reduce((x, y) => x + y, 0), pc = (n, d) => d ? Math.round(n / d * 100) : 0;
@@ -38,6 +38,7 @@ async function load() {
       out.innerHTML = `<section class="card"><div class="top"><div><b>${ar(total)}</b><span>عدد المعلمات</span></div><div><b>${ar(avg.toFixed(1)).replace('.', '٫')}</b><span>متوسط الدرجة من ${ar(Q.length)}</span></div><div><b>${ar(pc(avg, Q.length))}٪</b><span>نسبة الإتقان</span></div></div><p class="muted" style="margin:12px 0 0">ابتدائي: ${ar(V[ph + '_stage0'])}، متوسط: ${ar(V[ph + '_stage1'])}</p></section>`
         + sec('محاور تحتاج تركيز في الورشة', weak.length ? `<ol class="focus">${weak.map(w => `<li>${w[1]} <span class="muted">(أجاب صح ${ar(w[0])}٪)</span></li>`).join('')}</ol>` : '<p>كل المحاور أجاب عنها أغلب المعلمات صح.</p>')
         + Q.map((q, i) => sec(`السؤال ${ar(i + 1)}`, `<p class="q">${q.t}</p><p class="m">المحور: ${q.m}</p><span class="pc" style="background:${col(right[i])}">أجاب صح ${ar(right[i])}٪</span>` + q.o.map((o, v) => { const n = V[`${ph}_q${i}_${v}`], p = pc(n, total); return `<div class="b"><p><span>${v === q.c ? '✓ ' : ''}${o}</span><span>${ar(n)} (${ar(p)}٪)</span></p><div class="t"><i class="${v === q.c ? 'ok' : ''}" style="width:${p}%"></i></div></div>`; }).join(''))).join('')
+        + (ph === 'post' ? sec('رأي المعلمات في الورشة', (await Promise.all(R.map(async (t, i) => { const n = await Promise.all(RO.map((_, v) => call('get', `post_r${i}_${v}`))), tot = sum(n) || 1; return `<p class="q">${t}</p><span class="pc" style="background:#2e8b57">موافقة ${ar(pc(n[0] + n[1], tot))}٪</span>` + RO.map((o, v) => `<div class="b"><p><span>${o}</span><span>${ar(n[v])}</span></p><div class="t"><i class="${v < 2 ? 'ok' : ''}" style="width:${pc(n[v], tot)}%"></i></div></div>`).join(''); }))).join('<hr style="border:0;border-top:1px solid #e3e9f0;margin:14px 0">')) : '')
         + sec('توزيع الدرجات', sc.map((c, n) => `<div class="b"><p><span>${ar(n)} من ${ar(Q.length)}</span><span>${ar(c)}</span></p><div class="t"><i style="width:${pc(c, total)}%"></i></div></div>`).reverse().join(''))
         + `<p class="muted">آخر تحديث: ${new Date().toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' })}</p>`;
       txt = `نتائج الاستبيان ${ph === 'pre' ? 'القبلي' : 'البعدي'}\nعدد المعلمات ${total}\nمتوسط الدرجة ${avg.toFixed(1)} من ${Q.length} (${pc(avg, Q.length)}٪)\n` + Q.map((q, i) => `س${i + 1} ${q.m}: ${right[i]}٪ صح`).join('\n');
