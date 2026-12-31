@@ -9,7 +9,7 @@
 <header class="head"><h1>نتائج رضا أولياء الأمور</h1><p>برنامج صعوبات التعلم</p><p>المعلمة شيماء عوض الجعيد</p></header>
 <div class="tabs"><button data-r="1" aria-pressed="true">التطبيق الأول</button><button data-r="2" aria-pressed="false">التطبيق الثاني</button></div>
 <div id="out"></div><button id="copy" hidden>نسخ ملخص النتائج</button><button class="main" id="again">تحديث النتائج</button></main>
-<script src="../common.js?v=1"></script><script>
+<script src="../common.js?v=2"></script><script>
 const out = document.getElementById('out'), again = document.getElementById('again'), copy = document.getElementById('copy'), tabs = [...document.querySelectorAll('[data-r]')];
 const sum = a => a.reduce((x, y) => x + y, 0), avg = a => sum(a) ? sum(a.map((c, i) => c * (i + 1))) / sum(a) : 0, f = x => ar(+x.toFixed(1)), pc = (a, b) => b ? Math.round(a / b * 100) : 0;
 const bar = (n, v, w) => `<div class="b"><p><span>${n}</span><span>${v}</span></p><div class="t"><i style="width:${w}%"></i></div></div>`;
@@ -21,11 +21,11 @@ async function load() {
     const total = await call('get', 'total', R), name = R === 1 ? 'التطبيق الأول' : 'التطبيق الثاني';
     if (!total) out.innerHTML = '<section class="card"><h2>لا توجد إجابات بعد</h2>عند وصول أول إجابة تظهر النتائج هنا.</section>';
     else {
-      const N = QS.length + 1, keys = Array.from({ length: N }, (_, i) => [2, 3, 4, 5].map(v => `q${i + 1}_${v}`)).flat(), V = {};
+      const N = QS.length + 1, keys = Array.from({ length: N }, (_, i) => [2, 3, 4, 5].map(v => `q${QID[i]}_${v}`)).flat(), V = {};
       for (let i = 0; i < keys.length; i += 7) await Promise.all(keys.slice(i, i + 7).map(async k => V[k] = await call('get', k, R)));
       // نقرأ الخيارات من ٢ إلى ٥، ونحسب الخيار ١ من العدد الكلي
-      const C = Array.from({ length: N }, (_, i) => { const c = [2, 3, 4, 5].map(v => V[`q${i + 1}_${v}`]); return [Math.max(0, total - sum(c)), ...c]; });
-      const imp = C.pop(), m = C.map(avg), all = sum(m) / m.length, sat = pc(sum(C.map(c => c[3] + c[4])), sum(C.map(sum)));
+      const C = Array.from({ length: N }, (_, i) => { const c = [2, 3, 4, 5].map(v => V[`q${QID[i]}_${v}`]); return [Math.max(0, total - sum(c)), ...c]; });
+      const imp = C.pop().slice(1), m = C.map(avg), all = sum(m) / m.length, sat = pc(sum(C.map(c => c[3] + c[4])), sum(C.map(sum)));
       out.innerHTML = `<section class="card top"><div><b>${ar(total)}</b><span>عدد الإجابات</span></div><div><b>${ar(sat)}٪</b><span>نسبة الرضا</span></div><div><b>${f(all)}</b><span>المتوسط من ٥</span></div></section>
 <section class="card"><h2>متوسط الرضا عن كل جانب</h2>${QS.map((q, i) => bar(q, f(m[i]) + ' من ٥', m[i] * 20)).join('')}</section>
 <section class="card"><h2>أكثر شيء تود الأمهات تطويره</h2>${IMP.map((q, i) => bar(q, ar(imp[i]), pc(imp[i], total))).join('')}</section>

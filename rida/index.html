@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>استبيان رضا أولياء الأمور عن برنامج صعوبات التعلم</title><meta property="og:title" content="استبيان رضا أولياء الأمور عن برنامج صعوبات التعلم"><meta property="og:description" content="٨ أسئلة بالضغط فقط، وبدون اسم"><link rel="stylesheet" href="style.css?v=1">
+<title>استبيان رضا أولياء الأمور عن برنامج صعوبات التعلم</title><meta property="og:title" content="استبيان رضا أولياء الأمور عن برنامج صعوبات التعلم"><meta property="og:description" content="٧ أسئلة بالضغط فقط، وبدون اسم"><link rel="stylesheet" href="style.css?v=1">
 </head><body><main>
 <div class="org"><div>الإدارة العامة للتعليم بمحافظة الطائف<br>ابتدائية السيل الصغير</div><img src="logo.png" alt="وزارة التعليم"></div>
 <header class="head"><h1>رضا أولياء الأمور</h1><p>برنامج صعوبات التعلم</p><p>المعلمة شيماء عوض الجعيد</p></header>
-<div id="form"><p class="muted">أختي الكريمة، رأيك يساعدنا نخدم ابنتك بشكل أفضل. ٨ أسئلة بالضغط فقط، وبدون اسم.</p>
+<div id="form"><p class="muted">أختي الكريمة، رأيك يساعدنا نخدم ابنتك بشكل أفضل. ٧ أسئلة بالضغط فقط، وبدون اسم.</p>
 <p class="key">ما مدى رضاك عن:</p><div id="qs"></div>
 <button class="main" id="send" disabled>إرسال</button><p id="err" role="alert"></p></div></main>
-<script src="common.js?v=1"></script><script>
+<script src="common.js?v=2"></script><script>
 const ROUND = P.has('2') ? 2 : 1, N = QS.length + 1;
 const A = {}, hit = new Set(), form = document.getElementById('form'), send = document.getElementById('send'), err = document.getElementById('err');
 const DONE = 'rida-done' + ROUND, store = { get() { try { return !TEST && localStorage.getItem(DONE); } catch (e) { return null; } }, set() { try { if (!TEST) localStorage.setItem(DONE, '1'); } catch (e) {} } };
 const thanks = () => { form.innerHTML = '<section class="card" style="text-align:center" role="status"><div style="font-size:54px;line-height:1.3">🌷</div><h2>شكرًا لكِ، وصلت إجابتك</h2><p style="margin:0">بارك الله لكِ في ابنتك، وحفظ الله وطننا 🇸🇦</p></section>'; scrollTo(0, 0); };
 const card = (i, t, cls, h) => `<section class="card"><h2 id="t${i}">${ar(i)}. ${t}</h2><div class="${cls}" data-k="${i}" role="group" aria-labelledby="t${i}">${h}</div></section>`;
 document.getElementById('qs').innerHTML = QS.map((q, i) => card(i + 1, q, 'f', SCALE.map(([e, t], v) => `<button type="button" aria-pressed="false" data-v="${v + 1}"><b aria-hidden="true">${e}</b>${t}</button>`).join(''))).join('')
-  + card(N, 'ما أكثر شيء تودين أن نطوره؟', 'o', IMP.map((t, v) => `<button type="button" aria-pressed="false" data-v="${v + 1}">${t}</button>`).join(''));
+  + card(N, 'ما أكثر شيء تودين أن نطوره؟', 'o', IMP.map((t, v) => `<button type="button" aria-pressed="false" data-v="${v + 2}">${t}</button>`).join(''));
 document.querySelectorAll('[data-k]').forEach(g => {
   g.onclick = e => { const b = e.target.closest('button'); if (!b) return; A[g.dataset.k] = b.dataset.v;
     g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); send.disabled = Object.keys(A).length < N; };
@@ -23,7 +23,7 @@ send.onclick = async () => {
   send.disabled = true; send.textContent = 'جاري الإرسال...'; err.textContent = ''; form.style.pointerEvents = 'none';
   try {
     // بعد بداية الإرسال تثبت الإجابات حتى لا تتكرر عند إعادة المحاولة
-    for (const k of [...Array.from({ length: N }, (_, i) => `q${i + 1}_${A[i + 1]}`), 'total']) if (!hit.has(k)) { await call('hit', k, ROUND); hit.add(k); }
+    for (const k of [...Array.from({ length: N }, (_, i) => `q${QID[i]}_${A[i + 1]}`), 'total']) if (!hit.has(k)) { await call('hit', k, ROUND); hit.add(k); }
     form.style.pointerEvents = ''; store.set(); thanks();
   } catch (e) { send.style.pointerEvents = 'auto'; send.disabled = false; send.textContent = 'إعادة الإرسال'; err.textContent = 'لم يكتمل الإرسال. نأمل التأكد من الإنترنت ثم الضغط على إعادة الإرسال.'; }
 };
