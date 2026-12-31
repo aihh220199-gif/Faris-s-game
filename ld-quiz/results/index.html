@@ -54,5 +54,6 @@ async function load() {
 }
 document.getElementById('copy').onclick = async e => { const b = e.target; try { await navigator.clipboard.writeText(txt || 'لا توجد نتائج بعد'); b.textContent = 'تم النسخ ✓'; } catch (x) { b.textContent = 'تعذر النسخ'; } setTimeout(() => b.textContent = 'نسخ ملخص النتائج', 2000); };
 for (const p of ['pre', 'post']) document.getElementById('t-' + p).onclick = () => { if (ph === p) return; ph = p; ['pre', 'post'].forEach(x => document.getElementById('t-' + x).setAttribute('aria-pressed', x === p)); load(); };
+if (PHASE === 'post') { ph = 'post'; ['pre', 'post'].forEach(x => document.getElementById('t-' + x).setAttribute('aria-pressed', x === 'post')); }
 again.onclick = load; load();
 </script></body></html>
