@@ -13,24 +13,24 @@
 </style></head><body><main>
 <header><small id="tag">استبيان قبلي</small><h1 id="ttl">اختبري نفسك قبل الورشة</h1><p>ورشة صعوبات التعلم وبرنامج يسير والإعاقة الجسدية</p><p>الابتدائية التاسعة والمتوسطة الثانية عشرة</p></header>
 <div class="dots" id="dots" hidden></div><section class="card" id="card" aria-live="polite"></section></main>
-<script src="common.js?v=3"></script><script>
+<script src="common.js?v=4"></script><script>
 const $ = s => document.querySelector(s), card = $('#card'), post = PHASE === 'post';
 if (post) { $('#tag').textContent = 'استبيان بعدي'; $('#ttl').textContent = 'اختبري نفسك بعد الورشة'; document.title = 'اختبري نفسك بعد الورشة'; }
 const A = { stage: null, a: [] }, hit = new Set(); let step = -1;
-const S = [{ t: 'المرحلة التي تدرّسين فيها', o: STAGES, k: 'stage' }, ...Q.map((q, i) => ({ ...q, i })), ...(post ? R.map((t, r) => ({ t, o: RO, r })) : [])];
+const S = [{ t: 'المرحلة التي تدرّسين فيها', o: STAGES, k: 'stage' }, ...QI.map((i, n) => ({ ...Q[i], i, n })), ...(post ? R.map((t, r) => ({ t, o: RO, r })) : [])];
 A.r = [];
 $('#dots').innerHTML = S.map(() => '<i></i>').join('');
 const val = q => q.k ? A.stage : q.r != null ? A.r[q.r] : A.a[q.i];
 function draw(anim = true) {
   $('#dots').hidden = step < 0 || step >= S.length;
   [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i <= step));
-  if (step < 0) card.innerHTML = `<h1>زميلتي المعلمة، حياكِ 🌿</h1><p>${post ? 'نفس الأسئلة السبعة مرة ثانية، لنرى الفرق بعد الورشة.. ثم ٤ أسئلة قصيرة عن رأيكِ في الورشة.' : 'نأمل منكِ الإجابة عن ٧ أسئلة سريعة على نمط أسئلة اختبار الرخصة المهنية، تساعدنا في إعداد الورشة بما يناسب احتياجكِ.'}</p><p class="muted">بالضغط فقط، وبدون اسم، وتأخذ دقيقتين.</p><button class="main" id="next">لنبدأ</button>`;
+  if (step < 0) card.innerHTML = `<h1>زميلتي المعلمة، حياكِ 🌿</h1><p>${post ? 'أسئلة الاستبيان القبلي مرة ثانية، لنرى الفرق بعد الورشة.. ثم ٤ أسئلة قصيرة عن رأيكِ في الورشة.' : 'نأمل منكِ الإجابة عن ٧ أسئلة سريعة على نمط أسئلة اختبار الرخصة المهنية، تساعدنا في إعداد الورشة بما يناسب احتياجكِ.'}</p><p class="muted">بالضغط فقط، وبدون اسم، وتأخذ دقيقتين.</p><button class="main" id="next">لنبدأ</button>`;
   else if (step >= S.length) {
-    const sc = Q.filter((q, i) => A.a[i] === q.c).length;
-    card.innerHTML = `<div class="end"><p>درجتكِ</p><div class="score">${ar(sc)} من ${ar(Q.length)}</div><h1>شكرًا لكِ، وصلت إجابتكِ</h1><p>${post ? 'شكرًا لحضوركِ وتفاعلكِ في الورشة 💙' : 'الإجابات الصحيحة وتفاصيلها تنتظركِ في الورشة 😉'}</p><p class="muted">حفظ الله وطننا وبارك في جهودكِ 🇸🇦</p></div>`;
+    const sc = QI.filter(i => A.a[i] === Q[i].c).length;
+    card.innerHTML = `<div class="end"><p>درجتكِ</p><div class="score">${ar(sc)} من ${ar(QI.length)}</div><h1>شكرًا لكِ، وصلت إجابتكِ</h1><p>${post ? 'شكرًا لحضوركِ وتفاعلكِ في الورشة 💙' : 'الإجابات الصحيحة وتفاصيلها تنتظركِ في الورشة 😉'}</p><p class="muted">حفظ الله وطننا وبارك في جهودكِ 🇸🇦</p></div>`;
   } else {
     const q = S[step], last = step === S.length - 1, v = val(q);
-    card.innerHTML = `<div class="${anim ? 'in' : ''}">${q.k ? '' : q.r != null ? `<div class="num">رأيكِ في الورشة ${ar(q.r + 1)} من ${ar(R.length)}</div>` : `<div class="num">السؤال ${ar(q.i + 1)} من ${ar(Q.length)}</div>`}<h2>${q.t}</h2><div class="opts">${q.o.map((t, j) => `<button data-v="${j}" aria-pressed="${v === j}">${t}</button>`).join('')}</div></div><div class="nav"><button class="back" id="back">السابق</button><button class="main" id="next" ${v == null ? 'disabled' : ''}>${last ? 'إرسال' : 'التالي'}</button></div><p id="err" role="alert"></p>`;
+    card.innerHTML = `<div class="${anim ? 'in' : ''}">${q.k ? '' : q.r != null ? `<div class="num">رأيكِ في الورشة ${ar(q.r + 1)} من ${ar(R.length)}</div>` : `<div class="num">السؤال ${ar(q.n + 1)} من ${ar(QI.length)}</div>`}<h2>${q.t}</h2><div class="opts">${q.o.map((t, j) => `<button data-v="${j}" aria-pressed="${v === j}">${t}</button>`).join('')}</div></div><div class="nav"><button class="back" id="back">السابق</button><button class="main" id="next" ${v == null ? 'disabled' : ''}>${last ? 'إرسال' : 'التالي'}</button></div><p id="err" role="alert"></p>`;
   }
 }
 card.onclick = e => {
@@ -42,8 +42,8 @@ card.onclick = e => {
 };
 async function send(b) {
   b.disabled = true; $('#back').disabled = true; b.textContent = 'جاري الإرسال...'; card.style.pointerEvents = 'none';
-  const sc = Q.filter((q, i) => A.a[i] === q.c).length;
-  const keys = [PHASE + '_stage' + A.stage, ...A.a.map((v, i) => `${PHASE}_q${i}_${v}`), ...A.r.map((v, i) => `${PHASE}_r${i}_${v}`), PHASE + '_score' + sc, PHASE + '_total'];
+  const sc = QI.filter(i => A.a[i] === Q[i].c).length;
+  const keys = [PHASE + '_stage' + A.stage, ...QI.map(i => `${PHASE}_q${i}_${A.a[i]}`), ...A.r.map((v, i) => `${PHASE}_r${i}_${v}`), PHASE + '_score' + sc, PHASE + '_total'];
   try {
     for (const k of keys) if (!hit.has(k)) { await call('hit', k); hit.add(k); }
     card.style.pointerEvents = ''; step = S.length; draw(); party();
