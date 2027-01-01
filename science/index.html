@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مراجعة العلوم، الصف الثالث الابتدائي</title>
+<meta name="description" content="مراجعة العلوم للصف الثالث الابتدائي، معلمة المادة: رزان الأحمدي">
+<meta property="og:title" content="مراجعة العلوم، الصف الثالث الابتدائي">
+<meta property="og:description" content="معلمة المادة: رزان الأحمدي">
+<meta property="og:image" content="cover.jpg">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--g:#1c7d72;--o:#e4772e;--ink:#22303c}
+html,body{height:100%}
+body{font-family:Arial,"Geeza Pro",sans-serif;background:#e3f5f1;color:var(--ink);font-size:19px;line-height:1.5}
+button,a.b{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:4px solid #ffc233;outline-offset:2px}
+[hidden]{display:none!important}
+#home{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 18px;text-align:center}
+#home img{width:150px}
+#home h1{font-size:clamp(40px,10vw,68px);line-height:1.25;color:var(--g)}
+.sch{color:#33316b;font-size:20px}
+.gr{font-size:26px}
+.tea{background:#fff;border-radius:30px;padding:6px 24px;color:var(--g);font-size:20px}
+.big{width:min(430px,100%);border-radius:24px;padding:16px 20px;font-size:24px;color:#fff;background:var(--o);display:block}
+.big small{display:block;font-size:17px}
+.big.two{background:var(--g)}
+.big.dl{background:#fff;color:var(--g);border:3px solid var(--g)}
+.hint{font-size:16px;color:#41525f;max-width:430px}
+.hint a{color:var(--g)}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column;background:#e3f5f1}
+#stage{position:relative;width:100%;background:#000;flex:none;aspect-ratio:16/9}
+video{width:100%;height:100%;display:block}
+#tap{position:absolute;inset:0;background:none;width:100%}
+#tap span{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:#fffd;color:var(--g);display:grid;place-items:center}
+#tap svg{width:44px;height:44px}
+#load{position:absolute;top:10px;left:10px;background:#fffe;border-radius:14px;padding:2px 14px;font-size:16px}
+#panel{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+#bar{direction:ltr;height:30px;width:100%;accent-color:var(--o);display:block}
+.time{display:flex;justify-content:space-between;font-size:16px;color:#41525f}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.row button{background:#fff;border-radius:18px;min-height:56px;padding:8px 6px;color:var(--g);font-size:19px}
+.row .pp{background:var(--g);color:#fff}
+.ch{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ch button{background:#fff;border-radius:18px;min-height:54px;padding:6px 8px;font-size:18px}
+.ch button.on{background:#ffd9b8}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools>*{flex:1 1 130px;background:#fff;border-radius:18px;min-height:50px;padding:10px;text-align:center;font-size:17px}
+.stars{background:#fff5d6}
+#ask{display:flex;flex-direction:column;gap:10px;border-radius:24px;padding:14px;background:#fff}
+#ask p{font-size:22px;line-height:1.45}
+#ask .sec{font-size:16px;color:#41525f}
+#opts{display:grid;gap:9px}
+#opts button{min-height:58px;border-radius:18px;background:#fff;border:4px solid var(--c,#1c7d72);font-size:22px;padding:8px 12px}
+#opts button.no{border-color:#c9ced3;color:#8b959d;background:#f3f5f6;animation:sh .35s}
+#opts button.ok{background:#1f9d57;border-color:#1f9d57;color:#fff}
+#msg{font-size:20px;min-height:30px;color:var(--c,#1c7d72)}
+@keyframes sh{25%{transform:translateX(9px)}75%{transform:translateX(-9px)}}
+#pop{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#pop i{position:absolute;bottom:-12%;width:3.4%;aspect-ratio:1;animation:up 1.5s ease-out forwards;background:#ffc233;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes up{to{transform:translateY(-1200%) rotate(260deg);opacity:0}}
+#end{position:fixed;inset:0;background:#e3f5f1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;z-index:5;overflow:auto}
+#end h2{font-size:42px;color:var(--g)}
+#end p{font-size:26px}
+@media (orientation:landscape) and (min-width:640px){
+ #app{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,29vw,400px);align-items:center;background:#e3f5f1}
+ #stage{grid-column:1;width:100%;max-height:100dvh}
+ #panel{grid-column:2;height:100dvh;padding:10px}
+}
+@media (orientation:landscape) and (max-height:480px){
+ #panel{gap:7px;font-size:16px}.row button,.ch button{min-height:42px;font-size:16px;padding:4px}.tools>*{min-height:40px;padding:6px;font-size:15px}#ask p{font-size:18px}#opts button{min-height:44px;font-size:18px;padding:4px 8px}#ask{padding:9px;gap:6px}
+ #home img{width:90px}
+}
+@media (prefers-reduced-motion:reduce){#pop{display:none}#opts button.no{animation:none}}
+</style>
+</head>
+<body>
+<main id="home">
+ <img src="logo.png" alt="شعار المدرسة">
+ <div class="sch">مدرسة أم المؤمنين جويرية بنت الحارث للطفولة المبكرة</div>
+ <h1>مراجعة العلوم</h1>
+ <div class="gr">الصف الثالث الابتدائي</div>
+ <div class="tea">معلمة المادة: رزان الأحمدي</div>
+ <button class="big" id="go1">تحدي العلوم<small>المقطع يتوقف عند السؤال، وأنت تختار الإجابة</small></button>
+ <button class="big two" id="go2">مشاهدة المقطع<small>المقطع كاملًا بدون توقف</small></button>
+ <a class="b big dl" id="dl1" href="science.mp4" download="مراجعة العلوم الصف الثالث الابتدائي.mp4">تحميل المقطع<small>لحفظه في الجهاز</small></a>
+ <div class="hint">في الآيفون: بعد التحميل يوجد المقطع في تطبيق الملفات، ومن زر المشاركة تختار «حفظ الفيديو» فينتقل إلى الصور.</div>
+</main>
+
+<main id="app" hidden>
+ <div id="stage">
+  <video id="v" playsinline webkit-playsinline preload="auto" poster="cover.jpg"></video>
+  <div id="pop"></div>
+  <button id="tap" aria-label="تشغيل أو إيقاف"><span id="ic" hidden><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span></button>
+  <div id="load" hidden>لحظة، المقطع يُحمَّل…</div>
+ </div>
+ <div id="panel">
+  <div id="ask" hidden><div class="sec" id="sec"></div><p id="qt"></p><div id="opts"></div><div id="msg" role="status"></div></div>
+  <div>
+   <input id="bar" type="range" min="0" max="1000" value="0" aria-label="التنقل في المقطع">
+   <div class="time"><span id="qn"></span><span id="tm" dir="ltr"></span></div>
+  </div>
+  <div class="row">
+   <button id="prev">السابق</button>
+   <button id="pp" class="pp">إيقاف</button>
+   <button id="next">التالي</button>
+  </div>
+  <div class="ch" id="ch"></div>
+  <div class="tools">
+   <button id="mode"></button>
+   <button id="fs">ملء الشاشة</button>
+   <span class="stars" id="st"></span>
+   <a class="b" href="science.mp4" download="مراجعة العلوم الصف الثالث الابتدائي.mp4">تحميل المقطع</a>
+   <button id="hm">الصفحة الرئيسة</button>
+  </div>
+ </div>
+</main>
+
+<div id="end" hidden>
+ <img src="logo.png" alt="" width="110">
+ <h2>ما شاء الله!</h2>
+ <p id="res"></p>
+ <button class="big" id="again">من جديد</button>
+ <button class="big two" id="eh">الصفحة الرئيسة</button>
+</div>
+
+<script>
+const P=[{"d":366.76,"q":[{"s":12.84,"q":18.2,"e":31.0,"sec":"السؤال الأول أ، فقرة 1","t":" ...... فتحة في القشرة الأرضية تندفع منها الصهارة.","o":["الفيضان","البركان","القشرة"],"a":"البركان","c":"#e4572e","l":"#ffe9dd","k":"fill"},{"s":31.0,"q":36.76,"e":47.56,"sec":"السؤال الأول أ، فقرة 2","t":"يحدث ...... عند توقف سقوط الأمطار فترة زمنية طويلة.","o":["الجفاف","الفيضان","البركان"],"a":"الجفاف","c":"#d98a1f","l":"#fff1d6","k":"fill"},{"s":47.56,"q":52.84,"e":63.32,"sec":"السؤال الأول أ، فقرة 3","t":"الحيوان الذي لا يبقى من نوعه أي فرد يسمّى حيوانًا ...... .","o":["تدوير","القشرة","منقرضًا"],"a":"منقرضًا","c":"#3d8f5f","l":"#e2f5e6","k":"fill"},{"s":63.32,"q":67.72,"e":77.76,"sec":"السؤال الأول أ، فقرة 4","t":"تعمل الشركات على ...... علب الألمنيوم المستعملة.","o":["الجفاف","تدوير","منقرضًا"],"a":"تدوير","c":"#1f8a9e","l":"#dcf3f6","k":"fill"},{"s":77.76,"q":82.0,"e":91.24,"sec":"السؤال الأول أ، فقرة 5","t":"الطبقة الخارجية من الأرض تسمّى ...... .","o":["القشرة","البركان","الجفاف"],"a":"القشرة","c":"#3a78c2","l":"#e1edfb","k":"fill"},{"s":91.24,"q":95.6,"e":106.64,"sec":"السؤال الأول أ، فقرة 6","t":"يحدث ...... بسبب الأمطار الغزيرة المستمرّة.","o":["الجفاف","البركان","الفيضان"],"a":"الفيضان","c":"#2f6fb0","l":"#dfeefa","k":"fill"},{"s":111.84,"q":117.2,"e":127.44,"sec":"السؤال الأول ب، فقرة 1","t":" ...... قدرة المخلوق الحي على التفاعل مع ما يحيط به.","o":["التحوّل","الاستجابة","التخفّي"],"a":"الاستجابة","c":"#1f8a9e","l":"#dcf3f6","k":"fill"},{"s":127.44,"q":134.64,"e":145.72,"sec":"السؤال الأول ب، فقرة 2","t":" ...... مخلوط من معادن وفتات الصخور وبقايا مخلوقات حية متحلّلة.","o":["الترسيب","الأحفورة","التربة"],"a":"التربة","c":"#d98a1f","l":"#fff1d6","k":"fill"},{"s":145.72,"q":152.2,"e":162.84,"sec":"السؤال الأول ب، فقرة 3","t":" ...... سلسلة من التغيّرات يمرّ بها المخلوق الحي في أثناء نموه.","o":["التحوّل","الاستجابة","التربة"],"a":"التحوّل","c":"#5a9630","l":"#ebf6dc","k":"fill"},{"s":162.84,"q":169.72,"e":178.88,"sec":"السؤال الأول ب، فقرة 4","t":" ...... أحد أشكال التكيّف، يمكّن المخلوق الحي من البقاء آمنًا في البيئة.","o":["النشاط الليلي","التخفّي","الترسيب"],"a":"التخفّي","c":"#e4572e","l":"#ffe9dd","k":"fill"},{"s":178.88,"q":184.36,"e":195.4,"sec":"السؤال الأول ب، فقرة 5","t":" ...... عملية تجميع لفتات الصخور في أماكن مختلفة.","o":["الترسيب","التربة","التحوّل"],"a":"الترسيب","c":"#3d8f5f","l":"#e2f5e6","k":"fill"},{"s":195.4,"q":202.04,"e":212.48,"sec":"السؤال الأول ب، فقرة 6","t":" ...... حيوانات صحراوية تنام في النهار وتنشط في الليل.","o":["الاستجابة","الأحفورة","النشاط الليلي"],"a":"النشاط الليلي","c":"#d6496b","l":"#fde5ea","k":"fill"},{"s":212.48,"q":218.44,"e":228.2,"sec":"السؤال الأول ب، فقرة 7","t":" ...... بقايا أو آثار مخلوقات حية عاشت في الماضي البعيد.","o":["التخفّي","الأحفورة","التربة"],"a":"الأحفورة","c":"#9a6236","l":"#f7eadb","k":"fill"},{"s":233.0,"q":238.48,"e":250.16,"sec":"السؤال الثاني أ، فقرة 1","t":"تسمّى العملية التي يصنع بها النبات غذاءه بعملية ...... .","o":["البيوض","البناء الضوئي","الزهرة"],"a":"البناء الضوئي","c":"#8a57b8","l":"#f0e6fa","k":"fill"},{"s":250.16,"q":254.92,"e":264.32,"sec":"السؤال الثاني أ، فقرة 2","t":"تتشابه الزواحف والأسماك في دورات حياتها فهي تتكاثر بـ ...... .","o":["البيوض","المكان","الزهرة"],"a":"البيوض","c":"#3a78c2","l":"#e1edfb","k":"fill"},{"s":264.32,"q":267.6,"e":277.04,"sec":"السؤال الثاني أ، فقرة 3","t":"تتكوّن البذور في النباتات داخل ...... .","o":["المكان","البيوض","الزهرة"],"a":"الزهرة","c":"#4a56a6","l":"#e5e8fa","k":"fill"},{"s":277.04,"q":282.28,"e":294.08,"sec":"السؤال الثاني ب، فقرة 1","t":" ...... عملية تصنع فيها النباتات غذاءها.","o":["التحوّل","البذرة","البناء الضوئي"],"a":"البناء الضوئي","c":"#1f8a9e","l":"#dcf3f6","k":"fill"},{"s":294.08,"q":299.84,"e":310.28,"sec":"السؤال الثاني ب، فقرة 2","t":" ...... وحدات بنائية تكوّن أجسام المخلوقات الحية.","o":["الخلايا","البذرة","التحوّل"],"a":"الخلايا","c":"#d98a1f","l":"#fff1d6","k":"fill"},{"s":310.28,"q":316.64,"e":326.56,"sec":"السؤال الثاني ب، فقرة 3","t":" ...... سلسلة من التغيّرات يمرّ بها المخلوق الحي في نموه.","o":["البناء الضوئي","التحوّل","الخلايا"],"a":"التحوّل","c":"#5a9630","l":"#ebf6dc","k":"fill"},{"s":326.56,"q":332.88,"e":343.04,"sec":"السؤال الثاني ب، فقرة 4","t":" ...... تركيب يمكن أن ينبت لينمو ويصير نباتًا جديدًا.","o":["الخلايا","التحوّل","البذرة"],"a":"البذرة","c":"#e4572e","l":"#ffe9dd","k":"fill"},{"s":343.04,"q":347.68,"e":361.64,"sec":"السؤال الثالث","t":"رتّب دورة حياة الضفدع من ١ إلى ٤.","o":[],"a":"","c":"#3d8f5f","l":"#e2f5e6","k":"open"}]},{"d":435.4,"q":[{"s":6.72,"q":13.72,"e":26.6,"sec":"السؤال الرابع، فقرة 1","t":"التنافس هو استخدام أكثر من مخلوق حي للموارد نفسها.","o":["صح","خطأ"],"a":"صح","c":"#d98a1f","l":"#fff1d6","k":"tf"},{"s":26.6,"q":32.2,"e":41.64,"sec":"السؤال الرابع، فقرة 2","t":"تؤثّر التغيّرات البيئية في المخلوقات الحية.","o":["صح","خطأ"],"a":"صح","c":"#5a9630","l":"#ebf6dc","k":"tf"},{"s":41.64,"q":48.16,"e":57.2,"sec":"السؤال الرابع، فقرة 3","t":"الزلازل هي حركة فجائية لصخور القشرة الأرضية.","o":["صح","خطأ"],"a":"صح","c":"#e4572e","l":"#ffe9dd","k":"tf"},{"s":57.2,"q":63.04,"e":73.24,"sec":"السؤال الرابع، فقرة 4","t":"المخلوقات الحية لا تُحدث تغيّرًا في بيئتها.","o":["صح","خطأ"],"a":"خطأ","c":"#3d8f5f","l":"#e2f5e6","k":"tf"},{"s":73.24,"q":79.52,"e":89.88,"sec":"السؤال الرابع، فقرة 5","t":"المخلوقات التي تهاجر أو تتكيّف تتعرّض للانقراض.","o":["صح","خطأ"],"a":"خطأ","c":"#d6496b","l":"#fde5ea","k":"tf"},{"s":89.88,"q":95.0,"e":106.16,"sec":"السؤال الرابع، فقرة 6","t":"يمرّ فرخ العصفور بمرحلة التحوّل.","o":["صح","خطأ"],"a":"خطأ","c":"#9a6236","l":"#f7eadb","k":"tf"},{"s":106.16,"q":112.72,"e":121.12,"sec":"السؤال الرابع، فقرة 7","t":"التدوير هو صنع منتجات جديدة من منتجات قديمة.","o":["صح","خطأ"],"a":"صح","c":"#8a57b8","l":"#f0e6fa","k":"tf"},{"s":121.12,"q":126.84,"e":136.32,"sec":"السؤال الرابع، فقرة 8","t":"تصنع النباتات الغذاء بعملية البناء الضوئي.","o":["صح","خطأ"],"a":"صح","c":"#3a78c2","l":"#e1edfb","k":"tf"},{"s":136.32,"q":141.72,"e":152.04,"sec":"السؤال الرابع، فقرة 9","t":"جميع النباتات تحتوي على أجزاء خضراء.","o":["صح","خطأ"],"a":"خطأ","c":"#4a56a6","l":"#e5e8fa","k":"tf"},{"s":152.04,"q":158.6,"e":168.92,"sec":"السؤال الرابع، فقرة 10","t":"تتعرّض النباتات والتربة للانجراف أثناء حدوث الجفاف.","o":["صح","خطأ"],"a":"خطأ","c":"#1f8a9e","l":"#dcf3f6","k":"tf"},{"s":168.92,"q":173.68,"e":184.0,"sec":"السؤال الرابع، فقرة 11","t":"التربة الطينية تحتفظ بالماء.","o":["صح","خطأ"],"a":"صح","c":"#d98a1f","l":"#fff1d6","k":"tf"},{"s":184.0,"q":190.28,"e":199.52,"sec":"السؤال الرابع، فقرة 12","t":"البرمائيات والحشرات تبدأ دورة حياتها بالبيض.","o":["صح","خطأ"],"a":"صح","c":"#5a9630","l":"#ebf6dc","k":"tf"},{"s":199.52,"q":205.2,"e":215.0,"sec":"السؤال الرابع، فقرة 13","t":"الجزء المذكّر في الزهرة ينتج حبوب اللقاح.","o":["صح","خطأ"],"a":"صح","c":"#e4572e","l":"#ffe9dd","k":"tf"},{"s":215.0,"q":221.08,"e":230.92,"sec":"السؤال الرابع، فقرة 14","t":"تحتاج المخلوقات الحية لكي تعيش إلى صخور.","o":["صح","خطأ"],"a":"خطأ","c":"#3d8f5f","l":"#e2f5e6","k":"tf"},{"s":230.92,"q":238.08,"e":246.04,"sec":"السؤال الرابع، فقرة 15","t":"الخلايا صغيرة جدًا لا يمكن رؤيتها بالعين المجرّدة.","o":["صح","خطأ"],"a":"صح","c":"#d6496b","l":"#fde5ea","k":"tf"},{"s":246.04,"q":249.96,"e":258.68,"sec":"السؤال الخامس","t":"عدّد اثنتين من طرق حماية البيئة.","o":[],"a":"","c":"#9a6236","l":"#f7eadb","k":"open"},{"s":264.2,"q":268.44,"e":279.2,"sec":"السؤال السادس","t":"تتكوّن الأرض من ثلاث طبقات، اكتبها.","o":[],"a":"","c":"#8a57b8","l":"#f0e6fa","k":"open"},{"s":279.2,"q":283.96,"e":294.12,"sec":"السؤال السابع، فقرة 1","t":" ...... تشابك مجموعة من السلاسل الغذائية.","o":["السلسلة الغذائية","الشبكة الغذائية","التنافس"],"a":"الشبكة الغذائية","c":"#3a78c2","l":"#e1edfb","k":"fill"},{"s":294.12,"q":300.6,"e":312.4,"sec":"السؤال السابع، فقرة 2","t":" ...... يتكوّن من مخلوقات حية وغير حية ويتفاعل بينها.","o":["النظام البيئي","المحللات","الموطن"],"a":"النظام البيئي","c":"#4a56a6","l":"#e5e8fa","k":"fill"},{"s":312.4,"q":316.96,"e":326.84,"sec":"السؤال السابع، فقرة 3","t":" ...... المكان الذي يعيش فيه المخلوق الحي.","o":["المنتجات","التكيّف","الموطن"],"a":"الموطن","c":"#1f8a9e","l":"#dcf3f6","k":"fill"},{"s":326.84,"q":332.84,"e":343.16,"sec":"السؤال السابع، فقرة 4","t":" ...... مخلوقات حية تحلّل بقايا النباتات والحيوانات.","o":["المستهلكات","المحللات","المنتجات"],"a":"المحللات","c":"#d98a1f","l":"#fff1d6","k":"fill"},{"s":343.16,"q":348.4,"e":358.56,"sec":"السؤال السابع، فقرة 5","t":" ...... مخلوق حي يصنع غذاءه بنفسه.","o":["المنتجات","المستهلكات","المحللات"],"a":"المنتجات","c":"#5a9630","l":"#ebf6dc","k":"fill"},{"s":358.56,"q":364.68,"e":375.72,"sec":"السؤال السابع، فقرة 6","t":" ...... استخدام أكثر من مخلوق حي للموارد في الوقت نفسه.","o":["التكيّف","التنافس","النظام البيئي"],"a":"التنافس","c":"#e4572e","l":"#ffe9dd","k":"fill"},{"s":375.72,"q":382.6,"e":394.4,"sec":"السؤال السابع، فقرة 7","t":" ...... ترتيب المخلوقات الحية يعتمد كل منها في غذائه على الآخر.","o":["الشبكة الغذائية","الموطن","السلسلة الغذائية"],"a":"السلسلة الغذائية","c":"#3d8f5f","l":"#e2f5e6","k":"fill"},{"s":394.4,"q":400.32,"e":410.8,"sec":"السؤال السابع، فقرة 8","t":" ...... مخلوق حي يتغذّى على مخلوق حي آخر.","o":["المستهلكات","المنتجات","الموطن"],"a":"المستهلكات","c":"#d6496b","l":"#fde5ea","k":"fill"},{"s":410.8,"q":415.36,"e":429.88,"sec":"السؤال الثامن","t":"قارن بين الزلزال والبركان.","o":[],"a":"","c":"#9a6236","l":"#f7eadb","k":"open"}]},{"d":280.8,"q":[{"s":6.2,"q":9.4,"e":20.44,"sec":"السؤال التاسع، فقرة 1","t":"تتسبّب البراكين في:","o":["تعرية الصخور","قتل المخلوقات الحية","حدوث الجفاف"],"a":"قتل المخلوقات الحية","c":"#3a78c2","l":"#e1edfb","k":"mc"},{"s":20.44,"q":24.92,"e":34.04,"sec":"السؤال التاسع، فقرة 2","t":"أي مما يأتي يضرّ البيئة التي نعيش فيها؟","o":["التدوير","رمي النفايات","زراعة الأشجار"],"a":"رمي النفايات","c":"#4a56a6","l":"#e5e8fa","k":"mc"},{"s":34.04,"q":38.6,"e":47.2,"sec":"السؤال التاسع، فقرة 3","t":"يعني استهلاك أقل كمية من الشيء:","o":["الترشيد","التدوير","التلوث"],"a":"الترشيد","c":"#1f8a9e","l":"#dcf3f6","k":"mc"},{"s":47.2,"q":52.4,"e":63.96,"sec":"السؤال التاسع، فقرة 4","t":"أي العمليات الآتية تعدّ من تغيّرات الأرض المفاجئة؟","o":["انفجار البركان","التجوية","التعرية"],"a":"انفجار البركان","c":"#d98a1f","l":"#fff1d6","k":"mc"},{"s":63.96,"q":68.08,"e":76.8,"sec":"السؤال التاسع، فقرة 5","t":"يدفن نفسه في الطين عند حدوث الجفاف:","o":["الفيل","العصفور","الضفدع"],"a":"الضفدع","c":"#5a9630","l":"#ebf6dc","k":"mc"},{"s":76.8,"q":81.04,"e":90.08,"sec":"السؤال التاسع، فقرة 6","t":"أول خطوة من خطوات الطريقة العلمية هي:","o":["أسأل","أستنتج","ألاحظ","أفترض"],"a":"ألاحظ","c":"#e4572e","l":"#ffe9dd","k":"mc"},{"s":90.08,"q":94.12,"e":104.44,"sec":"السؤال التاسع، فقرة 7","t":"أي مما يلي يعدّ من المخلوقات الحية؟","o":["الرمل","النبات","الصخر","الماء"],"a":"النبات","c":"#3d8f5f","l":"#e2f5e6","k":"mc"},{"s":104.44,"q":110.24,"e":119.72,"sec":"السؤال التاسع، فقرة 8","t":"جزء صغير في البذرة يستمد غذاءه لينمو:","o":["الجنين","القشرة","الغذاء","الجذر"],"a":"الجنين","c":"#d6496b","l":"#fde5ea","k":"mc"},{"s":119.72,"q":128.64,"e":139.56,"sec":"السؤال التاسع، فقرة 9","t":"المكان الذي يعيش فيه المخلوق الحي وما يحيط به من مخلوقات حية وأشياء غير حية:","o":["البيئة","المناخ","التحوّل","التكيّف"],"a":"البيئة","c":"#9a6236","l":"#f7eadb","k":"mc"},{"s":139.56,"q":143.48,"e":153.44,"sec":"السؤال التاسع، فقرة 10","t":"ينتج المخلوق الحي أفرادًا من نوعه عن طريق:","o":["التكاثر","التحوّل","الاستجابة","النمو"],"a":"التكاثر","c":"#8a57b8","l":"#f0e6fa","k":"mc"},{"s":158.96,"q":163.92,"e":172.96,"sec":"السؤال التاسع، فقرة 11","t":"تغلّف بعض الحشرات في أثناء دورة حياتها بقشرة صلبة في مرحلة:","o":["اليرقة","العذراء","البيضة","الحشرة مكتملة النمو"],"a":"العذراء","c":"#3a78c2","l":"#e1edfb","k":"mc"},{"s":172.96,"q":176.28,"e":186.12,"sec":"السؤال التاسع، فقرة 12","t":"وحدة بناء أجسام المخلوقات هي:","o":["الخلايا","الغذاء","الماء","الهواء"],"a":"الخلايا","c":"#4a56a6","l":"#e5e8fa","k":"mc"},{"s":186.12,"q":190.0,"e":199.92,"sec":"السؤال التاسع، فقرة 13","t":"ما دور الجاذبية في تعرية سطح الجبل؟","o":["تنقل الصخور إلى أسفل الجبل","تفتّت الصخور","ترتّب الصخور","تحافظ على الصخور"],"a":"تنقل الصخور إلى أسفل الجبل","c":"#1f8a9e","l":"#dcf3f6","k":"mc"},{"s":199.92,"q":206.56,"e":215.56,"sec":"السؤال التاسع، فقرة 14","t":"أي مما يأتي لا يدلّ على كارثة طبيعية؟","o":["حرائق الغابات","الفطريات","الجفاف","الفيضان"],"a":"الفطريات","c":"#d98a1f","l":"#fff1d6","k":"mc"},{"s":215.56,"q":222.0,"e":232.56,"sec":"السؤال التاسع، فقرة 15","t":"طبقة التربة التي تحتوي على الدبال ويكون لونها داكنًا:","o":["التربة فوق السطحية","التربة السطحية","التربة تحت السطحية","الطبقة الصخرية"],"a":"التربة السطحية","c":"#5a9630","l":"#ebf6dc","k":"mc"},{"s":232.56,"q":237.04,"e":248.28,"sec":"السؤال التاسع، فقرة 16","t":"الحيوان الذي يشبه السحلية في دورة الحياة هو:","o":["الذباب","الماعز","السلحفاة","السمكة"],"a":"السلحفاة","c":"#e4572e","l":"#ffe9dd","k":"mc"},{"s":248.28,"q":253.28,"e":262.28,"sec":"السؤال التاسع، فقرة 17","t":"أي جزء من أجزاء النباتات الزهرية يحمل البذور؟","o":["الورقة","الساق","الثمرة","الجذر"],"a":"الثمرة","c":"#3d8f5f","l":"#e2f5e6","k":"mc"},{"s":262.28,"q":265.16,"e":275.2,"sec":"السؤال التاسع، فقرة 18","t":"ما الذي يسبّب الفيضانات؟","o":["الأمراض","عدم هطول الأمطار","الحرائق","الأمطار الغزيرة"],"a":"الأمطار الغزيرة","c":"#d6496b","l":"#fde5ea","k":"mc"}]},{"d":138.08,"q":[{"s":5.6,"q":8.48,"e":18.88,"sec":"السؤال التاسع، فقرة 19","t":"أي عيّنات التربة تجفّ أسرع؟","o":["الطفلية","الطينية","الغرينية","الرملية"],"a":"الرملية","c":"#d6496b","l":"#fde5ea","k":"mc"},{"s":18.88,"q":22.68,"e":31.64,"sec":"السؤال التاسع، فقرة 20","t":"كيف يمكن للإنسان حماية بيئته؟","o":["التدوير","استخدام الشيء مرة واحدة","قطع الأشجار","استهلاك كميات كبيرة من الأشياء"],"a":"التدوير","c":"#9a6236","l":"#f7eadb","k":"mc"},{"s":31.64,"q":36.28,"e":46.64,"sec":"السؤال التاسع، فقرة 21","t":"تغطّي جسم القنفذ أشواك حادة:","o":["تحميه من أعدائه المفترسين","تساعده على الإمساك بطعامه","تحافظ على درجة الحرارة","تمكّنه من الحصول على الأكسجين"],"a":"تحميه من أعدائه المفترسين","c":"#8a57b8","l":"#f0e6fa","k":"mc"},{"s":46.64,"q":50.76,"e":60.92,"sec":"السؤال العاشر","t":"أكمل خريطة المفاهيم: الخصائص المشتركة بين المخلوقات الحية.","o":[],"a":"","c":"#3a78c2","l":"#e1edfb","k":"open"},{"s":60.92,"q":64.52,"e":74.16,"sec":"السؤال الحادي عشر","t":"اكتب البيانات المناسبة على رسم البركان.","o":[],"a":"","c":"#4a56a6","l":"#e5e8fa","k":"open"},{"s":79.36,"q":82.92,"e":95.08,"sec":"السؤال الثاني عشر أ","t":"اكتب أجزاء البذرة على الرسم.","o":[],"a":"","c":"#1f8a9e","l":"#dcf3f6","k":"open"},{"s":95.08,"q":98.48,"e":110.32,"sec":"السؤال الثاني عشر ب","t":"اكتب أجزاء النبات على الرسم.","o":[],"a":"","c":"#d98a1f","l":"#fff1d6","k":"open"},{"s":110.32,"q":113.36,"e":128.96,"sec":"السؤال الثالث عشر","t":"ضع رقم كل جزء من أجزاء النبات في مكانه المناسب.","o":[],"a":"","c":"#5a9630","l":"#ebf6dc","k":"open"}]}];
+const $=i=>document.getElementById(i),v=$('v'),ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const NM=['الصفحة الأولى والثانية','الصفحة الثالثة والرابعة','الصفحة الخامسة والسادسة','الصفحة السابعة والثامنة'];
+const ALL=[];let off=0;P.forEach((p,i)=>{p.o=off;off+=p.d;p.q.forEach(q=>{q.p=i;q.i=ALL.length;ALL.push(q)})});
+const TOT=off,CH=ALL.filter(q=>q.o.length).length;
+let part=0,quiz=true,asking=null,done={},won={},want=null,drag=false;
+NM.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{P[i].q.forEach(q=>delete done[q.i]);goTo(i,0)};$('ch').append(b)});
+
+function load(i){part=i;v.src=`p${i+1}.mp4`;v.load()}
+function seek(t){want=t;if(v.readyState>=1){v.currentTime=t;want=null}}
+v.addEventListener('loadedmetadata',()=>{if(want!=null){v.currentTime=want;want=null}});
+function play(){const r=v.play();if(r)r.catch(()=>ui())}
+function goTo(i,t,pl=true){closeAsk();if(i!==part||!v.src)load(i);seek(t);if(pl)play();ui()}
+const pos=()=>want!=null?want:v.currentTime;
+function cur(){const t=pos();let c=null;for(const q of P[part].q)if(t>=q.s-.05)c=q;return c}
+
+function ask(q){asking=q;v.pause();const A=$('ask');A.hidden=false;A.style.background=q.l;A.style.setProperty('--c',q.c);$('sec').textContent=ar(q.sec);$('qt').textContent=q.t;$('msg').textContent='';const O=$('opts');O.innerHTML='';
+ let first=true;
+ if(!q.o.length){const b=document.createElement('button');b.textContent='عرض الإجابة';b.onclick=()=>reveal(q);O.append(b);$('msg').textContent='فكّر وأجب بصوت مسموع أولًا.'}
+ q.o.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{
+  if(b.disabled||asking!==q)return;
+  if(o===q.a){b.className='ok';$('msg').textContent='أحسنت! إجابة صحيحة.';if(first)won[q.i]=1;else delete won[q.i];[...O.children].forEach(x=>x.disabled=true);stars();party();setTimeout(()=>{if(asking===q)reveal(q)},900)}
+  else{first=false;b.className='no';b.disabled=true;$('msg').textContent='محاولة ثانية، ركّز!'}};O.append(b)});
+ $('panel').scrollTop=0;ui()}
+function closeAsk(){asking=null;$('ask').hidden=true}
+function reveal(q){closeAsk();done[q.i]=1;seek(q.q+2.96);play();ui()}
+function party(){const p=$('pop');p.innerHTML='';for(let i=0;i<16;i++){const s=document.createElement('i');s.style.left=(4+i*6)+'%';s.style.animationDelay=(i*7%5)*.08+'s';p.append(s)}setTimeout(()=>p.innerHTML='',2300)}
+function stars(){$('st').textContent=`نجومك ${ar(Object.keys(won).length)} من ${ar(CH)}`}
+
+let last=0;
+function tick(){
+ if(!$('app').hidden){const t=pos();
+  if(quiz&&!asking&&!v.paused&&want==null&&!v.seeking){for(const q of P[part].q)if(t>=q.q+.05&&t<q.q+1&&last<q.q+.05&&last>q.q-2&&!done[q.i]){ask(q);break}}
+  last=v.seeking?t:v.currentTime;
+  const g=P[part].o+t;if(!drag)$('bar').value=g/TOT*1000;
+  const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');$('tm').textContent=ar(f(g))+' / '+ar(f(TOT));
+  const c=cur();$('qn').textContent=c?`سؤال ${ar(c.i+1)} من ${ar(ALL.length)}`:NM[part]}
+ requestAnimationFrame(tick)}
+function ui(){const p=v.paused;$('ic').hidden=!p||!!asking;$('pp').textContent=p?'تشغيل':'إيقاف';$('pp').disabled=!!asking;$('pp').style.opacity=asking?.45:1;
+ [...$('ch').children].forEach((b,i)=>b.classList.toggle('on',i===part));$('mode').textContent=quiz?'التحدي: يعمل':'التحدي: متوقف';$('st').hidden=!quiz}
+['play','pause','playing'].forEach(e=>v.addEventListener(e,ui));
+v.addEventListener('waiting',()=>$('load').hidden=false);['playing','pause','seeked','canplay'].forEach(e=>v.addEventListener(e,()=>$('load').hidden=true));
+v.addEventListener('ended',()=>{if(part<3){goTo(part+1,0)}else{$('res').textContent=quiz?`أكملت المراجعة، ونجومك ${ar(Object.keys(won).length)} من ${ar(CH)}`:'أكملت المراجعة كلها.';$('end').hidden=false}});
+const toggle=()=>{if(asking)return;v.paused?play():v.pause()};
+$('tap').onclick=toggle;$('pp').onclick=toggle;
+$('next').onclick=()=>{const c=cur(),n=ALL[c?c.i+1:P[part].q[0].i];if(n){delete done[n.i];goTo(n.p,n.s)}};
+$('prev').onclick=()=>{const c=cur();let n=c?ALL[pos()-c.s>4?c.i:c.i-1]:(part?ALL[P[part].q[0].i-1]:null);if(n){delete done[n.i];goTo(n.p,n.s)}else goTo(0,0)};
+$('bar').oninput=()=>{drag=true};
+$('bar').onchange=()=>{drag=false;const g=Math.min(TOT-1,$('bar').value/1000*TOT);let i=3;while(P[i].o>g)i--;P[i].q.forEach(q=>{if(q.q>g-P[i].o)delete done[q.i]});goTo(i,g-P[i].o)};
+$('mode').onclick=()=>{quiz=!quiz;if(!quiz&&asking){closeAsk();play()}ui()};
+const fel=$('app');if(!fel.requestFullscreen&&!fel.webkitRequestFullscreen&&!v.webkitEnterFullscreen)$('fs').hidden=true;
+$('fs').onclick=()=>{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else if(fel.requestFullscreen)fel.requestFullscreen();else if(fel.webkitRequestFullscreen)fel.webkitRequestFullscreen();else v.webkitEnterFullscreen()};
+function start(q){quiz=q;done={};won={};last=0;$('end').hidden=true;$('home').hidden=true;$('app').hidden=false;stars();goTo(0,0)}
+function home(){v.pause();closeAsk();if(document.fullscreenElement)document.exitFullscreen();$('end').hidden=true;$('app').hidden=true;$('home').hidden=false}
+$('go1').onclick=()=>start(true);$('go2').onclick=()=>start(false);$('again').onclick=()=>start(quiz);$('hm').onclick=home;$('eh').onclick=home;
+addEventListener('keydown',e=>{if($('app').hidden||e.target.id==='bar')return;if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
+tick();
+</script>
+</body>
+</html>
